@@ -1,65 +1,65 @@
-# 隐私合规问题处理
-## 主要处理思路
-- 1.更新 SDK 至 [最新版本](/jpush/jpush_changelog/updates_Android)。
-- 2.在隐私条款中引用 [极光隐私政策](/jpush/practice/compliance#隐私政策)。
-- 3.添加合规授权相关接口的调用，接口详情参考 [隐私政策与合规引导](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h)。<br/>
+# Privacy Compliance Issue Handling
+## Main Handling Approach
+- 1. Update SDK to [latest version](/jpush/jpush_changelog/updates_Android).
+- 2. Include [JiGuang Privacy Policy](/jpush/practice/compliance#privacy-policy) in privacy terms.
+- 3. Add compliance authorization related interface calls, interface details refer to [Privacy Policy and Compliance Guidance](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h).<br/>
 
-- 启用推送业务功能前的调用要求
-  - 在用户同意隐私条款之前：
-    - 如果用户尚未同意隐私条款，必须调用 JCollectionAuth.setAuth(context, false)，以告知 SDK 不启用推送业务功能。
-    - （**JCore 5.0.4 及以上版本不再强制要求调用 setAuth(context, false)，但仍需确保在用户同意前不调用任何 SDK 接口。**）
-    - 不要调用极光 SDK 的任何接口。包括 JPushInterface、JCoreInterface、JCollectionAuth类以及厂商相关接口，例如：JPluginPlatformInterface。并且华为不能配置 `<meta-data android:name="push_kit_auto_init_enabled" android:value="true"/>`。
-  - 在用户同意隐私条款之后：
-    - 如果用户已同意隐私条款，或用户触发了同意操作，必须调用 JCollectionAuth.setAuth(context, true)，以启用推送业务功能。
-    - 若未调用过 setAuth(context, false)（例如在 JCore 5.0.4 及之后版本中未显式设置 false），则无需额外调用 setAuth(context, true)，SDK 会自动处理授权状态。
+- Call requirements before enabling push service function
+  - Before user agrees to privacy terms:
+    - If user has not agreed to privacy terms yet, must call JCollectionAuth.setAuth(context, false) to inform SDK not to enable push service function.
+    - (**JCore 5.0.4 and above versions no longer require mandatory call of setAuth(context, false), but still need to ensure no SDK interface is called before user agrees.**)
+    - Do not call any interface of JiGuang SDK. Including JPushInterface, JCoreInterface, JCollectionAuth class and vendor related interfaces, for example: JPluginPlatformInterface. And for Huawei cannot configure `<meta-data android:name="push_kit_auto_init_enabled" android:value="true"/>`.
+  - After user agrees to privacy terms:
+    - If user has agreed to privacy terms, or user triggered agree operation, must call JCollectionAuth.setAuth(context, true) to enable push service function.
+    - If setAuth(context, false) was not called (for example, in JCore 5.0.4 and later versions without explicitly setting false), no need to additionally call setAuth(context, true), SDK will automatically handle authorization status.
 
-代码样例如下：
+Code example as follows:
 ```java
 
-// 调整点一：调用启用推送业务功能代码前增加setAuth调用
-boolean isPrivacyReady; // app根据是否已弹窗获取隐私授权来赋值
+// Adjustment point 1: Add setAuth call before calling code to enable push service function
+boolean isPrivacyReady; // app assigns value based on whether privacy authorization pop-up has been obtained
 if(!isPrivacyReady){
-	// JCore 5.0.4之前版本需要显式设置false
-    if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // 5.0.4版本号对应504
+	// Versions before JCore 5.0.4 need to explicitly set false
+    if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // Version 5.0.4 corresponds to number 504
         JCollectionAuth.setAuth(context, false);
     }
-    // 所有版本在未授权时都不应初始化SDK
+    // All versions should not initialize SDK when not authorized
     return;
 }
 JPushInterface.init();
   
 
-// 调整点二：App用户同意了隐私政策授权，并且开发者确定要开启推送服务后调用
-// JCore 5.0.4+会自动处理授权状态，可不需要显式设置true
+// Adjustment point 2: Called after App user agrees to privacy policy authorization, and developer determines to enable push service
+// JCore 5.0.4+ automatically handles authorization status, no need to explicitly set true
 JCollectionAuth.setAuth(context, true);
 
 ```
 
-## 隐私政策
+## Privacy Policy
 
-### 极光 SDK 隐私政策
-开发者在 App 集成极光推送SDK后，极光推送 SDK 的正常运⾏会收集必要的最终⽤户信息⽤于信息推送。请开发者根据集成极光推送SDK的实际情况，在您 App 的隐私政策中，对极光推送 SDK 名称、公司名称、处理个⼈信息种类及⽬的、采集⽅式、隐私政策链接等内容进⾏披露。**建议：确认您所接⼊的极光推送 SDK 版本和功能模块，从隐私政策、合规指引中确定与极光推送SDK交互的数据内容；在您 App 的隐私政策中，以⽂字或列表的⽅式向公众披露极光推送 SDK 的相关信息。**<br/>
-披露内容详见：[极光推送SDK隐私政策披露要求与示例](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h#sdk%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96%E6%8A%AB%E9%9C%B2%E8%A6%81%E6%B1%82%E4%B8%8E%E7%A4%BA%E4%BE%8B)
-
-
-### 第三方 SDK  隐私政策
-若通过极光推送 SDK（Android版）同时集成了厂商通道，请在《隐私政策》中增加对于厂商通道的隐私政策说明。<br/>
-披露内容详见：[第三方隐私政策披露参考](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h#%E7%AC%AC%E4%B8%89%E6%96%B9%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96%E6%8A%AB%E9%9C%B2%E5%8F%82%E8%80%83)
+### JiGuang SDK Privacy Policy
+After developers integrate JiGuang Push SDK in App, normal operation of JiGuang Push SDK will collect necessary end-user information for information push. Please developers according to actual situation of integrating JiGuang Push SDK, disclose in your App's privacy policy JiGuang Push SDK name, company name, types and purposes of personal information processing, collection methods, privacy policy link and other content. **Suggestion: Confirm the JiGuang Push SDK version and function modules you access, determine data content interacting with JiGuang Push SDK from privacy policy and compliance guidance; in your App's privacy policy, disclose JiGuang Push SDK related information to the public in text or list format.**<br/>
+Disclosure content see details: [JiGuang Push SDK Privacy Policy Disclosure Requirements and Examples](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h#sdk%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96%E6%8A%AB%E9%9C%B2%E8%A6%81%E6%B1%82%E4%B8%8E%E7%A4%BA%E4%BE%8B)
 
 
-## 常见工信部问题处理
+### Third-party SDK Privacy Policy
+If vendor channels are also integrated through JiGuang Push SDK (Android version), please add vendor channel privacy policy explanation in "Privacy Policy".<br/>
+Disclosure content see details: [Third-party Privacy Policy Disclosure Reference](https://docs.jiguang.cn/jpush/client/jghgzy_a_i_h#%E7%AC%AC%E4%B8%89%E6%96%B9%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96%E6%8A%AB%E9%9C%B2%E5%8F%82%E8%80%83)
 
 
-| 工信部通报问题类型 | 工信部通报问题类型详细描述 | 极光建议 |
+## Common MIIT Issue Handling
+
+
+| MIIT Notification Issue Type | MIIT Notification Issue Type Detailed Description | JiGuang Recommendation |
 | --- | --- | --- |
-| 违规收集个人信息 | 未经用户同意，存在读取设备 mac 地址的行为，且隐私政策中未见清晰明示 mac 地址、软件安装列表和 IMEI 的收集使用规则 | 1. 需要检查隐私政策是否完整披露收集相关个人信息类型、目的等信息。 <br /><br />2. 需要检查是否在用户同意隐私政策前就开始调用接口，收集个人信息。 <br /><br />**3. 一键登录本质是手机号码登录，需要获取 IMEI、IMSI 信息；是用户授权后行为并不影响隐私合规**。 |
-| - | 注册登录环节默认勾选同意隐私政策 | 改为用户主动点击的形式“同意”隐私政策 |
-| - | APP 在同意隐私政策的环节未提供拒绝按钮 | 为在同意隐私政策环节添加“拒绝”或者“不同意”的选项 |
-| 超范围收集个人信息 | 未见向用户告知且未经用户同意，在后台运行时，存在每 1 小时读取一次位置信息的行为，非服务所必需且无合理应用场景，超出与收集个人信息时所声称的目的具有直接或关联的范围 | 1. 在隐私政策中阐明收集个人信息的目的，体现所收集个人信息对于提供服务的。 <br /><br />2. 如无合理使用场景，则建议根据工信部的要求，关闭相关端口，停止收集超出合理范围的个人信息。 |
-| 违规使用个人信息 | APP 未见向用户告知且未经用户同意，存在将“IMEI、IMSI、设备 MAC 地址”个人信息发送给第三方 SDK 的行为| 详情参考 [主要处理思路](/jpush/practice/compliance#主要处理思路)|
-| APP 频繁自启动和关联启动 | APP 未向用户告知，未经用户同意，且无合理的使用场景，存在频发自启动和关联启动的行为 | 1. 在隐私政策中阐明自启动和关联启动的合理场景（为提升消息的送达率，及时地为您进行消息提醒，我们会默认为您开启关联启动功能，以保持应用的活跃度。如您不想开通此功能，我们建议您手动进行关闭，一般关闭路径：设置 - 应用 - 应用启动管理 - 选择应用“搜狐视频”- 关闭关联启动功能）<br />2. 关闭相关启动端口 |
-| 强制、频繁、过度索取权限 | APP 首次启动时，申请存储权限，用户拒绝授权后，应用陷入弹窗循环，无法正常使用 | 去除首次启动时的权限申请，仅在功能使用时申请相关权限 |
-| - | 点击 APP“我的”，未见使用权限对应的相关产品或服务 | 不索取与提供服务无关的相关权限。如确实为提供服务所必需，建议在隐私政策中详细说明 |
-| 强制用户使用定向推送功能 | 明示存在定向推送功能，但未见提供退出或关闭个性化展示模式的选项，如拒绝接收定向推送消息，或停止、退出、关闭相应功能的机制 | 在 APP 界面内为终端用户设置对应的关闭选项 |
+| Illegal Collection of Personal Information | Exists behavior of reading device mac address without user consent, and privacy policy does not clearly indicate mac address, software installation list and IMEI collection usage rules | 1. Need to check whether privacy policy completely discloses relevant personal information types collected, purposes and other information. <br /><br />2. Need to check whether started calling interfaces and collecting personal information before user agrees to privacy policy. <br /><br />**3. One-click login essentially is mobile number login, requires obtaining IMEI, IMSI information; is behavior after user authorization and does not affect privacy compliance**. |
+| - | Registration login link defaults to checking agree to privacy policy | Change to user actively clicking form to "agree" to privacy policy |
+| - | APP does not provide rejection button at agree to privacy policy link | Add "rejection" or "disagree" option at agree to privacy policy link |
+| Exceeding Scope Collection of Personal Information | Without informing user and without user consent, exists behavior of reading location information once every 1 hour when running in background, not necessary for service and no reasonable application scenario, exceeds direct or associated scope with stated purpose when collecting personal information | 1. Clarify purpose of collecting personal information in privacy policy, reflect that collected personal information is for providing service. <br /><br />2. If no reasonable usage scenario, then suggest according to MIIT requirements, close related ports, stop collecting personal information beyond reasonable scope. |
+| Illegal Use of Personal Information | APP without informing user and without user consent, exists behavior of sending "IMEI, IMSI, device MAC address" personal information to third-party SDK| Details refer to [Main Handling Approach](/jpush/practice/compliance#main-handling-approach)|
+| APP Frequent Auto-start and Associated Start | APP without informing user, without user consent, and without reasonable usage scenario, exists frequent auto-start and associated start behavior | 1. Clarify reasonable scenarios for auto-start and associated start in privacy policy (To improve message delivery rate and timely remind you of messages, we will enable associated start function for you by default to maintain application activity. If you don't want to enable this function, we recommend you manually turn it off, general close path: Settings - Application - Application startup management - Select application "Sohu Video" - Turn off associated start function)<br />2. Close related startup ports |
+| Forced, Frequent, Excessive Permission Request | APP when first launched, requests storage permission, after user refuses authorization, application falls into pop-up loop, unable to use normally | Remove permission request at first launch, only request related permissions when using features |
+| - | Click APP "My", no corresponding product or service found for permission used | Don't request related permissions unrelated to providing service. If indeed necessary for providing service, suggest explaining in detail in privacy policy |
+| Force User to Use Targeted Push Function | Indicates targeted push function exists, but no option found to exit or close personalized display mode, such as refusing to receive targeted push messages, or mechanism to stop, exit, close corresponding function | Set corresponding close option for end users in APP interface |
 
 

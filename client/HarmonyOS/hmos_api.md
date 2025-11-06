@@ -1,251 +1,251 @@
 # HarmonyOS SDK API
 
 
-## 设置调试模式 API（setDebug）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Set Debug Mode API (setDebug)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
+### Functional Description
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 可选接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Optional interface
 
-### 接口定义
+### Interface Definition
 
 ```ts
     /**
-     * debug log 设置，默认false
+     * Debug log setting, default false
      *
-     * @param debug true 为 debug，false 为非 debug
+     * @param debug true for debug, false for non-debug
      */
     setDebug(debug: boolean)
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
-JPushInterface.setDebug(true)//启用 debug
+JPushInterface.setDebug(true)//Enable debug
 ```
 
-### 参数说明
+### Parameter Description
 
-- debug 为 true 则会打印 debug 级别的日志，false 则只会打印 warning 级别以上的日志
+- debug: when true, debug level logs will be printed; when false, only warning level and above logs will be printed
 
-## 配置极光 Appkey（setAppKey）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Configure JiGuang Appkey (setAppKey)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
+### Functional Description
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 必须调用的接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Required interface
 
-### 接口定义
+### Interface Definition
 
 ```ts
     /**
-     * 设置appkey
+     * Set appkey
      *
-     * @param appKey 为平台的appkey
+     * @param appKey The appkey from the platform
      */
     setAppKey(appKey: string)
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
-JPushInterface.setAppKey("你的appKey")
+JPushInterface.setAppKey("your appKey")
 ```
 
-### 参数说明
+### Parameter Description
 
-- appKey 需要从极光控制台获取。
+- appKey: needs to be obtained from the JiGuang Console.
 
-## 配置下载渠道（setChannel）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Configure Download Channel (setChannel)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
-动态配置 channel（程序包下载渠道）
-- channel 指明应用程序包的下载渠道，为方便分渠道统计，具体值由你自行定义，如华为应用市场等。
-- JPush HarmonyOS SDK v1.1.0 以上版本支持。
+### Functional Description
+Dynamically configure channel (application package download channel)
+- channel indicates the download channel of the application package, for convenient channel statistics, the specific value is defined by you, such as Huawei App Market, etc.
+- Supported from JPush HarmonyOS SDK v1.1.0 and above.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 必须调用的接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Required interface
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 配置渠道
+     * Configure channel
      *
-     * @param channel 渠道名称
+     * @param channel Channel name
      */
     setChannel(channel: string)
 ```
 
-### 代码示例
+### Code Example
 
 ```
-JPushInterface.setChannel("渠道名称")
+JPushInterface.setChannel("channel name")
 ```
 
-### 参数说明
+### Parameter Description
 
-- channel 用户业务自定义。
+- channel: customized by user's business needs.
 
-## 配置自定义信息缓存条数（setCustomMessageMaxCacheCount）
-开始支持的版本：JPush HarmonyOS SDK v1.2.0
+## Configure Custom Message Max Cache Count (setCustomMessageMaxCacheCount)
+Supported from: JPush HarmonyOS SDK v1.2.0
 
-### 功能说明
-此接口用于推送极光自定义消息（不适用于通知消息），针对部分 APP 特殊业务场景；如：当您服务端发送了100条自定义消息给到某个用户时，基于业务特性或者您自身业务处理性能考虑，您仅仅希望处理和保存最新的10条，则可以使用此接口。
+### Functional Description
+This interface is used to push JiGuang custom messages (not applicable to notification messages), for specific APP business scenarios; for example: when your server sends 100 custom messages to a user, based on business characteristics or your own business processing performance considerations, you only want to process and save the latest 10 messages, then you can use this interface.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 配置自定义后台信息缓存条数
+     * Configure background custom message cache count
      *
-     * @param maxCacheCount 缓存条数
+     * @param maxCacheCount Cache count
      */
     setCustomMessageMaxCacheCount(maxCacheCount: number)
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JPushInterface.setCustomMessageMaxCacheCount(2)
 ```
 
-### 参数说明
+### Parameter Description
 
-- maxCacheCount 缓存条数
+- maxCacheCount: cache count
 
-## 控制通知权限申请方式（setUserRequestNotificationPermission）
+## Control Notification Permission Request Method (setUserRequestNotificationPermission)
 
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-### 功能说明
-设置是否由开发者自己调用通知申请权限。当设置为true时，极光SDK不会主动申请通知权限，开发者需要在自己的代码中手动申请通知权限；当设置为false时，极光SDK会在初始化时自动申请通知权限。
+### Functional Description
+Set whether the developer calls the notification permission request themselves. When set to true, the JiGuang SDK will not actively request notification permission, and developers need to manually request notification permission in their own code; when set to false, the JiGuang SDK will automatically request notification permission during initialization.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 可选接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Optional interface
 
-### 接口定义
+### Interface Definition
 
 ```ts
     /**
-     * 设置是否由用户自己调用通知申请权限
-     * @param applicationContext 应用上下文
-     * @param enable true: 用户自己调用通知申请权限, false: SDK调用通知申请权限（默认）
+     * Set whether the user calls notification permission request themselves
+     * @param applicationContext Application context
+     * @param enable true: user calls notification permission request themselves, false: SDK calls notification permission request (default)
      */
     setUserRequestNotificationPermission(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
-// 设置用户自己调用通知申请权限
+// Set user to call notification permission request themselves
 JPushInterface.setUserRequestNotificationPermission(this.context.getApplicationContext(), true)
 
-// 设置SDK调用通知申请权限（默认）
+// Set SDK to call notification permission request (default)
 JPushInterface.setUserRequestNotificationPermission(this.context.getApplicationContext(), false)
 ```
 
-### 参数说明
+### Parameter Description
 
-- enable 为 true 表示设置开发者自己申请通知权限，为 false 表示极光SDK申请通知权限（默认）
+- enable: when true, indicates developers request notification permission themselves; when false, indicates JiGuang SDK requests notification permission (default)
 
 
 
-## 开启推送业务功能 API（init）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Enable Push Business Function API (init)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
-极光推送服务，调用了本 API 后，开启JPush 推送服务，将会开始收集上报SDK业务功能所必要的用户个人信息。
+### Functional Description
+JiGuang Push Service, after calling this API, JPush push service will be enabled, and will start collecting and reporting user personal information necessary for SDK business functions.
 
-> * 启动时调用
+> * Call on startup
 
-### 接口定义
+### Interface Definition
 ```ts
    /**
-   * 开启推送业务功能
-   * @param context 上下文
+   * Enable push business function
+   * @param context Context
    */
     init(context: common.UIAbilityContext | common.AbilityStageContext)
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
 JPushInterface.init(this.context)
 ```
 
-### 参数说明
+### Parameter Description
 
-* context 在AbilityStage中传 common.AbilityStageContext ，在UIAbility中传 common.UIAbilityContext
+* context: pass common.AbilityStageContext in AbilityStage, pass common.UIAbilityContext in UIAbility
 
-### 接口使用说明
+### Interface Usage Description
 
-- 开发者如果主动调用了 init 方法，会开启JPush推送服务。
-- 考虑 APP 上线合规，开发者必须在APP用户同意了隐私政策，并且开发者确定为App用户开始提供推送服务后，再调用启用推送业务功能接口使用极光服务。
-- 关于 APP 隐私政策建议和说明，具体可以参考 [如何草拟合规的隐私政策](/compliance_guide/app_compliance_guide/app_compliance_guide1)。
+- If developers actively call the init method, JPush push service will be enabled.
+- Considering APP online compliance, developers must call the interface to enable push business function and use JiGuang service after APP users have agreed to the privacy policy and developers have confirmed to start providing push service for App users.
+- For APP privacy policy suggestions and explanations, please refer to [How to Draft a Compliant Privacy Policy](/compliance_guide/app_compliance_guide/app_compliance_guide1).
 
 
-## 获取 RegistrationID（getRegistrationId）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Get RegistrationID (getRegistrationId)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 ```ts
     /**
-     * 反回注册的rid
+     * Return registered rid
      *
      */
     getRegistrationId(): string
 ```
 
-### 代码示例
+### Code Example
 
 ```
 let rid = JPushInterface.getRegistrationId()
 ```
 
-### 参数说明
+### Parameter Description
 
-- 无
+- None
 
 
-## 设置回调接口（setCallBackMsg）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Set Callback Interface (setCallBackMsg)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
-这个接口是用来接收sdk数据的。如：注册结果，登陆结果，通知点击结果，设置标签别名操作结果等的回调。
-接收类需要实现CallBackMsg接口，CallBackMsg功能可看代码例子。
+### Functional Description
+This interface is used to receive SDK data. Such as: registration results, login results, notification click results, tag/alias operation results, etc.
+The receiving class needs to implement the CallBackMsg interface. See code example for CallBackMsg functionality.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 必须调用的接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Required interface
 
-### 接口定义
+### Interface Definition
 
 ```ts
     /**
-     * 监听回调事件和数据
+     * Listen to callback events and data
      *
      * @param callBackMsg 
      */
     setCallBackMsg(callBackMsg: CallBackMsg)
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
 class MyCallBackMsg extends CallBackMsg {
@@ -257,8 +257,8 @@ class MyCallBackMsg extends CallBackMsg {
   }
 
   /**
-   * 注册成功后回调rid
-   * @param registrationId 注册成功后回调rid
+   * Callback rid after successful registration
+   * @param registrationId Callback rid after successful registration
    */
   onRegister(registrationId: string): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'onRegister registrationId:' + registrationId);
@@ -266,8 +266,8 @@ class MyCallBackMsg extends CallBackMsg {
   }
 
   /**
-   * 长连接登陆 回调
-   * @param isConnected true:成功，false：失败
+   * Long connection login callback
+   * @param isConnected true: success, false: failure
    */
   onConnected(isConnected: boolean): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'onConnected isConnected:' + isConnected);
@@ -275,17 +275,17 @@ class MyCallBackMsg extends CallBackMsg {
   }
 
   /**
-   * 操作 tag 接口回调
+   * Tag operation interface callback
    * @param jTagMessage
    * export class JTagMessage {
-   * sequence?: number //对应操作id，全局不要重复
-   * code?: number //0成功，JTagMessage.CODE_TIME_OUT超时
+   * sequence?: number //Corresponding operation id, should not be duplicated globally
+   * code?: number //0 success, JTagMessage.CODE_TIME_OUT timeout
    * op?: string
-   * tags?: string[] //对应数据
-   * curr?: number //数据当前页数，页数从1开始
-   * total?: number //数据总页数
+   * tags?: string[] //Corresponding data
+   * curr?: number //Current page number of data, page number starts from 1
+   * total?: number //Total page number of data
    * msg?: string
-   * validated?:boolean //checkTagBindState 查询tag是否存在
+   * validated?:boolean //checkTagBindState query if tag exists
    * }
    */
   onTagOperatorResult(jTagMessage: JTagMessage): void {
@@ -294,13 +294,13 @@ class MyCallBackMsg extends CallBackMsg {
   }
 
   /**
-   * 操作 Alias 接口回调
+   * Alias operation interface callback
    * @param jAliasMessage
    * export class JAliasMessage {
-   * sequence?: number //对应操作id，全局不要重复
-   * code?: number //0成功，JAliasMessage.CODE_TIME_OUT超时
+   * sequence?: number //Corresponding operation id, should not be duplicated globally
+   * code?: number //0 success, JAliasMessage.CODE_TIME_OUT timeout
    * op?: string
-   * alias?: string //对应数据
+   * alias?: string //Corresponding data
    * curr?: number 
    * total?: number 
    * msg?: string
@@ -312,15 +312,15 @@ class MyCallBackMsg extends CallBackMsg {
   }
 
   /**
-   * 通知点击事件回调
+   * Notification click event callback
    * @param jMessage
    *
    * export class JMessage {
-   * msgId?: string //通知id
-   * title?: string //通知标题
-   * content?: string//通知内容
-   * extras?: Record<string, Object>//自定义数据
-   * channel?: number //数据来源通道 0:厂商通道 1:极光通道（开始支持的版本：JPush HarmonyOS SDK v1.3.0）
+   * msgId?: string //Notification id
+   * title?: string //Notification title
+   * content?: string//Notification content
+   * extras?: Record<string, Object>//Custom data
+   * channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (Supported from: JPush HarmonyOS SDK v1.3.0)
    * }
    */
   onClickMessage(jMessage: JMessage) {
@@ -329,16 +329,16 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
   /**
-   * 通知到达事件回调（仅通过极光通道下发通知会触发此函数，通过鸿蒙系统通道下发通知由设备系统处理，暂不支持回调）
-   * 开始支持的版本：JPush HarmonyOS SDK v1.3.0
+   * Notification arrival event callback (Only notifications delivered through JiGuang channel will trigger this function. Notifications delivered through HarmonyOS system channel are handled by the device system, callback is not supported currently)
+   * Supported from: JPush HarmonyOS SDK v1.3.0
    * @param jMessage
    *
    * export class JMessage {
-   * msgId?: string //通知id
-   * title?: string //通知标题
-   * content?: string//通知内容
-   * extras?: Record<string, Object>//自定义数据
-   * channel?: number //数据来源通道 0:厂商通道 1:极光通道（实际情况，此处获取到的值只有可能是1）
+   * msgId?: string //Notification id
+   * title?: string //Notification title
+   * content?: string//Notification content
+   * extras?: Record<string, Object>//Custom data
+   * channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (In actual situation, the value obtained here can only be 1)
    * }
    */
   onArrivedMessage(jMessage: JMessage) {
@@ -347,16 +347,16 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
   /**
-   * 通知在前台不展示功能生效时触发的事件回调
-   * 开始支持的版本：JPush HarmonyOS SDK v1.3.0
+   * Event callback triggered when notification not displayed in foreground function takes effect
+   * Supported from: JPush HarmonyOS SDK v1.3.0
    * @param jMessage
    *
    * export class JMessage {
-   * msgId?: string //通知id
-   * title?: string //通知标题
-   * content?: string//通知内容
-   * extras?: Record<string, Object>//自定义数据
-   * channel?: number //数据来源通道 0:厂商通道 1:极光通道
+   * msgId?: string //Notification id
+   * title?: string //Notification title
+   * content?: string//Notification content
+   * extras?: Record<string, Object>//Custom data
+   * channel?: number //Data source channel 0: vendor channel 1: JiGuang channel
    * }
    */
   onUnShowMessage(jMessage: JMessage) {
@@ -365,21 +365,21 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
    /**
-   * 自定义信息回调
-   *  回调一：冷启动调用sdk初始化后回调之前还没有回调的信息
-   *  回调二：app存活时会直接回调信息
-   *  想要触发自定义信息走厂商通道下发时回调，请关注接口「customMessageBackgroundData」说明，或查看集成指南的「配置自定义信息」说明。
+   * Custom message callback
+   *  Callback 1: After cold start call SDK initialization, callback information that has not been called back before
+   *  Callback 2: When the app is alive, the information will be directly called back
+   *  To trigger custom message delivered via vendor channel callback, please pay attention to the interface "customMessageBackgroundData" description, or check the "Configure Custom Message" description in the integration guide.
    * @param jCustomMessage
    *
    * export class JCustomMessage {
-   *  msgId?: string //通知id
-   *  title?: string //通知标题
-   *  content?: string //通知内容
-   *  contentType?: string //通知内容类型
-   *  extras?: Record<string, Object> //通知自定义键值对
-   *  ttl?: number //后台下发的信息过期时间，单位秒
-   *  stime?: number //后台下发时间，毫秒
-   *  channel?: number //数据来源通道 0:厂商通道 1:极光通道（开始支持的版本：JPush HarmonyOS SDK v1.3.0）
+   *  msgId?: string //Notification id
+   *  title?: string //Notification title
+   *  content?: string //Notification content
+   *  contentType?: string //Notification content type
+   *  extras?: Record<string, Object> //Notification custom key-value pairs
+   *  ttl?: number //Information expiration time issued by backend, in seconds
+   *  stime?: number //Backend delivery time, in milliseconds
+   *  channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (Supported from: JPush HarmonyOS SDK v1.3.0)
    * }
    */
   onCustomMessage(jCustomMessage: JCustomMessage) {
@@ -388,17 +388,17 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
   /**
-   * 通知扩展消息回调
-   * 想要触发通知扩展消息走厂商通道下发时回调，请关注接口「extraMessageBackgroundData」、「receiveExtraDataMessage」说明，或查看集成指南的「配置通知扩展消息」说明。
+   * Notification extension message callback
+   * To trigger notification extension message delivered via vendor channel callback, please pay attention to the interface "extraMessageBackgroundData", "receiveExtraDataMessage" description, or check the "Configure Notification Extension Message" description in the integration guide.
    * 
    * @param jMessageExtra
    *
    * export class JMessageExtra {
-   * msgId?: string //通知id
-   * title?: string //通知标题
-   * content?: string//通知内容
-   * extras?: Record<string, Object>//自定义数据
-   * extraData?: string//通知扩展消息的自定义数据
+   * msgId?: string //Notification id
+   * title?: string //Notification title
+   * content?: string//Notification content
+   * extras?: Record<string, Object>//Custom data
+   * extraData?: string//Custom data of notification extension message
    * }
    */
   onJMessageExtra(jme: JMessageExtra) {
@@ -407,12 +407,12 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
   /**
-   * VoIP呼叫消息回调
-   * 想要触发VoIP呼叫消息走厂商通道下发时回调，请关注接口「voIPMessageBackgroundData」说明，或查看集成指南的「配置推送VoIP呼叫消息」说明。
+   * VoIP call message callback
+   * To trigger VoIP call message delivered via vendor channel callback, please pay attention to the interface "voIPMessageBackgroundData" description, or check the "Configure Push VoIP Call Message" description in the integration guide.
    * 
    * export class JMessageVoIP {
-   * msgId?: string //通知id
-   * extraData?: string //VoIP自定义数据
+   * msgId?: string //Notification id
+   * extraData?: string //VoIP custom data
    }
    * @param jmVoIP
    */
@@ -422,12 +422,12 @@ class MyCallBackMsg extends CallBackMsg {
   }
   
   /**
-   * 手机号操作结果回调
+   * Mobile number operation result callback
    * @param jMobileNumberMessage
    *
    * export class JMobileNumberMessage {
-   * sequence?: number //对应操作id，全局不要重复
-   * code?: number //0成功
+   * sequence?: number //Corresponding operation id, should not be duplicated globally
+   * code?: number //0 success
    * }
    */
   onMobileNumberOperatorResult(jMobileNumberMessage: JMobileNumberMessage) {
@@ -437,11 +437,11 @@ class MyCallBackMsg extends CallBackMsg {
   
    /**
    * export class JCmdMessage {
-   * public static CMD_PUSH_STOP = 2007 //通知停止 设置回调
-   * public static CMD_PUSH_RESUME = 2006 //	通知恢复 设置回调
-   * cmd?: number //操作类型
-   * errorCode?: number //状态码
-   * msg?: string //内容
+   * public static CMD_PUSH_STOP = 2007 //Notification stop setting callback
+   * public static CMD_PUSH_RESUME = 2006 //Notification resume setting callback
+   * cmd?: number //Operation type
+   * errorCode?: number //Status code
+   * msg?: string //Content
    * extra?: Record<string, Object>
    * }
    * @param cmdMessage
@@ -456,56 +456,56 @@ class MyCallBackMsg extends CallBackMsg {
 JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
 ```
 
-### 参数说明
+### Parameter Description
 
-- callBackMsg: 接收sdk数据回调的类，需继承CallBackMsg接口
+- callBackMsg: class for receiving SDK data callback, needs to extend CallBackMsg interface
 
 
-### 回调方法明细
+### Callback Method Details
 
-#### 注册结果回调（onRegister）
-注册结果回调
+#### Registration Result Callback (onRegister)
+Registration result callback
 
-##### 接口定义
+##### Interface Definition
 ```ts
     /**
-     * 注册结果回调
+     * Registration result callback
      *
      * @param registrationId  rid   
      */		
 	onRegister(registrationId: string)
 ```
 
-#### 长连接状态回调（isConnected）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+#### Long Connection Status Callback (isConnected)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
     /**
-     * 长连接是否连接成功
+     * Whether long connection is successful
      *
-     * 在开启推送业务功能后会进行长连接，连接成功/失败均会回调此方法
+     * After enabling push business function, long connection will be established, this method will be called back on connection success/failure
      *
-     * @param isConnected  长连接是否连接成功，true为成功；false为失败   
+     * @param isConnected  Whether long connection is successful, true for success; false for failure   
      */		
 	onConnected(isConnected: boolean)
 ```
 
-#### 通知点击事件回调（onClickMessage）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+#### Notification Click Event Callback (onClickMessage)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
     /**
-     * 通知点击事件回调
+     * Notification click event callback
        export class JMessage {
-       msgId?: string //通知id
-       title?: string //通知标题
-       content?: string //通知内容
-       extras?: Record<string, Object> //自定义数据
-       channel?: number //数据来源通道 0:厂商通道 1:极光通道（开始支持的版本：JPush HarmonyOS SDK v1.3.0）
+       msgId?: string //Notification id
+       title?: string //Notification title
+       content?: string //Notification content
+       extras?: Record<string, Object> //Custom data
+       channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (Supported from: JPush HarmonyOS SDK v1.3.0)
        }
      *
      * @param jMessage  
@@ -513,21 +513,21 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
 	onClickMessage(jMessage: JMessage)
 ```
 
-#### 通知到达事件回调（onArrivedMessage）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
-说明：仅通过极光通道下发通知会触发此函数，通过鸿蒙系统通道下发通知由设备系统处理，暂不支持回调
+#### Notification Arrival Event Callback (onArrivedMessage)
+Supported from: JPush HarmonyOS SDK v1.3.0
+Note: Only notifications delivered through JiGuang channel will trigger this function. Notifications delivered through HarmonyOS system channel are handled by the device system, callback is not supported currently
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
     /**
-     * 通知到达事件回调
+     * Notification arrival event callback
        export class JMessage {
-       msgId?: string //通知id
-       title?: string //通知标题
-       content?: string //通知内容
-       extras?: Record<string, Object> //自定义数据
-       channel?: number //数据来源通道 0:厂商通道 1:极光通道（实际情况，此处获取到的值只有可能是1）
+       msgId?: string //Notification id
+       title?: string //Notification title
+       content?: string //Notification content
+       extras?: Record<string, Object> //Custom data
+       channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (In actual situation, the value obtained here can only be 1)
        }
      *
      * @param jMessage  
@@ -535,20 +535,20 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
 	onArrivedMessage(jMessage: JMessage)
 ```
 
-#### 通知在前台不展示功能回调（onUnShowMessage）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+#### Notification Not Displayed in Foreground Function Callback (onUnShowMessage)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
     /**
-     * 通知在前台不展示功能生效时触发的事件回调
+     * Event callback triggered when notification not displayed in foreground function takes effect
        export class JMessage {
-       msgId?: string //通知id
-       title?: string //通知标题
-       content?: string //通知内容
-       extras?: Record<string, Object> //自定义数据
-       channel?: number //数据来源通道 0:厂商通道 1:极光通道
+       msgId?: string //Notification id
+       title?: string //Notification title
+       content?: string //Notification content
+       extras?: Record<string, Object> //Custom data
+       channel?: number //Data source channel 0: vendor channel 1: JiGuang channel
        }
      *
      * @param jMessage  
@@ -556,22 +556,22 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
 	onUnShowMessage(jMessage: JMessage)
 ```
 
-#### 交互事件回调（onCommandResult）
+#### Interaction Event Callback (onCommandResult)
 
-##### 接口定义
+##### Interface Definition
 
 ```
   /**
-   * 交互事件回调
+   * Interaction event callback
    * @param cmdMessage
    * export class JCmdMessage {
-   * public static CMD_PUSH_STOP = 2007 //通知停止 设置回调
-   * public static CMD_PUSH_RESUME = 2006 //	通知恢复 设置回调
-   * public static readonly CMD_TOKEN = 10000 //	token 注册回调（开始支持的版本：JPush HarmonyOS SDK v1.3.0）
+   * public static CMD_PUSH_STOP = 2007 //Notification stop setting callback
+   * public static CMD_PUSH_RESUME = 2006 //Notification resume setting callback
+   * public static readonly CMD_TOKEN = 10000 //Token registration callback (Supported from: JPush HarmonyOS SDK v1.3.0)
    *
-   * cmd?: number  //操作事件，2007通知停止，2006恢复通知
-   * errorCode?: number //0表示成功，其他为错误
-   * msg?: string //内容信息
+   * cmd?: number  //Operation event, 2007 notification stop, 2006 resume notification
+   * errorCode?: number //0 indicates success, others are errors
+   * msg?: string //Content information
    * extra?: Record<string, Object>
    * }
    */
@@ -588,110 +588,111 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
         </tr>
         <tr >
             <th >0</th>
-            <th >失败 code</th>
-            <th>失败信息</th>
-            <th>注册失败</th>
+            <th >Failure code</th>
+            <th>Failure information</th>
+            <th>Registration failed</th>
         </tr>
         <tr >
             <th >2006</th>
             <th >0</th>
             <th>success</th>
-            <th>onResume 设置回调</th>
+            <th>onResume setting callback</th>
         </tr>
         <tr >
             <th >2007</th>
             <th >0</th>
             <th>success</th>
-            <th>onStop 设置回调</th>
+            <th>onStop setting callback</th>
         </tr>
         <tr >
             <th >1000</th>
             <th >0/1</th>
             <th>success/fail</th>
-            <th>获取token，0：成功，1：失败</th>
+            <th>Get token, 0: success, 1: failure</th>
         </tr>
     </table>
 </div>
 
-#### 后台自定义信息回调（onCustomMessage）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+#### Backend Custom Message Callback (onCustomMessage)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-##### 接口定义
+##### Interface Definition
 
 ```
   /**
-   * 自定义信息通知回调
-   *  回调一：冷启动调用sdk初始化后回调之前还没有回调的信息
-   *  回调二：app存活时会直接回调信息
-   *  想要有自定义信息回调，还需查看集成指南的自定义信息集成配置方式
+   * Custom message notification callback
+   *  Callback 1: After cold start call SDK initialization, callback information that has not been called back before
+   *  Callback 2: When the app is alive, the information will be directly called back
+   *  To have custom message callback, please also check the integration guide's custom message integration configuration method
    * @param jCustomMessage
    *
    * export class JCustomMessage {
-   *  msgId?: string //通知id
-   *  title?: string //通知标题
-   *  content?: string //通知内容
-   *  contentType?: string //通知内容类型
-   *  extras?: Record<string, Object> //通知自定义键值对
-   *  ttl?: number //后台下发的信息过期时间，单位秒
-   *  stime?: number //后台下发时间，毫秒
-   *  channel?: number //数据来源通道 0:厂商通道 1:极光通道（开始支持的版本：JPush HarmonyOS SDK v1.3.0）
+
+   *  msgId?: string //Notification id
+   *  title?: string //Notification title
+   *  content?: string //Notification content
+   *  contentType?: string //Notification content type
+   *  extras?: Record<string, Object> //Notification custom key-value pairs
+   *  ttl?: number //Information expiration time issued by backend, in seconds
+   *  stime?: number //Backend delivery time, in milliseconds
+   *  channel?: number //Data source channel 0: vendor channel 1: JiGuang channel (Supported from: JPush HarmonyOS SDK v1.3.0)
    * }
    */
-  onCustomMessage(jCustomMessage: JCustomMessage)；
+  onCustomMessage(jCustomMessage: JCustomMessage);
 ```
 
-#### 通知扩展消息回调（onJMessageExtra）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+#### Notification Extension Message Callback (onJMessageExtra)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-##### 接口定义
+##### Interface Definition
 
 ```
   /**
-   * 通知扩展消息回调
+   * Notification extension message callback
    * @param jMessageExtra
    *
    * export class JMessageExtra {
-   * msgId?: string //通知id
-   * title?: string //通知标题
-   * content?: string//通知内容
-   * extras?: Record<string, Object>//自定义数据
-   * extraData?: string//通知扩展消息的自定义数据
+   * msgId?: string //Notification id
+   * title?: string //Notification title
+   * content?: string//Notification content
+   * extras?: Record<string, Object>//Custom data
+   * extraData?: string//Custom data of notification extension message
    * }
    */
   onJMessageExtra(jme: JMessageExtra);
 ```
 
-#### VoIP呼叫消息回调（onJMessageVoIP）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+#### VoIP Call Message Callback (onJMessageVoIP)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-##### 接口定义
+##### Interface Definition
 
 ```
    /**
-   * VoIP呼叫消息回调
+   * VoIP call message callback
    * export class JMessageVoIP {
-   * msgId?: string //通知id
-   * extraData?: string //VoIP自定义数据
+   * msgId?: string //Notification id
+   * extraData?: string //VoIP custom data
    }
    * @param jmVoIP
    */
-  onJMessageVoIP(jmVoIP: JMessageVoIP)；
+  onJMessageVoIP(jmVoIP: JMessageVoIP);
 ```
 
-#### 操作 tag 接口回调（onTagOperatorResult）
+#### Tag Operation Interface Callback (onTagOperatorResult)
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
    /**
-    * 操作 tag 接口回调
+    * Tag operation interface callback
       export class JTagMessage {
-      sequence?: number //对应操作id，全局不要重复
-      code?: number //0成功，JTagMessage.CODE_TIME_OUT超时
+      sequence?: number //Corresponding operation id, should not be duplicated globally
+      code?: number //0 success, JTagMessage.CODE_TIME_OUT timeout
       op?: string
-      tags?: string[] //对应数据
-      curr?: number //数据当前页数，页数从1开始
-      total?: number //数据总页数
+      tags?: string[] //Corresponding data
+      curr?: number //Current page number of data, page number starts from 1
+      total?: number //Total page number of data
       msg?: string
       }
     *
@@ -700,19 +701,19 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
   onTagOperatorResult(jTagMessage: JTagMessage)
 ```
 
-#### 操作 Alias 接口回调（onAliasOperatorResult）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+#### Alias Operation Interface Callback (onAliasOperatorResult)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
   /**
-   * 操作 Alias 接口回调
+   * Alias operation interface callback
      export class JAliasMessage {
-      sequence?: number //对应操作id，全局不要重复
-      code?: number //0成功，JAliasMessage.CODE_TIME_OUT超时
+      sequence?: number //Corresponding operation id, should not be duplicated globally
+      code?: number //0 success, JAliasMessage.CODE_TIME_OUT timeout
       op?: string
-      alias?: string //对应数据
+      alias?: string //Corresponding data
       curr?: number
       total?: number
       msg?: string
@@ -723,17 +724,17 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
   onAliasOperatorResult(jAliasMessage: JAliasMessage)
 ```
 
-#### 操作手机号接口回调（onMobileNumberOperatorResult）
-开始支持的版本：JPush HarmonyOS SDK v1.1.1
+#### Mobile Number Operation Interface Callback (onMobileNumberOperatorResult)
+Supported from: JPush HarmonyOS SDK v1.1.1
 
-##### 接口定义
+##### Interface Definition
 
 ```ts
   /**
-   * 操作手机号接口回调
+   * Mobile number operation interface callback
      export class JMobileNumberMessage {
-      sequence?: number //对应操作id，全局不要重复
-      code?: number //0成功
+      sequence?: number //Corresponding operation id, should not be duplicated globally
+      code?: number //0 success
      }
    *
    * @param jMobileNumberMessage
@@ -741,29 +742,29 @@ JPushInterface.setCallBackMsg(new MyCallBackMsg(this.context))
   onMobileNumberOperatorResult(jMobileNumberMessage: JMobileNumberMessage)
 ```
 
-## 通知跳转数据接收（setClickWant）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+## Notification Jump Data Receiving (setClickWant)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-### 功能说明
-为了能接收到通知点击后回调的对应数据
-在通知跳转页面UIAbility的onCreate、onNewWant中调用：传入want
-然后会通过上面设置的回调接口CallBackMsg类中的onClickMessage方法回调
+### Functional Description
+To receive corresponding data after notification click
+Call in UIAbility's onCreate and onNewWant for notification jump page: pass in want
+Then it will callback through the onClickMessage method in the CallBackMsg class set above
 
 
-> * 请先[setAppKey](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E9%85%8D%E7%BD%AE%E6%9E%81%E5%85%89-appkey%EF%BC%88setappkey%EF%BC%89)，否则调用无效
+> * Please [setAppKey](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E9%85%8D%E7%BD%AE%E6%9E%81%E5%85%89-appkey%EF%BC%88setappkey%EF%BC%89) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 
 ```ts
    /**
-   * 在通知跳转页面UIAbility的onCreate、onNewWant中调用：传入want，通过上面的onClickMessage接口回调自定义数据
+   * Call in UIAbility's onCreate and onNewWant for notification jump page: pass in want, callback custom data through the onClickMessage interface above
    *
    * @param want
    */
     setClickWant(want: Want): Promise<JMessage | undefined>
 ```
 
-### 代码示例
+### Code Example
 
 ```ts
 onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -781,499 +782,500 @@ private async setClickWant(want: Want) {
 }
 ```
 
-### 参数说明
+### Parameter Description
 
-- want：为UIAbility中的want
+- want: the want in UIAbility
 
 - return
-  - 反回数据，JMessage表示正确处理并反回了数据对象，undefined表示没有数据或不是极光的数据或异常出错
+  - Return data, JMessage indicates correctly processed and returned data object, undefined indicates no data or not JiGuang data or exception error
 
 
-## 停止通知（stopPush）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Stop Notification (stopPush)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 结果在onCommandResult(cmdMessage: JCmdMessage)回调
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * Result is in onCommandResult(cmdMessage: JCmdMessage) callback
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 停止通知
+     * Stop notification
      *
      */
     stopPush()
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JPushInterface.stopPush()
 ```
 
-### 参数说明
+### Parameter Description
 
-- 无
+- None
 
-## 恢复通知（resumePush）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Resume Notification (resumePush)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 结果在onCommandResult(cmdMessage: JCmdMessage)回调
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * Result is in onCommandResult(cmdMessage: JCmdMessage) callback
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 恢复通知
+     * Resume notification
      *
      */
     resumePush()
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JPushInterface.resumePush()
 ```
 
-### 参数说明
+### Parameter Description
 
-- 无
+- None
 
-## 通知状态查询（isPushStopped）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Notification Status Query (isPushStopped)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 通知状态查询
+     * Notification status query
      *
      */
     isPushStopped(): boolean | undefined
 ```
 
-### 代码示例
+### Code Example
 
 ```
 let isPushStopped = JPushInterface.isPushStopped()
 ```
 
-### 参数说明
+### Parameter Description
 
-- 反回值：true停止，false正常，undefined没有初始化等异常情况
+- Return value: true for stopped, false for normal, undefined for uninitialized or other abnormal conditions
 
-## 标签与别名-api
+## Tag and Alias APIs
 
-### 新增标签（addTags）
+### Add Tags (addTags)
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 增加指定tag，累加逻辑，之前设置的标签依然存在
+     * Add specified tags, accumulative logic, previously set tags still exist
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param tags     标签数组，每个tag命名长度限制为40字节，最多支持设置1000个tag，且单次操作总长度不得超过5000字节
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param tags     Tag array, each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes
      */
     addTags(sequence: number, tags: string[])
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
 JPushInterface.addTags(this.sequence++, ["ccc", "ddddd"])
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 - tags
-  - 每次调用至少新增一个 tag。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Add at least one tag per call.
+  - Valid tag composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters @!#$&*+=.|.
+  - Limit: Each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes. (Length judgment needs UTF-8 encoding)
+Single device supports up to 1000 tags. App global tag count is unlimited.
 
 
-### 删除标签（deleteTags）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Delete Tags (deleteTags)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 删除指定tag，删除逻辑，会删除指定的标签
+     * Delete specified tags, delete logic, will delete specified tags
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param tags     标签数组，每个tag命名长度限制为40字节，最多支持设置1000个tag，且单次操作总长度不得超过5000字节
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param tags     Tag array, each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes
      */
     deleteTags(sequence: number, tags: string[])
 ```
 
-#### 代码示例
+#### Code Example
 ```ts
   JPushInterface.deleteTags(this.sequence++, ["ccc"])
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 - tags
-  - 每次调用至少删除一个 tag。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Delete at least one tag per call.
+  - Valid tag composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters @!#$&*+=.|.
+  - Limit: Each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes. (Length judgment needs UTF-8 encoding)
+Single device supports up to 1000 tags. App global tag count is unlimited.
 
 
 
-### 设置标签（setTags）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Set Tags (setTags)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 更新指定tag，覆盖逻辑，之前添加的tag会清空
+     * Update specified tags, override logic, previously added tags will be cleared
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param tags     标签数组，每个tag命名长度限制为40字节，最多支持设置1000个tag，且单次操作总长度不得超过5000字节
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param tags     Tag array, each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes
      */
     setTags(sequence: number, tags: string[])
 ```
 
-#### 代码示例
+#### Code Example
 ```ts
 JPushInterface.setTags(this.sequence++, ["xxx", "yyy"])
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 - tags
-  - 每次调用至少新增一个 tag。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Add at least one tag per call.
+  - Valid tag composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters @!#$&*+=.|.
+  - Limit: Each tag name length is limited to 40 bytes, up to 1000 tags can be set, and the total length of a single operation must not exceed 5000 bytes. (Length judgment needs UTF-8 encoding)
+Single device supports up to 1000 tags. App global tag count is unlimited.
 
 
 
 
-### 查询指定标签的绑定状态（checkTagBindState）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Check Tag Bind State (checkTagBindState)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 查询指定tag
+     * Query specified tag
      * 
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param tag      标签，每个tag命名长度限制为40字节
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param tag      Tag, each tag name length is limited to 40 bytes
      */
     checkTagBindState(sequence: number, tag: string) 
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
  JPushInterface.checkTagBindState(this.sequence++, "ccc")
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 - tags
-  - 被查询的 tag
+  - The tag being queried
 
 
-### 清除所有标签（cleanTags）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Clean All Tags (cleanTags)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 删除所有tag，清空逻辑，会删除所有的标签
+     * Delete all tags, clear logic, will delete all tags
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
      */
     cleanTags(sequence: number)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
 JPushInterface.cleanTags(this.sequence++)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 
 
-### 查询所有标签（getTags）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Get All Tags (getTags)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89ge)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onTagOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89ge) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 查询所有tag，获取逻辑，会获取所有标签
+     * Query all tags, get logic, will get all tags
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param curr  获取当前的页数，开始页数值为1
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param curr  Get current page number, starting page number is 1
      */
     getTags(sequence: number, curr: number)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
 JPushInterface.getTags(this.sequence++, 1)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation.
 
 
 
-### 设置别名（setAlias）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Set Alias (setAlias)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 设置alias
+     * Set alias
      * 
-     * 同一个应用程序内，对不同的用户，建议取不同的别名。这样，尽可能根据别名来唯一确定用户
+     * Within the same application, it is recommended to use different aliases for different users. This way, users can be uniquely identified by alias as much as possible
      * 
-     * 不限定一个别名只能指定一个用户
+     * There is no limit that one alias can only designate one user
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
-     * @param alias    有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&*+=.|。限制：alias命名长度限制为 40 字节（判断长度需采用 UTF-8 编码）
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
+     * @param alias    Valid alias composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters@!#$&*+=.|. Limit: alias name length is limited to 40 bytes (length judgment needs UTF-8 encoding)
      *                             
      */
     setAlias(sequence: number, alias: string)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
  JPushInterface.setAlias(this.sequence++, "gggdd")
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation, it is recommended to use a different number sequence each time.
 - alias
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - Set a valid alias each time, overwriting the previous setting.
+  - Valid alias composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters @!#$&*+=.|.
+  - Limit: alias name length is limited to 40 bytes. (Length judgment needs UTF-8 encoding)
 
 
 
-### 查询别名（getAlias）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Get Alias (getAlias)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 获取alias
+     * Get alias
      * 
-     * 同一个应用程序内，对不同的用户，建议取不同的别名。这样，尽可能根据别名来唯一确定用户
+     * Within the same application, it is recommended to use different aliases for different users. This way, users can be uniquely identified by alias as much as possible
      * 
-     * 不限定一个别名只能指定一个用户
+     * There is no limit that one alias can only designate one user
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
      */
     getAlias(sequence: number)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
 JPushInterface.getAlias(this.sequence++)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation, it is recommended to use a different number sequence each time.
 
 
 
-### 删除别名（deleteAlias）
-开始支持的版本：JPush HarmonyOS SDK v1.0.0
+### Delete Alias (deleteAlias)
+Supported from: JPush HarmonyOS SDK v1.0.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
-> * 如果环境没有问题，[onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89)会回调结果
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
+> * If the environment is fine, [onAliasOperatorResult](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E8%AE%BE%E7%BD%AE%E5%9B%9E%E8%B0%83%E6%8E%A5%E5%8F%A3%EF%BC%88setcallbackmsg%EF%BC%89) will callback the result
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 清除alias
+     * Clear alias
      *
-     * 同一个应用程序内，对不同的用户，建议取不同的别名。这样，尽可能根据别名来唯一确定用户
+     * Within the same application, it is recommended to use different aliases for different users. This way, users can be uniquely identified by alias as much as possible
      * 
-     * 不限定一个别名只能指定一个用户
+     * There is no limit that one alias can only designate one user
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation
      */
     deleteAlias(sequence: number)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
 JPushInterface.deleteAlias(this.sequence++)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
+  - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation, it is recommended to use a different number sequence each time.
 
-## 设置手机号（setMobileNumber）
-开始支持的版本：JPush HarmonyOS SDK v1.1.1
+## Set Mobile Number (setMobileNumber)
+Supported from: JPush HarmonyOS SDK v1.1.1
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 设置手机号
+     * Set mobile number
      *
-     * @param sequence 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
-     * @param mobileNumber 手机号
+     * @param sequence User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation, it is recommended to use a different number sequence each time.
+     * @param mobileNumber Mobile number
      */
     setMobileNumber(sequence: number, mobileNumber: string)
 ```
 
-### 代码示例
+### Code Example
 
 ```
   JPushInterface.setMobileNumber(this.sequence++,"155xxxxxxxx)
 ```
 
-### 参数说明
+### Parameter Description
 
 - sequence
-    - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
+    - User-defined operation sequence number, returned together with operation result, used to identify the uniqueness of an operation, it is recommended to use a different number sequence each time.
 - mobileNumber
-    - 手机号
+    - Mobile number
 
-## 设置角标（setBadgeNumber）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Set Badge Number (setBadgeNumber)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 设置角标
+     * Set badge number
      *
-     * @param badgeNumber 角标值
+     * @param badgeNumber Badge value
      */
     setBadgeNumber(badgeNumber: number)
 ```
 
-### 代码示例
+### Code Example
 
 ```
   JPushInterface.setBadgeNumber(0)
 ```
 
-### 参数说明
+### Parameter Description
 
 - badgeNumber
-    - 角标值
+    - Badge value
 
-## 自定义信息接收（customMessageBackgroundData）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
-> * 此函数仅处理自定义消息走鸿蒙下发的场景，如果业务用到自定义消息，请务必按照集成指南文档中：[配置自定义信息](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置自定义信息)进行操作
+## Custom Message Receiving (customMessageBackgroundData)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 接口定义
+### Functional Description
+> * This function only handles the scenario where custom messages are delivered via HarmonyOS. If your business uses custom messages, please follow the operations in the integration guide document: [Configure Custom Messages](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置自定义信息)
+
+### Interface Definition
 
 ```
     /**
-     * 自定义消息集成使用
-     * 后台自定义信息接收
-     * @param data BACKGROUND消息
+     * Custom message integration use
+     * Backend custom message receiving
+     * @param data BACKGROUND message
      */
     customMessageBackgroundData(data: pushCommon.PushPayload): Promise<boolean>
 ```
 
-### 代码示例
+### Code Example
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -1284,10 +1286,10 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const TAG: string = 'JPUSH-JLog-PushMessageAbility'
 export default class PushMessageAbility extends UIAbility {
   onCreate(): void {
-    try { // receiveMessage中的参数固定为BACKGROUND-------后台自定义信息接收
+    try { // The parameter in receiveMessage is fixed as BACKGROUND-------Backend custom message receiving
       pushService.receiveMessage('BACKGROUND', this, async (data: pushCommon.PushPayload) => {
         let jg = await JPushInterface.customMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true, it has been processed
           return
         }
       });
@@ -1297,32 +1299,32 @@ export default class PushMessageAbility extends UIAbility {
 }
 ```
 
-### 参数说明
+### Parameter Description
 
 - data
-    - receiveMessage中的参数固定为BACKGROUND数据，即后台数据
+    - The parameter in receiveMessage is fixed as BACKGROUND data, i.e. backend data
 - return
-    - 反回数据，true表示正确处理了，false表示不是极光的数据或异常出错
+    - Return data, true indicates correctly processed, false indicates not JiGuang data or exception error
 
-## VoIP呼叫消息接收（voIPMessageBackgroundData）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## VoIP Call Message Receiving (voIPMessageBackgroundData)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 此函数仅处理VoIP呼叫消息走鸿蒙下发的场景，如果业务用到VoIP呼叫消息，请务必按照集成指南文档中：[配置推送VoIP呼叫消息](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置推送voip呼叫消息)进行操作
+> * This function only handles the scenario where VoIP call messages are delivered via HarmonyOS. If your business uses VoIP call messages, please follow the operations in the integration guide document: [Configure Push VoIP Call Messages](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置推送voip呼叫消息)
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * VoIP呼叫消息集成使用
-     * VoIP呼叫消息接收
-     * @param data VoIP消息
+     * VoIP call message integration use
+     * VoIP call message receiving
+     * @param data VoIP message
      */
     voIPMessageBackgroundData(data: pushCommon.PushPayload): Promise<boolean>
 ```
 
-### 代码示例
+### Code Example
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -1336,7 +1338,7 @@ export default class PushMessageAbility extends UIAbility {
     try {
       pushService.receiveMessage('VoIP', this, async (data) => {
         let jg = await JPushInterface.voIPMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true, it has been processed
           return
         }
       });
@@ -1349,32 +1351,32 @@ export default class PushMessageAbility extends UIAbility {
 }
 ```
 
-### 参数说明
+### Parameter Description
 
 - data
-    - receiveMessage中的参数固定为VoIP数据，即通VoIP呼叫消息
+    - The parameter in receiveMessage is fixed as VoIP data, i.e. VoIP call message
 - return
-    - 反回数据，true表示正确处理了，false表示不是极光的数据或异常出错
+    - Return data, true indicates correctly processed, false indicates not JiGuang data or exception error
 
-## 通知扩展消息接收--进程存活时（extraMessageBackgroundData）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Notification Extension Message Receiving--Process Alive (extraMessageBackgroundData)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 此函数仅处理通知扩展消息走鸿蒙下发的场景，如果业务用到通知扩展消息，请务必按照集成指南文档中：[配置通知扩展消息](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置通知扩展消息)进行操作
+> * This function only handles the scenario where notification extension messages are delivered via HarmonyOS. If your business uses notification extension messages, please follow the operations in the integration guide document: [Configure Notification Extension Messages](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置通知扩展消息)
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 通知扩展消息集成使用
-     * 通知扩展消息接收
-     * @param data IM消息
+     * Notification extension message integration use
+     * Notification extension message receiving
+     * @param data IM message
      */
     extraMessageBackgroundData(data: pushCommon.PushPayload): Promise<boolean>
 ```
 
-### 代码示例
+### Code Example
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -1385,10 +1387,10 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const TAG: string = 'JPUSH-JLog-PushMessageAbility'
 export default class PushMessageAbility extends UIAbility {
   onCreate(): void {
-    try { // receiveMessage中的参数固定为IM-------拓展通知接收
+    try { // The parameter in receiveMessage is fixed as IM-------Extension notification receiving
       pushService.receiveMessage('IM', this, async (data) => {
         let jg = await JPushInterface.extraMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true, it has been processed
           return
         }
       });
@@ -1398,33 +1400,33 @@ export default class PushMessageAbility extends UIAbility {
 }
 ```
 
-### 参数说明
+### Parameter Description
 
 - data
-    - receiveMessage中的参数固定为IM数据，即通知扩展消息
+    - The parameter in receiveMessage is fixed as IM data, i.e. notification extension message
 - return
-    - 反回数据，true表示正确处理了，false表示不是极光的数据或异常出错
+    - Return data, true indicates correctly processed, false indicates not JiGuang data or exception error
 
-## 通知扩展消息接收--进程不存在（receiveExtraDataMessage）
-开始支持的版本：JPush HarmonyOS SDK v1.1.0
+## Notification Extension Message Receiving--Process Not Exist (receiveExtraDataMessage)
+Supported from: JPush HarmonyOS SDK v1.1.0
 
-### 功能说明
+### Functional Description
 
-> * 此函数仅处理通知扩展消息走鸿蒙下发的场景，如果业务用到通知扩展消息，请务必按照集成指南文档中：[配置通知扩展消息](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置通知扩展消息)进行操作
+> * This function only handles the scenario where notification extension messages are delivered via HarmonyOS. If your business uses notification extension messages, please follow the operations in the integration guide document: [Configure Notification Extension Messages](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置通知扩展消息)
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 通知扩展消息集成使用
-     * 通知扩展消息接收
-     * @param rNEAbility 对应RemoteNotificationExtensionAbility
-     * @param data onReceiveMessage数据
+     * Notification extension message integration use
+     * Notification extension message receiving
+     * @param rNEAbility Corresponding RemoteNotificationExtensionAbility
+     * @param data onReceiveMessage data
      */
     receiveExtraDataMessage(rNEAbility: RemoteNotificationExtensionAbility, remoteNotificationInfo: pushCommon.RemoteNotificationInfo): Promise<JMessageExtra | undefined>
 ```
 
-### 代码示例
+### Code Example
 
 ```
 import { pushCommon, RemoteNotificationExtensionAbility } from '@kit.PushKit';
@@ -1441,7 +1443,7 @@ export default class RemoteNotificationExtAbility extends RemoteNotificationExte
     let jMessageExtra = await JPushInterface.receiveExtraDataMessage(this, remoteNotificationInfo);
     hilog.info(0x0000, TAG, 'onReceiveMessage jMessageExtra:' + JSON.stringify(jMessageExtra));
     // Return the replaced message content.
-    return {}//如果要修改通知可以反回有数据通知
+    return {}//If you want to modify the notification, you can return data notification
   }
 
   onDestroy(): void {
@@ -1451,36 +1453,36 @@ export default class RemoteNotificationExtAbility extends RemoteNotificationExte
 
 ```
 
-### 参数说明
+### Parameter Description
 
 - rNEAbility
-    - 对应RemoteNotificationExtensionAbility
+    - Corresponding RemoteNotificationExtensionAbility
 - data
-    - onReceiveMessage回调的参数数据，即通知扩展消息
+    - The parameter data of onReceiveMessage callback, i.e. notification extension message
 - return
-    - 反回数据，JMessageExtra表示正确处理并反回了数据对象，undefined表示不是极光的数据或异常出错
+    - Return data, JMessageExtra indicates correctly processed and returned data object, undefined indicates not JiGuang data or exception error
 
 
-## 前台不展示功能处理函数（defaultMessageBackgroundData）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+## Foreground Not Display Function Processing Function (defaultMessageBackgroundData)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-### 功能说明
+### Functional Description
 
-> * 如果使用前台不展示功能，请务必集成此函数，否则推送走鸿蒙通道下发，无法触发通知在前台不展示功能回调（onUnShowMessage），具体查看集成指南文档中：[前台不展示功能](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置「前台不展示功能」)进行操作
+> * If you use the foreground not display function, please integrate this function, otherwise push delivered via HarmonyOS channel cannot trigger the notification not displayed in foreground function callback (onUnShowMessage), please check the integration guide document: [Foreground Not Display Function](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#配置「前台不展示功能」) for operations
 
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 「前台不展示功能」集成使用
-     * 「前台不展示功能」数据接收
-     * @param data 「前台不展示功能」消息数据
+     * "Foreground Not Display Function" integration use
+     * "Foreground Not Display Function" data receiving
+     * @param data "Foreground Not Display Function" message data
      */
     defaultMessageBackgroundData(data: pushCommon.PushPayload): Promise<boolean>
 ```
 
-### 代码示例
+### Code Example
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -1494,7 +1496,7 @@ export default class PushMessageAbility extends UIAbility {
     try {
       pushService.receiveMessage('DEFAULT', this, async (data: pushCommon.PushPayload) => {
         let jg = await JPushInterface.defaultMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true, it has been processed
           return
         }
       });
@@ -1505,383 +1507,383 @@ export default class PushMessageAbility extends UIAbility {
 }
 ```
 
-### 参数说明
+### Parameter Description
 
 - data
-    - receiveMessage中的参数固定为DEFAULT数据，即「前台不展示」消息数据
+    - The parameter in receiveMessage is fixed as DEFAULT data, i.e. "Foreground Not Display" message data
 - return
-    - 反回数据，true表示正确处理了，false表示不是极光的数据或异常出错
+    - Return data, true indicates correctly processed, false indicates not JiGuang data or exception error
 
 
 
-## 通过消息ID清除通知（clearNotificationByMsgId）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+## Clear Notification By Message ID (clearNotificationByMsgId)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-### 功能说明
+### Functional Description
 
-> * 通过消息ID清除指定通知
-> * 只能清除已经显示过的通知
+> * Clear specified notification by message ID
+> * Can only clear notifications that have already been displayed
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 通过消息ID清除通知
-     * @param msgId 消息ID
+     * Clear notification by message ID
+     * @param msgId Message ID
      */
     clearNotificationByMsgId(msgId: string)
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JPushInterface.clearNotificationByMsgId("your_message_id")
 ```
 
-### 参数说明
+### Parameter Description
 
-- msgId 消息ID，用于指定要清除的通知
+- msgId: Message ID, used to specify the notification to be cleared
 
 
-## 清除所有通知（clearNotificationAll）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+## Clear All Notifications (clearNotificationAll)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-### 功能说明
+### Functional Description
 
-> * 清除极光展示的所有通知
+> * Clear all notifications displayed by JiGuang
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * 清除所有通知
+     * Clear all notifications
      */
     clearNotificationAll()
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JPushInterface.clearNotificationAll()
 ```
 
-### 参数说明
+### Parameter Description
 
-- 无
+- None
 
 
-## 消息状态上报 API
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+## Message Status Reporting API
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-### 上报自定义消息展示（reportCustomDisplay）
+### Report Custom Message Display (reportCustomDisplay)
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * 上报自定义消息展示
-     * @param channel 数据来源通道 0:厂商通道 1:极光通道
-     * @param msgId 消息ID
+     * Report custom message display
+     * @param channel Data source channel 0: vendor channel 1: JiGuang channel
+     * @param msgId Message ID
      */
     reportCustomDisplay(channel: number, msgId: string)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JPushInterface.reportCustomDisplay(jCustomMessage.channel, jCustomMessage.msgId as string)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **channel**: 数据来源通道
-  - `0`: 厂商通道
-  - `1`: 极光通道
-- **msgId**: 消息ID
+- **channel**: Data source channel
+  - `0`: Vendor channel
+  - `1`: JiGuang channel
+- **msgId**: Message ID
 
 
-### 上报自定义消息点击（reportCustomClick）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+### Report Custom Message Click (reportCustomClick)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * 上报自定义消息点击
-     * @param channel 数据来源通道 0:厂商通道 1:极光通道
-     * @param msgId 消息ID
+     * Report custom message click
+     * @param channel Data source channel 0: vendor channel 1: JiGuang channel
+     * @param msgId Message ID
      */
     reportCustomClick(channel: number, msgId: string)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JPushInterface.reportCustomClick(jCustomMessage.channel, jCustomMessage.msgId as string)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **channel**: 数据来源通道
-  - `0`: 厂商通道
-  - `1`: 极光通道
-- **msgId**: 消息ID
+- **channel**: Data source channel
+  - `0`: Vendor channel
+  - `1`: JiGuang channel
+- **msgId**: Message ID
 
 
-### 上报通知展示（reportNotificationDisplay）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+### Report Notification Display (reportNotificationDisplay)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * 上报通知展示
-     * @param channel 数据来源通道 0:厂商通道 1:极光通道
-     * @param msgId 消息ID
+     * Report notification display
+     * @param channel Data source channel 0: vendor channel 1: JiGuang channel
+     * @param msgId Message ID
      */
     reportNotificationDisplay(channel: number, msgId: string)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JPushInterface.reportNotificationDisplay(jMessage.channel, jMessage.msgId as string)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **channel**: 数据来源通道
-  - `0`: 厂商通道
-  - `1`: 极光通道
-- **msgId**: 消息ID
+- **channel**: Data source channel
+  - `0`: Vendor channel
+  - `1`: JiGuang channel
+- **msgId**: Message ID
 
 
-### 上报通知点击（reportNotificationClick）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+### Report Notification Click (reportNotificationClick)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)，否则调用无效
+> * Please [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * 上报通知点击
-     * @param channel 数据来源通道 0:厂商通道 1:极光通道
-     * @param msgId 消息ID
+     * Report notification click
+     * @param channel Data source channel 0: vendor channel 1: JiGuang channel
+     * @param msgId Message ID
      */
     reportNotificationClick(channel: number, msgId: string)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JPushInterface.reportNotificationClick(jMessage.channel, jMessage.msgId as string)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **channel**: 数据来源通道
-  - `0`: 厂商通道
-  - `1`: 极光通道
-- **msgId**: 消息ID
+- **channel**: Data source channel
+  - `0`: Vendor channel
+  - `1`: JiGuang channel
+- **msgId**: Message ID
 
 
-## 应用活跃时长统计开关（setEnableAppTerminate）
+## App Active Duration Statistics Switch (setEnableAppTerminate)
 
-### 功能说明
+### Functional Description
 
-> * 请先[setAppKey](#setAppKey)，否则调用无效
+> * Please [setAppKey](#setAppKey) first, otherwise the call is invalid
 
-### 接口定义
+### Interface Definition
 
 ```
     /**
-     * @param applicationContext 上下文
-     * @param enable 默认为true，false-不允许统计
+     * @param applicationContext Context
+     * @param enable Default is true, false-not allowed to collect statistics
      *
      */
     setEnableAppTerminate(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-### 代码示例
+### Code Example
 
 ```
 JCollectControl.setEnableAppTerminate(this.context.getApplicationContext(), false)
 ```
 
-### 参数说明
+### Parameter Description
 
 - applicationContext
-  - 上下文
+  - Context
 - enable
-  -  默认为true，false-不允许统计
+  -  Default is true, false-not allowed to collect statistics
 
 
-## 扩展业务相关设置
+## Extended Business Related Settings
 
-### wifi列表采集开关（setListWifi）
+### WiFi List Collection Switch (setListWifi)
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[setAppKey](#setAppKey)，否则调用无效
+> * Please [setAppKey](#setAppKey) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * @param applicationContext 上下文
-     * @param enable 默认为true，false-不允许采集
+     * @param applicationContext Context
+     * @param enable Default is true, false-not allowed to collect
      *
      */
     setListWifi(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JCollectControl.setListWifi(this.context.getApplicationContext(), false)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - applicationContext
-  - 上下文
+  - Context
 - enable
-  -  默认为true，false-不允许采集
+  -  Default is true, false-not allowed to collect
 
-### 设置用户分群推送开关（setSmartPushEnable）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+### Set User Group Push Switch (setSmartPushEnable)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-#### 功能说明
-控制用户分群推送功能的开关。用户分群推送是基于用户行为、地理位置等维度进行精准推送的功能。
+#### Functional Description
+Control the switch for user group push function. User group push is a function for precise push based on user behavior, geographic location and other dimensions.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 可选接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Optional interface
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 设置用户分群推送开关
-     * @param applicationContext 应用上下文
-     * @param enable true: 启用用户分群推送功能, false: 禁用用户分群推送功能
+     * Set user group push switch
+     * @param applicationContext Application context
+     * @param enable true: enable user group push function, false: disable user group push function
      */
     setSmartPushEnable(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
-// 启用用户分群推送功能
+// Enable user group push function
 JPushInterface.setSmartPushEnable(this.context.getApplicationContext(), true)
 
-// 禁用用户分群推送功能
+// Disable user group push function
 JPushInterface.setSmartPushEnable(this.context.getApplicationContext(), false)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **applicationContext**: 应用上下文，用于初始化SDK
+- **applicationContext**: Application context, used for SDK initialization
 - **enable**: 
-  - `true`: 启用用户分群推送功能
-  - `false`: 禁用用户分群推送功能
+  - `true`: Enable user group push function
+  - `false`: Disable user group push function
 
-#### 使用说明
+#### Usage Description
 
-- 用户分群推送功能可以帮助开发者根据用户特征进行精准推送
-- 建议在用户同意隐私政策后启用此功能
-- 默认情况下此功能为启用状态
+- User group push function can help developers perform precise push based on user characteristics
+- It is recommended to enable this function after users agree to the privacy policy
+- This function is enabled by default
 
 
-### 设置用户洞察开关（setDataInsightsEnable）
-开始支持的版本：JPush HarmonyOS SDK v1.3.0
+### Set Data Insights Switch (setDataInsightsEnable)
+Supported from: JPush HarmonyOS SDK v1.3.0
 
-#### 功能说明
-控制用户行为数据收集功能的开关。用户洞察功能用于分析用户行为模式，为推送策略提供数据支持。
+#### Functional Description
+Control the switch for user behavior data collection function. The data insights function is used to analyze user behavior patterns and provide data support for push strategies.
 
-> * 请在 AbilityStage(#onCreate) 里面调用
-> * 请在 [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89) 之前调用
-> * 可选接口
+> * Please call in AbilityStage(#onCreate)
+> * Please call before [init](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_api#%E5%BC%80%E5%90%AF%E6%8E%A8%E9%80%81%E4%B8%9A%E5%8A%A1%E5%8A%9F%E8%83%BD-api%EF%BC%88init%EF%BC%89)
+> * Optional interface
 
-#### 接口定义
+#### Interface Definition
 
 ```ts
     /**
-     * 设置用户洞察开关
-     * @param applicationContext 应用上下文
-     * @param enable true: 允许采集用户行为数据用于用户洞察, false: 不允许采集用户行为数据
+     * Set data insights switch
+     * @param applicationContext Application context
+     * @param enable true: allow collecting user behavior data for data insights, false: not allow collecting user behavior data
      */
     setDataInsightsEnable(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```ts
-// 启用用户洞察功能
+// Enable data insights function
 JPushInterface.setDataInsightsEnable(this.context.getApplicationContext(), true)
 
-// 禁用用户洞察功能
+// Disable data insights function
 JPushInterface.setDataInsightsEnable(this.context.getApplicationContext(), false)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- **applicationContext**: 应用上下文，用于初始化SDK
+- **applicationContext**: Application context, used for SDK initialization
 - **enable**: 
-  - `true`: 允许采集用户行为数据用于用户洞察
-  - `false`: 不允许采集用户行为数据
+  - `true`: Allow collecting user behavior data for data insights
+  - `false`: Not allow collecting user behavior data
 
-#### 使用说明
+#### Usage Description
 
-- 用户洞察功能会收集用户的使用行为数据，用于优化推送效果
-- 建议在用户同意隐私政策后启用此功能
-- 默认情况下此功能为启用状态
-- 此功能与用户分群推送功能相互独立，可以分别控制
+- The data insights function will collect user usage behavior data to optimize push effectiveness
+- It is recommended to enable this function after users agree to the privacy policy
+- This function is enabled by default
+- This function is independent of the user group push function and can be controlled separately
 
 
-### GPS采集开关（setGPS）--(1.3.0版本废弃)
+### GPS Collection Switch (setGPS)--(Deprecated in version 1.3.0)
 
-#### 功能说明
+#### Functional Description
 
-> * 请先[setAppKey](#setAppKey)，否则调用无效
+> * Please [setAppKey](#setAppKey) first, otherwise the call is invalid
 
-#### 接口定义
+#### Interface Definition
 
 ```
     /**
-     * @param applicationContext 上下文
-     * @param enable 默认为true，false-不允许采集
+     * @param applicationContext Context
+     * @param enable Default is true, false-not allowed to collect
      *
      */
     setGPS(applicationContext: common.ApplicationContext, enable: boolean)
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 JCollectControl.setGPS(this.context.getApplicationContext(), false)
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - applicationContext
-  - 上下文
+  - Context
 - enable
-  -  默认为true，false-不允许采集
+  -  Default is true, false-not allowed to collect
 
 

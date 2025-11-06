@@ -1,29 +1,29 @@
-# Android 快速接入
+# Android Quick Integration
 
-本文旨要引导用户快速集成推送服务，详细集成步骤参考 [SDK 集成指南](/jpush/client/Android/android_guide) 和 [厂商通道 SDK 集成指南](/jpush/client/Android/android_3rd_guide)。
-> SDK 下载详见 [资源下载](https://docs.jiguang.cn/jpush/resources)。
+This document aims to guide users to quickly integrate push services. For detailed integration steps, please refer to [SDK Integration Guide](/jpush/client/Android/android_guide) and [Vendor Channel SDK Integration Guide](/jpush/client/Android/android_3rd_guide).
+> For SDK downloads, please see [Resource Downloads](https://docs.jiguang.cn/jpush/resources).
 
-## 添加工程配置
+## Add Project Configuration
 
-### Project 根目录的主 gradle 配置
+### Project Root Directory Main gradle Configuration
 
-确认 Android Studio 的 Project 根目录的主 gradle 中配置了 mavenCentral 支持（新建 Project 默认配置就支持），配置华为和 FCM Maven 代码库，可根据华为和 FCM 发布的版本更新选择最新版本：
+Confirm that mavenCentral support is configured in the main gradle of the Project root directory in Android Studio (new Project default configuration supports it), configure Huawei and FCM Maven repositories, and select the latest version according to the version updates released by Huawei and FCM:
 
 ```java
 buildscript {
                 repositories {
                     google()
                     mavenCentral()
-                    // hms， 若不集成华为厂商通道，可直接跳过
+                    // hms, skip directly if not integrating Huawei vendor channel
                     maven { url 'https://developer.huawei.com/repo/'}
-                    // fcm， 若不集成 FCM 通道，可直接跳过
+                    // fcm, skip directly if not integrating FCM channel
                     maven { url "https://maven.google.com" }
                   }
 
                  dependencies {
-                    // fcm，若不集成 FCM 通道，可直接跳过
+                    // fcm, skip directly if not integrating FCM channel
                     classpath 'com.google.gms:google-services:4.3.8'
-                    // hms，若不集成华为厂商通道，可直接跳过
+                    // hms, skip directly if not integrating Huawei vendor channel
                     classpath 'com.huawei.agconnect:agcp:1.6.0.300'
                  }
              }
@@ -32,50 +32,50 @@ buildscript {
                   repositories {
                     google()
                     mavenCentral()
-                    //hms，若不集成华为厂商通道，可直接跳过
+                    //hms, skip directly if not integrating Huawei vendor channel
                     maven {url 'https://developer.huawei.com/repo/'}
-                    //fcm，若不集成 FCM 通道，可直接跳过
+                    //fcm, skip directly if not integrating FCM channel
                     maven { url "https://maven.google.com" }
                   }
               }
 ```
 
-### Module 的 gradle 配置
+### Module gradle Configuration
 
-在 Module 的 gradle 中添加依赖和 AndroidManifest 的替换变量，集成极光推送 SDK 和厂商通道 SDK，其中厂商组合选择所需的通道即可。
+Add dependencies and AndroidManifest replacement variables in the Module's gradle to integrate JiGuang Push SDK and vendor channel SDK. You can select the required channels from the vendor combinations.
 
 ```java
 android {
                 ......
                 defaultConfig {
-                    applicationId "com.xxx.xxx" //JPush 上注册的包名.
+                    applicationId "com.xxx.xxx" //Package name registered on JPush.
                     ......
 
                     ndk {
-                        //选择要添加的对应 cpu 类型的 .so 库。
+                        //Select the .so library for the corresponding cpu type to add.
                         abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a'
-                        // 还可以添加 'x86', 'x86_64', 'mips', 'mips64'
+                        // Can also add 'x86', 'x86_64', 'mips', 'mips64'
                     }
 
                     manifestPlaceholders = [
                         JPUSH_PKGNAME : applicationId,
-                        //JPush 上注册的包名对应的 Appkey.
-                        JPUSH_APPKEY : "你的 Appkey ", 
-                        //暂时填写默认值即可.
+                        //Appkey corresponding to the package name registered on JPush.
+                        JPUSH_APPKEY : "Your Appkey ", 
+                        //Fill in the default value for now.
                         JPUSH_CHANNEL : "developer-default",
 
-                        //若不集成厂商通道，可直接跳过以下配置
-                        MEIZU_APPKEY : "MZ-魅族的APPKEY",
-                        MEIZU_APPID : "MZ-魅族的APPID",
-                        XIAOMI_APPID : "MI-小米的APPID",
-                        XIAOMI_APPKEY : "MI-小米的APPKEY",
-                        OPPO_APPKEY : "OP-oppo的APPKEY",
-                        OPPO_APPID : "OP-oppo的APPID",
-                        OPPO_APPSECRET : "OP-oppo的APPSECRET",
-                        VIVO_APPKEY : "vivo的APPKEY",
-                        VIVO_APPID : "vivo的APPID",
-                        HONOR_APPID : "Honor的APP ID", 
-                        NIO_APPID : "蔚来的APP ID", 
+                        //Skip the following configurations if not integrating vendor channels
+                        MEIZU_APPKEY : "MZ-Meizu's APPKEY",
+                        MEIZU_APPID : "MZ-Meizu's APPID",
+                        XIAOMI_APPID : "MI-Xiaomi's APPID",
+                        XIAOMI_APPKEY : "MI-Xiaomi's APPKEY",
+                        OPPO_APPKEY : "OP-OPPO's APPKEY",
+                        OPPO_APPID : "OP-OPPO's APPID",
+                        OPPO_APPSECRET : "OP-OPPO's APPSECRET",
+                        VIVO_APPKEY : "VIVO's APPKEY",
+                        VIVO_APPID : "VIVO's APPID",
+                        HONOR_APPID : "Honor's APP ID", 
+                        NIO_APPID : "NIO's APP ID", 
                     ]
                     ......
                 }
@@ -90,48 +90,48 @@ android {
 
             dependencies {
                 ......
-                // 此处以JPush 5.6.0 版本为例，注意：从 5.0.0 版本开始可以自动拉取 JCore 包，无需另外配置
+                // Here uses JPush 5.6.0 version as an example. Note: From version 5.0.0, JCore package can be automatically pulled, no need for additional configuration
                 implementation 'cn.jiguang.sdk:jpush:5.6.0'  
                 
-                //若不集成厂商通道，可直接跳过以下依赖
-                // 极光厂商插件版本与接入 JPush 版本保持一致，下同
-                // 接入华为厂商
+                //Skip the following dependencies if not integrating vendor channels
+                // JiGuang vendor plugin version should be consistent with JPush version, same below
+                // Integrate Huawei vendor
                 implementation 'com.huawei.hms:push:6.13.0.300'
                 implementation 'cn.jiguang.sdk.plugin:huawei:5.6.0'
                 
-                // 接入 FCM 厂商
+                // Integrate FCM vendor
                 implementation 'com.google.firebase:firebase-messaging:24.1.0'
                 implementation 'cn.jiguang.sdk.plugin:fcm:5.6.0'
                 
-                // 接入魅族厂商
+                // Integrate Meizu vendor
                 implementation 'cn.jiguang.sdk.plugin:meizu:5.6.0'
-                 // JPush Android SDK v5.2.3 开始，需要单独引入 魅族 厂商 aar ，请下载官网 SDK 包并把 jpush-android-xxx-release/third-push/meizu/libs 下的 aar 文件单独拷贝一份到应用 module/libs 下
+                 // Starting from JPush Android SDK v5.2.3, Meizu vendor aar needs to be imported separately. Please download the official SDK package and copy the aar file from jpush-android-xxx-release/third-push/meizu/libs to the application module/libs
                 implementation(name: 'push-internal-5.0.3', ext: 'aar')
                 
-                // 接入 VIVO 厂商
+                // Integrate VIVO vendor
                 implementation 'cn.jiguang.sdk.plugin:vivo:5.6.0'
                 
                 
-                // 接入小米厂商
+                // Integrate Xiaomi vendor
                 implementation 'cn.jiguang.sdk.plugin:xiaomi:5.6.0'
                 
-                // 接入 OPPO 厂商
+                // Integrate OPPO vendor
                 implementation 'cn.jiguang.sdk.plugin:oppo:5.6.0'
-                // JPush Android SDK v4.6.0 开始，需要单独引入 oppo 厂商 aar ，请下载官网 SDK 包并把 jpush-android-xxx-release/third-push/oppo/libs 下的 aar 文件单独拷贝一份到应用 module/libs 下
+                // Starting from JPush Android SDK v4.6.0, OPPO vendor aar needs to be imported separately. Please download the official SDK package and copy the aar file from jpush-android-xxx-release/third-push/oppo/libs to the application module/libs
                 implementation(name: 'com.heytap.msp_3.5.3', ext: 'aar')
-                //以下为 OPPO 3.1.0 aar需要依赖
+                //Dependencies required for OPPO 3.1.0 aar
                 implementation 'com.google.code.gson:gson:2.10.1'
                 implementation 'commons-codec:commons-codec:1.6'
                 implementation 'androidx.annotation:annotation:1.1.0'
                 
-                // 接入荣耀厂商
+                // Integrate Honor vendor
                 implementation 'cn.jiguang.sdk.plugin:honor:5.6.0' 
-                //需要单独引入荣耀厂商 aar ，请下载官网 SDK 包并把 jpush-android-xxx-release/third-push/honor/libs 下的 aar 文件单独拷贝一份到应用 module/libs 下
+                //Honor vendor aar needs to be imported separately. Please download the official SDK package and copy the aar file from jpush-android-xxx-release/third-push/honor/libs to the application module/libs
                 implementation(name: 'HiPushSDK-8.0.12.307', ext: 'aar')
                 
-                // 接入蔚来厂商
+                // Integrate NIO vendor
                 implementation 'cn.jiguang.sdk.plugin:nio:5.6.0' 
-                //JPush Android SDK v5.6.0 开始需要单独引入蔚来厂商 aar ，请下载官网 SDK 包并把 jpush-android-xxx-release/third-push/nio/libs 下的 aar 文件单独拷贝一份到应用 module/libs 下
+                //Starting from JPush Android SDK v5.6.0, NIO vendor aar needs to be imported separately. Please download the official SDK package and copy the aar file from jpush-android-xxx-release/third-push/nio/libs to the application module/libs
                 implementation(name: 'niopush-sdk-v1.0', ext: 'aar')
                 ......
             }
@@ -140,18 +140,18 @@ android {
             apply plugin: 'com.huawei.agconnect'
 ```
 
-### 应用 Module 配置
+### Application Module Configuration
 
-如果选择的厂商通道包含了 Huawei 厂商通道和 FCM 厂商通道，则需要额外执行以下操作，若未选择可忽略本步骤。<br />FCM：在 [Firebase](https://firebase.google.com/) 上创建和 JPush 上同包名的待发布应用，创建完成后下载该应用的 `google-services.json` 配置文件并添加到应用的 module 目录下。<br />Huawei：在 [Huawei](https://developer.huawei.com/) 上创建和 JPush 上同包名的待发布应用，创建完成后下载该应用的 `agconnect-services.json` 配置文件并添加到应用的 module 目录下。
+If the selected vendor channels include Huawei vendor channel and FCM vendor channel, you need to perform the following additional operations. If not selected, you can skip this step.<br />FCM: Create an application with the same package name as JPush on [Firebase](https://firebase.google.com/). After creation, download the `google-services.json` configuration file of the application and add it to the application's module directory.<br />Huawei: Create an application with the same package name as JPush on [Huawei](https://developer.huawei.com/). After creation, download the `agconnect-services.json` configuration file of the application and add it to the application's module directory.
 
-## 配置推送必须组件
+## Configure Required Push Components
 
-在 AndroidManifest 中配置一个 Service 和 Receiver，以在更多手机平台上获得更稳定的支持，示例如下：
+Configure a Service and Receiver in AndroidManifest to obtain more stable support on more mobile platforms. Example as follows:
 
 ```java
-<!-- Since JCore2.0.0 Required SDK核心功能-->
-<!-- 可配置android:process参数将Service放在其他进程中；android:enabled属性不能是false -->
-<!-- 这个是自定义Service，要继承极光JCommonService，可以在更多手机平台上使得推送通道保持的更稳定 -->
+<!-- Since JCore2.0.0 Required SDK core functionality-->
+<!-- Can configure android:process parameter to place Service in other processes; android:enabled attribute cannot be false -->
+<!-- This is a custom Service that inherits from JCommonService, which can make the push channel more stable on more mobile platforms -->
 <service android:name="xx.xx.XService"
         android:enabled="true"
         android:exported="false"
@@ -161,25 +161,25 @@ android {
         </intent-filter>
 </service>
 
-<!-- 新的 tag/alias 接口结果返回需要开发者配置一个自定义的Receiver -->
-<!-- 该广播需要继承 JPush 提供的 JPushMessageReceiver 类, 并如下新增一个 Intent-Filter -->
+<!-- The new tag/alias interface result return requires developers to configure a custom Receiver -->
+<!-- This broadcast needs to inherit from the JPushMessageReceiver class provided by JPush, and add an Intent-Filter as follows -->
 <receiver
-    android:name="自定义 Receiver"
+    android:name="Custom Receiver"
     android:enabled="true"
     android:exported="false" >
     <intent-filter>
             <action android:name="cn.jpush.android.intent.RECEIVER_MESSAGE" />
-            <category android:name="您应用的包名" />
+            <category android:name="Your application package name" />
     </intent-filter>
 </receiver>
 ```
 
-- mavenCentral 集成其他注意事项，[查看解决方案](/jpush/client/Android/android_guide#mavencentral-自动集成步骤)。
-- 若需手动集成，[查看集成教程](/jpush/client/Android/android_guide#手动集成步骤)。
+- For other notes on mavenCentral integration, [view solutions](/jpush/client/Android/android_guide#mavencentral-自动集成步骤).
+- For manual integration, [view integration tutorial](/jpush/client/Android/android_guide#手动集成步骤).
 
-## 初始化推送服务
+## Initialize Push Service
 
-JPush SDK 提供的 API 接口，都主要集中在`cn.jpush.android.api.JPushInterface`类里。
+The API interfaces provided by JPush SDK are mainly concentrated in the `cn.jpush.android.api.JPushInterface` class.
 
 
 ```java
@@ -189,20 +189,20 @@ public class ExampleApplication extends Application {
         super.onCreate();
         JPushInterface.setDebugMode(true);
 
-      // 调整点一：调用启用推送业务功能代码前增加setAuth调用
-      boolean isPrivacyReady; // app根据是否已弹窗获取隐私授权来赋值
+      // Adjustment point 1: Add setAuth call before calling code to enable push business functionality
+      boolean isPrivacyReady; // app assigns value based on whether privacy authorization has been obtained through popup
       if(!isPrivacyReady){
-        // JCore 5.0.4之前版本需要显式设置false
-        if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // 5.0.4版本号对应504
+        // For versions before JCore 5.0.4, explicitly set false
+        if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // version 5.0.4 corresponds to 504
           JCollectionAuth.setAuth(context, false);
         }
-        // 所有版本在未授权时都不应初始化SDK
+        // All versions should not initialize SDK when unauthorized
         return;
       }
       JPushInterface.init();
 
-      // 调整点二：App用户同意了隐私政策授权，并且开发者确定要开启推送服务后调用
-      // JCore 5.0.4+会自动处理授权状态，可不需要显式设置true
+      // Adjustment point 2: Call after app user agrees to privacy policy authorization and developer confirms to enable push service
+      // JCore 5.0.4+ will automatically handle authorization status, no need to explicitly set true
       JCollectionAuth.setAuth(context, true);
     }
 }
@@ -210,9 +210,9 @@ public class ExampleApplication extends Application {
 
 ```
 
-## 验证推送结果
+## Verify Push Results
 
-- 集成完成后，如果输出以下日志则代表您已经集成成功。
+- After integration is complete, if the following log is output, it means you have successfully integrated.
 
 ```
 D/JIGUANG-JPush: [ActionHelper] doAction:init
@@ -220,5 +220,5 @@ D/JIGUANG-JPush: [ActionHelper] doAction:init
 I/JIGUANG-JCore: [ConnectingHelper] Register succeed - juid:58446897155, registrationId:1104a89792620fb0b02, deviceId:null
 ```
 
-- 获取日志中的 registrationId，并在极光控制台 [创建推送](/jpush/quickstart/creat_push) 体验推送服务。
-- 推送完成后，你可以在 [推送历史](/jpush/quickstart/push_record) 中查看推送状态、推送通道、送达率等详细数据。
+- Get the registrationId from the log and [create a push](/jpush/quickstart/creat_push) in the JiGuang Console to experience the push service.
+- After the push is completed, you can view detailed data such as push status, push channel, and delivery rate in [Push History](/jpush/quickstart/push_record).

@@ -1,67 +1,67 @@
-# 客户端集成插件
+# Client Integration Plugins
 
-除了原生的 Android SDK 与 iOS SDK 之外，极光推送还提供主流的开发工具集成插件。
+In addition to native Android SDK and iOS SDK, JiGuang Push also provides mainstream development tool integration plugins.
 
-### 官方维护
+### Officially Maintained
 
-官方维护的版本放在 [Github - 极光开发者](https://github.com/jpush) 上以开源的形式发布。如果需下载打包版本，请点击相应项目页面的 "Releases"，下载你想要的发布打包。
+Officially maintained versions are released in open source form on [Github - JiGuang Developers](https://github.com/jpush). If you need to download packaged versions, please click "Releases" on corresponding project page to download the release package you want.
 
-官方插件地址包含：安装方法、demo（example 文件夹内）、API 文档、常见问题，请开发者仔细参阅。
+Official plugin addresses contain: installation methods, demos (in example folder), API documentation, FAQ. Please carefully refer to them.
 
 #### PhoneGap / Cordova / Ionic
 
-官方地址：[https://github.com/jpush/jpush-phonegap-plugin](https://github.com/jpush/jpush-phonegap-plugin)
+Official address: [https://github.com/jpush/jpush-phonegap-plugin](https://github.com/jpush/jpush-phonegap-plugin)
 
 #### Cocos2d-x
 
-官方地址：[https://github.com/jpush/jpush-cocos2d-x-plugin](https://github.com/jpush/jpush-cocos2d-x-plugin)
+Official address: [https://github.com/jpush/jpush-cocos2d-x-plugin](https://github.com/jpush/jpush-cocos2d-x-plugin)
 
 #### Unity3d
 
-官方地址：[https://github.com/jpush/jpush-unity3d-plugin](https://github.com/jpush/jpush-unity3d-plugin)
+Official address: [https://github.com/jpush/jpush-unity3d-plugin](https://github.com/jpush/jpush-unity3d-plugin)
 
 #### React Native
-适配 Android、iOS ，官方地址：[https://github.com/jpush/jpush-react-native](https://github.com/jpush/jpush-react-native)
+Adapts Android, iOS, official address: [https://github.com/jpush/jpush-react-native](https://github.com/jpush/jpush-react-native)
 
-适配 HarmonyOS NEXT，官方地址：[https://github.com/jpush/jpush-harmony-rn-plugin](https://github.com/jpush/jpush-harmony-rn-plugin)
+Adapts HarmonyOS NEXT, official address: [https://github.com/jpush/jpush-harmony-rn-plugin](https://github.com/jpush/jpush-harmony-rn-plugin)
 
 #### HBuilder
 
-基于 [HBuilder](https://www.dcloud.io) 开发出的极光推送插件，和集成到 iOS/Android 工程里的 demo。
+JiGuang Push plugin developed based on [HBuilder](https://www.dcloud.io), and demo integrated into iOS/Android projects.
 
-官方地址：[https://github.com/jpush/jpush-hbuilder-demo](https://github.com/jpush/jpush-hbuilder-demo)
+Official address: [https://github.com/jpush/jpush-hbuilder-demo](https://github.com/jpush/jpush-hbuilder-demo)
 
-#### Uniapp X 和 Uniapp（推荐）
+#### Uniapp X and Uniapp (Recommended)
 
-适配  Android、iOS、HarmonyOS NEXT，支持 uni_modules方式（推荐），官方地址：https://github.com/jiguang-official/jpush-harmony-uniapp-plugin
+Adapts Android, iOS, HarmonyOS NEXT, supports uni_modules method (recommended), official address: https://github.com/jiguang-official/jpush-harmony-uniapp-plugin
 
 #### Uniapp
 
-适配 Android、iOS ，官方地址：基于 [Uniapp](https://uniapp.dcloud.io)开发的的极光推送插件，和集成到 iOS/Android 工程里的 demo。官方地址：[https://github.com/jpush/jpush-hbuilder-plugin](https://github.com/jpush/jpush-hbuilder-plugin)
+Adapts Android, iOS, official address: JiGuang Push plugin developed based on [Uniapp](https://uniapp.dcloud.io), and demo integrated into iOS/Android projects. Official address: [https://github.com/jpush/jpush-hbuilder-plugin](https://github.com/jpush/jpush-hbuilder-plugin)
 
 
 #### Flutter
 
-适配 Android、iOS、HarmonyOS NEXT ，官方地址：[https://github.com/jpush/jpush-flutter-plugin](https://github.com/jpush/jpush-flutter-plugin)
-> **说明：HarmonyOS NEXT在dev-3.x分支开始支持**
+Adapts Android, iOS, HarmonyOS NEXT, official address: [https://github.com/jpush/jpush-flutter-plugin](https://github.com/jpush/jpush-flutter-plugin)
+> **Note: HarmonyOS NEXT is supported starting from dev-3.x branch**
 
 
 #### Donut
 
-适配 Android、iOS ，官方地址：[https://github.com/jpush/jpush-donut-plugin](https://github.com/jpush/jpush-donut-plugin)
+Adapts Android, iOS, official address: [https://github.com/jpush/jpush-donut-plugin](https://github.com/jpush/jpush-donut-plugin)
 
 
 #### weex
 
-官方地址：[https://github.com/jpush/jpush-weex-plugin](https://github.com/jpush/jpush-weex-plugin)
+Official address: [https://github.com/jpush/jpush-weex-plugin](https://github.com/jpush/jpush-weex-plugin)
 
 #### Swift Demo
 
-官方地址：[https://github.com/jpush/jpush-swift-demo](https://github.com/jpush/jpush-swift-demo)
+Official address: [https://github.com/jpush/jpush-swift-demo](https://github.com/jpush/jpush-swift-demo)
 
 
-### 技术支持
+### Technical Support
 
-- 优先支持：开发将优先处理在各插件 GitHub 页面提的 issue
-- cordova QQ 交流群：413602425
-- react QQ 交流群：553406342
+- Priority support: Development will prioritize issues raised on GitHub pages of each plugin
+- cordova QQ group: 413602425
+- react QQ group: 553406342

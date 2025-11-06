@@ -1,16 +1,16 @@
-# HTTP 状态码
+# HTTP Status Codes
 
-本文档定义 JPush REST API 的 HTTP 返回码规范。  
-JPush Push API v3 新版本 API 满足此规范。JPush Report API 也满足此规范。
+This document defines the HTTP status code specification for JPush REST API.  
+The new version of JPush Push API v3 complies with this specification. JPush Report API also complies with this specification.
 
-## 状态码定义
+## Status Code Definitions
 
 <div class="table-d" align="center" >
 	<table border="1" width = "100%">
 		<tr  bgcolor="#D3D3D3" >
 			<th >Code</th>
-			<th >描述</th>
-			<th >详细解释</th>
+			<th >Description</th>
+			<th >Detailed Explanation</th>
 		</tr>
 		<tr >
 			<td>200</td>
@@ -19,71 +19,71 @@ JPush Push API v3 新版本 API 满足此规范。JPush Report API 也满足此�
 		</tr>
 		<tr >
 			<td>400</td>
-			<td>错误的请求</td>
-			<td>该请求是无效的。相应的描述信息会说明原因。</td>
+			<td>Bad Request</td>
+			<td>The request is invalid. The corresponding description will explain the reason.</td>
 		</tr>
 		<tr >
 			<td>401</td>
-			<td>未验证</td>
-			<td>没有验证信息或者验证失败</td>
+			<td>Unauthorized</td>
+			<td>No authentication information or authentication failed</td>
 		</tr>
 		<tr >
 			<td>403</td>
-			<td>被拒绝</td>
-			<td>理解该请求，但不被接受。相应的描述信息会说明原因。</td>
+			<td>Forbidden</td>
+			<td>The request is understood but not accepted. The corresponding description will explain the reason.</td>
 		</tr>
 		<tr >
 			<td>404</td>
-			<td>无法找到</td>
-			<td>资源不存在，请求的用户的不存在，请求的格式不被支持。</td>
+			<td>Not Found</td>
+			<td>Resource does not exist, the requested user does not exist, the requested format is not supported.</td>
 		</tr>
 		<tr >
 			<td>405</td>
-			<td>请求方法不合适</td>
-			<td>该接口不支持该方法的请求。</td>
+			<td>Method Not Allowed</td>
+			<td>The interface does not support this method of request.</td>
 		</tr>
 		<tr >
 			<td>410</td>
-			<td>已下线</td>
-			<td>请求的资源已下线。请参考相关公告。</td>
+			<td>Gone</td>
+			<td>The requested resource has been deprecated. Please refer to related announcements.</td>
 		</tr>
 		<tr >
 			<td>429</td>
-			<td>过多的请求</td>
-			<td>请求超出了频率限制。相应的描述信息会解释具体的原因。</td>
+			<td>Too Many Requests</td>
+			<td>The request exceeds the rate limit. The corresponding description will explain the specific reason.</td>
 		</tr>
 		<tr >
 			<td>500</td>
-			<td>内部服务错误</td>
-			<td>服务器内部出错了。请联系我们尽快解决问题。</td>
+			<td>Internal Server Error</td>
+			<td>Internal server error. Please contact us to resolve the issue as soon as possible.</td>
 		</tr>
 		<tr >
 			<td>502</td>
-			<td>无效代理</td>
-			<td>业务服务器下线了或者正在升级。请稍后重试。</td>
+			<td>Bad Gateway</td>
+			<td>The business server is offline or being upgraded. Please try again later.</td>
 		</tr>
 		<tr >
 			<td>503</td>
-			<td>服务暂时失效</td>
-			<td>服务器无法响应请求。请稍后重试。</td>
+			<td>Service Unavailable</td>
+			<td>The server cannot respond to the request. Please try again later.</td>
 		</tr>
 		<tr >
 			<td>504</td>
-			<td>代理超时</td>
-			<td>服务器在运行，但是无法响应请求。请稍后重试。</td>
+			<td>Gateway Timeout</td>
+			<td>The server is running but cannot respond to the request. Please try again later.</td>
 		</tr>
 	</table>
 </div>
 
 
-## 遵守的规范
+## Followed Specifications
 
-+ 200 一定是正确。所有异常都不使用 200 返回码
-+ 业务逻辑上的错误，有特别的错误码尽量使用 4xx，否则使用 400。
-+ 服务器端内部错误，无特别错误码使用 500。
-+ 业务异常时，返回内容使用 JSON 格式定义 error 信息。
++ 200 definitely means correct. All exceptions do not use 200 status code
++ For business logic errors, use 4xx with a specific error code when possible, otherwise use 400.
++ For server-side internal errors, use 500 when no specific error code exists.
++ For business exceptions, return content uses JSON format to define error information.
 
-## 文档参考
+## Documentation References
 
 + [Twitter Status Codes](https://developer.twitter.com/en/docs/twitter-ads-api/response-codes)
 + [Wikipedia HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)

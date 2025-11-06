@@ -1,14 +1,14 @@
-# iOS 通知点击跳转
-推送时下发附加参数，客户端获取参数后做相应的业务跳转逻辑。
-## 服务端使用
-### 控制台使用
+# iOS Notification Click Jump
+Deliver additional parameters when pushing, client gets parameters and performs corresponding business jump logic.
+## Server Side Usage
+### Console Usage
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16539793432334.jpg)
 
 
-### API 使用
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+### API Usage
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| extras | JSON Object | 可选 | 附加字段 | 这里自定义 Key / value 信息，以供业务使用。 |
+| extras | JSON Object | Optional | Additional fields | Customize Key / value information here for business use. |
 
 ```
 "ios": {
@@ -21,90 +21,90 @@
 }
 ```
 
-## 客户端获取参数
-### 通知
-iOS 设备收到通知推送（APNs ），用户点击推送通知打开应用时，应用程序根据运行状态进行不同处理：
+## Client Get Parameters
+### Notification
+When iOS device receives notification push (APNs), when user clicks push notification to open application, application handles differently based on running state:
 
-- App 在前台运行：
+- App running in foreground:
 
 ```
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(NSInteger options))completionHandler {
   NSDictionary * userInfo = notification.request.content.userInfo;
   
-  UNNotificationRequest *request = notification.request; // 收到推送的请求
-  UNNotificationContent *content = request.content; // 收到推送的消息内容
+  UNNotificationRequest *request = notification.request; // Request received from push
+  UNNotificationContent *content = request.content; // Message content received from push
   
-  NSNumber *badge = content.badge;  // 推送消息的角标
-  NSString *body = content.body;    // 推送消息体
-  UNNotificationSound *sound = content.sound;  // 推送消息的声音
-  NSString *subtitle = content.subtitle;  // 推送消息的副标题
-  NSString *title = content.title;  // 推送消息的标题
+  NSNumber *badge = content.badge;  // Badge of push message
+  NSString *body = content.body;    // Push message body
+  UNNotificationSound *sound = content.sound;  // Sound of push message
+  NSString *subtitle = content.subtitle;  // Subtitle of push message
+  NSString *title = content.title;  // Title of push message
   
   if([notification.request.trigger isKindOfClass:[UNPushNotificationTrigger class]]) {
     [JPUSHService handleRemoteNotification:userInfo];
-    NSLog(@"iOS10 前台收到远程通知:%@", [self logDic:userInfo]);
+    NSLog(@"iOS10 received remote notification in foreground:%@", [self logDic:userInfo]);
 
     [rootViewController addNotificationCount];
   }
   else {
-    // 判断为本地通知
-    NSLog(@"iOS10 前台收到本地通知:{\nbody:%@，\ntitle:%@,\nsubtitle:%@,\nbadge：%@，\nsound：%@，\nuserInfo：%@\n}",body,title,subtitle,badge,sound,userInfo);
+    // Identified as local notification
+    NSLog(@"iOS10 received local notification in foreground:{\nbody:%@，\ntitle:%@,\nsubtitle:%@,\nbadge：%@，\nsound：%@，\nuserInfo：%@\n}",body,title,subtitle,badge,sound,userInfo);
   }
-  completionHandler(UNNotificationPresentationOptionBadge|UNNotificationPresentationOptionSound|UNNotificationPresentationOptionAlert); // 需要执行这个方法，选择是否提醒用户，有Badge、Sound、Alert三种类型可以设置
+  completionHandler(UNNotificationPresentationOptionBadge|UNNotificationPresentationOptionSound|UNNotificationPresentationOptionAlert); // Need to execute this method, choose whether to alert user, can set Badge、Sound、Alert three types
 }
 
 ```
 
-- App 在后台时（需要点击通知才能触发回调）：
+- App in background (need to click notification to trigger callback):
 
 ```
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void(^)(void))completionHandler {
   
   NSDictionary * userInfo = response.notification.request.content.userInfo;
-  UNNotificationRequest *request = response.notification.request; // 收到推送的请求
-  UNNotificationContent *content = request.content; // 收到推送的消息内容
+  UNNotificationRequest *request = response.notification.request; // Request received from push
+  UNNotificationContent *content = request.content; // Message content received from push
   
-  NSNumber *badge = content.badge;  // 推送消息的角标
-  NSString *body = content.body;    // 推送消息体
-  UNNotificationSound *sound = content.sound;  // 推送消息的声音
-  NSString *subtitle = content.subtitle;  // 推送消息的副标题
-  NSString *title = content.title;  // 推送消息的标题
+  NSNumber *badge = content.badge;  // Badge of push message
+  NSString *body = content.body;    // Push message body
+  UNNotificationSound *sound = content.sound;  // Sound of push message
+  NSString *subtitle = content.subtitle;  // Subtitle of push message
+  NSString *title = content.title;  // Title of push message
   
   if([response.notification.request.trigger isKindOfClass:[UNPushNotificationTrigger class]]) {
     [JPUSHService handleRemoteNotification:userInfo];
-    NSLog(@"iOS10 收到远程通知:%@", [self logDic:userInfo]);
+    NSLog(@"iOS10 received remote notification:%@", [self logDic:userInfo]);
     [rootViewController addNotificationCount];
 
   }
   else {
-    // 判断为本地通知
-    NSLog(@"iOS10 收到本地通知:{\nbody:%@，\ntitle:%@,\nsubtitle:%@,\nbadge：%@，\nsound：%@，\nuserInfo：%@\n}",body,title,subtitle,badge,sound,userInfo);
+    // Identified as local notification
+    NSLog(@"iOS10 received local notification:{\nbody:%@，\ntitle:%@,\nsubtitle:%@,\nbadge：%@，\nsound：%@，\nuserInfo：%@\n}",body,title,subtitle,badge,sound,userInfo);
   }
   
-  completionHandler();  // 系统要求执行这个方法
+  completionHandler();  // System requires executing this method
 }
 ```
 
-- App 未启动状态：
+- App not started state:
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions; 
-// apn 内容获取：
+// apn content acquisition:
 NSDictionary *remoteNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsRemoteNotificationKey]
 ```
 
-### 自定义消息
-> - 仅 APP 在前台运行时才能收到自定义消息的推送。
-> - 从 JPush 服务器获取用户推送的自定义消息内容和标题以及附加字段等。
+### Custom Message
+> - Can only receive custom message push when APP is running in foreground.
+> - Get user pushed custom message content and title and additional fields etc. from JPush server.
 
-**实现方法**<br />获取 iOS 的推送内容需要在 delegate 类中注册通知并实现回调方法。<br />在方法- (BOOL)application:(UIApplication _)application didFinishLaunchingWithOptions:(NSDictionary _) launchOptions 加入下面的代码：
+**Implementation Method**<br />Getting iOS push content needs to register notification in delegate class and implement callback method.<br />Add following code in method- (BOOL)application:(UIApplication _)application didFinishLaunchingWithOptions:(NSDictionary _) launchOptions:
 
 ```
 NSNotificationCenter *defaultCenter = [NSNotificationCenter defaultCenter];
 [defaultCenter addObserver:self selector:@selector(networkDidReceiveMessage:) name:kJPFNetworkDidReceiveMessageNotification object:nil];
 ```
 
-实现回调方法 networkDidReceiveMessage
+Implement callback method networkDidReceiveMessage
 
 ```
 - (void)networkDidReceiveMessage:(NSNotification *)notification {
@@ -112,6 +112,6 @@ NSNotificationCenter *defaultCenter = [NSNotificationCenter defaultCenter];
     NSString *content = [userInfo valueForKey:@"content"];
     NSString *messageID = [userInfo valueForKey:@"_j_msgid"];
     NSDictionary *extras = [userInfo valueForKey:@"extras"]; 
-    NSString *customizeField1 = [extras valueForKey:@"customizeField1"]; //服务端传递的 Extras 附加字段，key 是自己定义的  
+    NSString *customizeField1 = [extras valueForKey:@"customizeField1"]; //Extras additional field passed by server, key is defined by yourself  
 }
 ```

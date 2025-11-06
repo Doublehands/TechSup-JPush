@@ -1,43 +1,43 @@
-# 三方平台账号绑定
+# Third-Party Platform Account Binding
 
-## 亚马逊账号
-- 您可以通过亚马逊平台直接购买极光推送服务。
-    - [>>亚马逊购买直达链接](https://awsmarketplace.amazonaws.cn/marketplace/pp/prodview-w7vw72nt6gqoa?sr=0-1&ref_=beagle&applicationId=AWSMPContessa)
-- 通过亚马逊购买服务完成后，请您务必完成和极光平台的账号绑定操作，完成账号绑定后，您才能使用极光推送 VIP 服务。
-    - VIP 权益开通进度可联系您的专属 VIP 客户经理咨询，或[联系极光商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)咨询。
-    - 如果您已经有极光账号，可直接绑定已有极光账号。
-    - 如果您还没有注册极光账号，请您直接通过如下页面完成注册，注册成功后系统会自动完成和亚马逊账号的绑定操作。
-> 特别说明：
-和亚马逊绑定的极光账号，就是您需要开通极光 VIP 权益的账号，且账号绑定后不可更改，请您谨慎操作。
+## Amazon Account
+- You can purchase JiGuang Push service directly through Amazon platform.
+    - [>>Amazon Purchase Direct Link](https://awsmarketplace.amazonaws.cn/marketplace/pp/prodview-w7vw72nt6gqoa?sr=0-1&ref_=beagle&applicationId=AWSMPContessa)
+- After completing service purchase through Amazon, please be sure to complete account binding operation with JiGuang platform. After completing account binding, you can use JiGuang Push VIP service.
+    - VIP privilege activation progress can consult your dedicated VIP customer manager, or [contact JiGuang sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) for consultation.
+    - If you already have JiGuang account, can directly bind existing JiGuang account.
+    - If you have not registered JiGuang account yet, please directly complete registration through following page. After successful registration system will automatically complete binding operation with Amazon account.
+> Special note:
+JiGuang account bound with Amazon is the account you need to activate JiGuang VIP privileges. Account binding cannot be changed after binding, please operate with caution.
 
-- 详细过程引导见如下截图<br/>
+- Detailed process guidance see screenshots below<br/>
 
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws_new_01.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws_new_02.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws_new_03.png)
 <br/>
-关于和极光账号绑定，如果您是首次在亚马逊下单，操作如下：
+Regarding binding with JiGuang account, if you are placing order on Amazon for first time, operate as follows:
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws_new_04.png)<br/>
 
-如果您是在亚马逊续购，但从未绑定过极光账号，绑定入口如下：
+If you are renewing on Amazon but have never bound JiGuang account, binding entrance as follows:
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws001.png)<br/>
 
-以上步骤完成后，会跳转到极光如下页面，按照极光界面操作要求，完成绑定即可：
+After completing above steps, will jump to JiGuang following page. Complete binding according to JiGuang interface operation requirements:
 ![](https://img.jiguang.cn/docs/2024/jpush/console/assets/aws002.png)<br/>
 
 
 
-## 腾讯云账号
-- 您可以通过腾讯云平台直接购买极光推送服务。
-    - [>>腾讯云购买直达链接](https://market.cloud.tencent.com/products/43371)
-- 通过腾讯云购买服务完成后，请您务必完成和极光平台的账号绑定操作，完成账号绑定后，您才能使用极光推送 VIP 服务。
-    - VIP 权益开通进度可联系您的专属 VIP 客户经理咨询，或[联系极光商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)咨询。
-    - 如果您已经有极光账号，可直接绑定已有极光账号。
-    - 如果您还没有注册极光账号，请您直接通过如下页面完成注册，注册成功后系统会自动完成和亚马逊账号的绑定操作。
-> 特别说明：
-和腾讯云绑定的极光账号，就是您需要开通极光 VIP 权益的账号，且账号绑定后不可更改，请您谨慎操作。
+## Tencent Cloud Account
+- You can purchase JiGuang Push service directly through Tencent Cloud platform.
+    - [>>Tencent Cloud Purchase Direct Link](https://market.cloud.tencent.com/products/43371)
+- After completing service purchase through Tencent Cloud, please be sure to complete account binding operation with JiGuang platform. After completing account binding, you can use JiGuang Push VIP service.
+    - VIP privilege activation progress can consult your dedicated VIP customer manager, or [contact JiGuang sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) for consultation.
+    - If you already have JiGuang account, can directly bind existing JiGuang account.
+    - If you have not registered JiGuang account yet, please directly complete registration through following page. After successful registration system will automatically complete binding operation with Amazon account.
+> Special note:
+JiGuang account bound with Tencent Cloud is the account you need to activate JiGuang VIP privileges. Account binding cannot be changed after binding, please operate with caution.
 
-- 详细过程引导见如下截图<br/>
+- Detailed process guidance see screenshots below<br/>
 
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_01.png)
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_02.png)
@@ -45,12 +45,12 @@
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_04.png)
 
 <br/>
-关于和极光账号绑定，无论您是首次购买，还是虚构，只要在腾讯云下单，但从未绑定过极光账号，操作如下：<br/>
+Regarding binding with JiGuang account, whether you are purchasing for first time or renewing, as long as placing order on Tencent Cloud but have never bound JiGuang account, operate as follows:<br/>
 
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_05.png)
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_06.png)
 
-以上步骤完成后，会跳转到极光如下页面，按照极光界面操作要求，完成绑定即可：
+After completing above steps, will jump to JiGuang following page. Complete binding according to JiGuang interface operation requirements:
 ![](https://img.jiguang.cn/docs/2025/jpush/console/assets/tencent_cloud_07.png)<br/>
 
 

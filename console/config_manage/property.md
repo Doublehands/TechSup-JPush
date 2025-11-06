@@ -1,33 +1,33 @@
-本文旨在引导用户如何使用控制台得用户属性功能。
+This document aims to guide users on how to use console user property function.
 
-- 用户属性：某一类用户信息的统一标识。如：用户昵称、喜好、所在省市等。
-- 使用场景：通知栏推送时，推送文案中可加入用户属性字段，系统自动补齐属性值后下发，增强推送个性化，提升运营效率的同时提升点击率 。
+- User Property: Unified identifier for a certain type of user information. Such as: user nickname, preferences, province and city location, etc.
+- Usage Scenario: When pushing notification bar messages, user property fields can be added to push copy. System automatically completes property values before delivery, enhancing push personalization, improving operational efficiency while improving click-through rate.
 
-## 属性管理
-进入【配置管理】-【用户属性】页面，可以查看所有已经创建的用户属性，支持通过日期、用户属性名称、属性描述进行筛选。<br />
+## Property Management
+Enter【Configuration Management】-【User Property】page, can view all created user properties, supports filtering by date, user property name, property description.<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927133671.jpg)
 
-## 新增用户属性
-在属性管理页面，点击“新增用户属性”。<br />
+## Add New User Property
+On property management page, click "Add New User Property".<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927249010.jpg)
 
-填写字段属性名称和属性描述，选择字段类型后点击“确定”即可完成用户属性创建。
-> - 属性名称支持小写字母、数字、下划线，必须字母开头。
-> - 属性类型支持 STRING、NUMBER、BOOL、DATETIME。
+Fill in field property name and property description, select field type and click "Confirm" to complete user property creation.
+> - Property name supports lowercase letters, numbers, underscores, must start with letter.
+> - Property type supports STRING, NUMBER, BOOL, DATETIME.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927336016.jpg)
 
 
 
-## 编辑用户属性
-如果需要更改用户属性描述，点击“编辑”进行修改。<br />
+## Edit User Property
+If need to change user property description, click "Edit" to modify.<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927489700.jpg)
-<br />修改完成后，点击“确定”即可完成变更。<br />
+<br />After modification is complete, click "Confirm" to complete change.<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927599024.jpg)
 
-## 删除用户属性
-如果需要删除某个用户属性，点击“删除”，经过二次确认后即可删除该属性。
-> 属性一旦删除，不可恢复，填写个性化文案时也无法正常展示，请谨慎使用！
+## Delete User Property
+If need to delete某个user property, click "Delete", after secondary confirmation can delete this property.
+> Once property is deleted, cannot be recovered, and cannot display normally when filling in personalized copy. Please use with caution!
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16607927693782.jpg)
 <br />

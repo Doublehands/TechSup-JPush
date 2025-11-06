@@ -1,65 +1,65 @@
-# 如何实现个性化文案推送
+# How to Implement Personalized Content Push
 
-- 极光推送提供个性化文案推送服务，用户可以通过绑定设备的用户属性值进行个性化参数下发，实现更高的用户点击率。
-- 用户属性：某一类用户信息的统一标识。如：用户昵称、喜好、所在省市等。
+- JiGuang Push provides personalized content push service, users can deliver personalized parameters by binding device user property values to achieve higher user click rates.
+- User Property: Unified identifier for a certain type of user information. For example: user nickname, preferences, province/city location, etc.
   
-## 支持版本
-- Android SDK 4.8.0 及之后的版本。
-- iOS SDK  4.8.0 及之后的版本。
+## Supported Versions
+- Android SDK 4.8.0 and later versions.
+- iOS SDK 4.8.0 and later versions.
 
-## 使用场景
+## Usage Scenarios
 
-商品促活场景：
+Product activation scenario:
 ```
-Hi @{{nickname}}，你的会员还有{{days}}过期，现在充值可享3折优惠！
-```
-
-社交应用场景：
-```
-Hi @{{nickname}}，你的评论有{{answer_num}}位好友回复，快来看看吧>>>
+Hi @{{nickname}}, your membership expires in {{days}} days, recharge now to enjoy 30% discount!
 ```
 
-## 新增用户属性
-支持通过控制台和服务端两种方式新增用户属性。
-### 控制台设置
-进入【配置管理】-【用户属性】页面，点击“新增用户属性”。
+Social application scenario:
+```
+Hi @{{nickname}}, {{answer_num}} friends replied to your comment, come check it out>>>
+```
+
+## Add User Property
+Supports adding user properties through console and server side two methods.
+### Console Settings
+Enter [Configuration Management]-[User Property] page, click "Add User Property".
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16607027487342.jpg)
-填写字段属性名称和属性描述，选择字段类型后点击“确定”即可完成用户属性创建。
+Fill in field property name and property description, select field type and click "Confirm" to complete user property creation.
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16607027989668.jpg)
 
 
 
-### 服务端设置
+### Server Side Settings
 
-服务端调用参考 [新增用户属性 API](/jpush/server/push/rest_api_v3_property#新增用户属性)。
+Server side call reference [Add User Property API](/jpush/server/push/rest_api_v3_property#add-user-property).
 
-## 设置设备的用户属性
-支持通过客户端或服务端两种方式绑定设备的用户属性。
-### 客户端设置
-- Android 参考 [Android 用户属性 API](/jpush/client/Android/android_api#新增更新用户属性)。
-- iOS 参考 [iOS 用户属性 API](/jpush/client/iOS/ios_api#新增更新用户属性)。
+## Set Device User Property
+Supports binding device user property through client or server side two methods.
+### Client Settings
+- Android reference [Android User Property API](/jpush/client/Android/android_api#add-update-user-property).
+- iOS reference [iOS User Property API](/jpush/client/iOS/ios_api#add-update-user-property).
 
-### 服务端设置
-详情参考 [新增/更新设备的用户属性 API](/jpush/server/push/rest_api_v3_property#新增更新设备的用户属性)。
+### Server Side Settings
+Details refer to [Add/Update Device User Property API](/jpush/server/push/rest_api_v3_property#add-update-device-user-property).
 
-## 创建个性化推送文案
+## Create Personalized Push Content
 
-### 参数说明
-需要在 options 字段下配置 alternate_set 参数，并在支持的消息类型、平台下配置 title、alternate_title、alert/content/msg_content、alternate_alert/alternate_content 等参数，参数详情详见下表。
-> 若开启个性化文案功能时，无法获取用户属性值，也没有设置备用文案，则属性值会显示为空。如：“Hi @{{nickname}}，现在充值会员可享3折优惠！”会显示为“Hi @ ，现在充值会员可享3折优惠！”。
+### Parameter Description
+Need to configure alternate_set parameter under options field, and configure title, alternate_title, alert/content/msg_content, alternate_alert/alternate_content and other parameters under supported message types and platforms, parameter details see table below.
+> If personalized content function is enabled and user property value cannot be obtained, and no alternate content is set, property value will display as empty. For example: "Hi @{{nickname}}, recharge membership now to enjoy 30% discount!" will display as "Hi @ , recharge membership now to enjoy 30% discount!".
 
-| 关键字 | 类型 | <div style="width: 125pt">父项目</div>  |含义 |说明 |
+| Keyword | Type | <div style="width: 125pt">Parent Item</div>  |Meaning |Description |
 |---|---|---|---|---|
-| alert | string |<li>notification<li>notification.android<li>notification.ios<li>notification.quick_app| 通知内容 |<li>支持设置个性化文案，如：{{name}}，name 为应用的用户属性，具体值为设备绑定的属性值。 <li>ios 支持 string 或 JSON Object 类型， alert 和 alternate_alert 必须使用同种数据类型。|
-| alternate_alert |string |<li>message<li>notification<li>notification.android<li>notification.ios<li>notification.quick_app| alert 的备用文案 | <li>仅开启个性化文案功能时有效。<li>当后台查询个性文案的属性值为空时，使用备用文案的值定义 alert。<li>ios 支持 string 或 JSON Object 类型， alert 和 alternate_alert 必须使用同种数据类型。 |
-| title | string |<li>message<li>notification.android<li>notification.quick_app<li>notification_3rd|通知标题 | <li>支持设置个性化文案，如：{{name}}，name 为应用的用户属性，具体值为设备绑定的属性值。 |
-| alternate_title | string | <li>message<li>notification.android<li>notification.quick_app<li>notification_3rd|title 的备用文案 | <li>仅开启个性化文案功能时有效。<li>当后台查询个性文案的属性值为空时，使用备用文案的值定义 title。 |
-| content | string | <li>notification_3rd|通知内容 | 通知内容 |<li>支持设置个性化文案，如：{{name}}，name 为应用的用户属性，具体值为设备绑定的属性值。|
-| msg_content | string | <li>message|通知内容 |通知内容 |<li>支持设置个性化文案，如：{{name}}，name 为应用的用户属性，具体值为设备绑定的属性值。|
-| alternate_content | string | <li>message<li>notification_3rd|content 或 msg_content 的备用文案 | <li>仅开启个性化文案功能时有效。<li>当后台查询个性文案的属性值为空时，使用备用文案的值定义 content 或 msg_content。 |
-| alternate_set | boolean | options|个性化文案功能开关 | 是否启用个性化文案功能，默认为 false。<li>true: 启用个性化文案功能。<li>false: 关闭个性化文案功能。 |
+| alert | string |<li>notification<li>notification.android<li>notification.ios<li>notification.quick_app| Notification content |<li>Supports setting personalized content, such as: {{name}}, name is application's user property, specific value is property value bound to device. <li>ios supports string or JSON Object type, alert and alternate_alert must use same data type.|
+| alternate_alert |string |<li>message<li>notification<li>notification.android<li>notification.ios<li>notification.quick_app| Alternate content for alert | <li>Only valid when personalized content function is enabled.<li>When backend queries personalized content property value is empty, use alternate content value to define alert.<li>ios supports string or JSON Object type, alert and alternate_alert must use same data type. |
+| title | string |<li>message<li>notification.android<li>notification.quick_app<li>notification_3rd|Notification title | <li>Supports setting personalized content, such as: {{name}}, name is application's user property, specific value is property value bound to device. |
+| alternate_title | string | <li>message<li>notification.android<li>notification.quick_app<li>notification_3rd|Alternate content for title | <li>Only valid when personalized content function is enabled.<li>When backend queries personalized content property value is empty, use alternate content value to define title. |
+| content | string | <li>notification_3rd|Notification content | Notification content |<li>Supports setting personalized content, such as: {{name}}, name is application's user property, specific value is property value bound to device.|
+| msg_content | string | <li>message|Notification content |Notification content |<li>Supports setting personalized content, such as: {{name}}, name is application's user property, specific value is property value bound to device.|
+| alternate_content | string | <li>message<li>notification_3rd|Alternate content for content or msg_content | <li>Only valid when personalized content function is enabled.<li>When backend queries personalized content property value is empty, use alternate content value to define content or msg_content. |
+| alternate_set | boolean | options|Personalized content function switch | Whether to enable personalized content function, default is false.<li>true: Enable personalized content function.<li>false: Disable personalized content function. |
 
-### 示例
+### Example
 ```
 {
     "platform": "all",

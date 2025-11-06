@@ -1,23 +1,23 @@
-# 定时推送任务 API
+# Scheduled Push Task API
 
-## 概述
+## Overview
 
-API 层面支持定时功能。  
-这是一个相对独立的任务执行模块，维护一个 Schedule 对象。    
-**注：**调 API 创建的定时任务只能调 API 获取/修改/删除。
+API level support for scheduled functions.  
+This is a relatively independent task execution module that maintains a Schedule object.    
+**Note:** Scheduled tasks created by calling API can only be retrieved/modified/deleted by calling API.
 
-### 调用地址
+### API Domain
 
 https://api.jpush.cn/v3/schedules
 
 
-### 调用验证
-详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
 
-## Schedule 对象定义
+## Schedule Object Definition
 
-定时任务：
+Scheduled task:
 ```
 {
    "cid": "7103a4c428a0b98974ec1849-711161d4-5f17-4d2f-b855-5e5a8909b26e",
@@ -44,7 +44,7 @@ https://api.jpush.cn/v3/schedules
 }
 ```
 
-定期任务：
+Periodic task:
 ```
 { "cid": "7103a4c428a0b98974ec1849-711161d4-5f17-4d2f-b855-5e5a8909b26e",
   "name": "Schedule_Name",
@@ -54,9 +54,9 @@ https://api.jpush.cn/v3/schedules
           "start":"2014-09-17 12:00:00",
           "end": "2014-09-18 12:00:00", 
           "time": "12:00:00", 
-          "time_unit": "WEEK",   //month, week, day, 大小写不敏感
+          "time_unit": "WEEK",   //month, week, day, case insensitive
           "frequency": 1,
-          "point": ["WED","FRI"]   //time_unit为 day 的时候，point 不能存在。WED，FRI 大小写不敏感。month:"01","02"
+          "point": ["WED","FRI"]   //When time_unit is day, point cannot exist. WED, FRI case insensitive. month:"01","02"
      }
   }, 
   "push": { 
@@ -69,69 +69,69 @@ https://api.jpush.cn/v3/schedules
 }
 ```
 
-### 字段说明
+### Field Description
 
-每一个 schedule 任务，都由 name、enabled、trigger、push 这四个小节组成。
+Each schedule task consists of four sections: name, enabled, trigger, and push.
 
 + cid
-	+ 和 push api 中 cid 用法一致，详见 [cid 说明](/jpush/server/push/rest_api_v3_push_advanced#获取推送唯一标识cid) 。注：schedule api payload 中的 push 字段中含有 cid 字段将会被忽略。	
+	+ Same usage as cid in push api, see [cid description](/jpush/server/push/rest_api_v3_push_advanced#获取推送唯一标识cid). Note: cid field in push field of schedule api payload will be ignored.	
 + push
-	+ 定时普通推送，参考 [ push api ](rest_api_v3_push) 中各个字段。
-	+ 定时文件推送，请参考 [ 文件推送 ](/jpush/server/push/rest_api_v3_push_advanced#文件推送-api) 字段说明。
+	+ Scheduled normal push, refer to each field in [push api](rest_api_v3_push).
+	+ Scheduled file push, please refer to [File Push](/jpush/server/push/rest_api_v3_push_advanced#文件推送-api) field description.
 + name
-	+ 表示 schedule 任务的名字，由 schedule-api 在用户成功创建 schedule 任务后返回，不得超过 255 字节，由汉字、字母、数字、下划线组成。
+	+ Represents the name of the schedule task, returned by schedule-api after the user successfully creates a schedule task, must not exceed 255 bytes, composed of Chinese characters, letters, numbers, and underscores.
 + enabled
-	+ 表示任务当前状态，布尔值，必须为 true 或 false，创建任务时必须为 true。
+	+ Represents the current status of the task, boolean value, must be true or false, must be true when creating a task.
 + trigger 
-	+ 表示 schedule 任务的触发条件，当前只支持定时任务（single）与定期任务（periodical）。
+	+ Represents the trigger condition for the schedule task, currently only supports scheduled tasks (single) and periodic tasks (periodical).
 		+ single
-			+ 表示定时任务  
-				+ time 为必选项且格式为 "yyyy-MM-dd HH:mm:ss"，如 "2014-02-15 13:16:59"，不能为 "2014-2-15 13:16:59" 或 "2014-12-15 13:16"，即日期时间格式必须完整。定时任务的最晚时间不能超过一年。
+			+ Represents scheduled task  
+				+ time is a required item and format is "yyyy-MM-dd HH:mm:ss", such as "2014-02-15 13:16:59", cannot be "2014-2-15 13:16:59" or "2014-12-15 13:16", that is, the date and time format must be complete. The latest time for a scheduled task cannot exceed one year.
 		+ periodical
-			+ 表示定期任务
-				+ start 表示定期任务有效起始时间，格式与必须严格为: "yyyy-MM-dd HH:mm:ss"，且时间必须为 24 小时制。
-				+ end  表示定期任务的过期时间，格式同上。定期任务最大跨度不能超过一年。
-				+ time 表示触发定期任务的定期执行时间，格式严格为: "HH:mm:ss"，且为 24 小时制。
-				+ time_unit 表示定期任务的执行的最小时间单位有："day"、"week" 及 "month" 三种。大小写不敏感，如 "day", "Day", "DAy" 均为合法的 time_unit。
-				+ frequency 此项与 time_unit 的乘积共同表示的定期任务的执行周期，frequency 目前支持的最大值为 100 。如 time_unit 为 day，frequency 为 2，则表示每两天触发一次推送，首次执行是间隔起始日期 1 天后的第一个执行时间点。如 time_unit 为 week，frequency 为 2，则表示每两周触发一次推送，首次执行是间隔起始日期 7 天后的第一个执行时间点。
-				+ point 一个列表，此项与 time_unit 相对应：
+			+ Represents periodic task
+				+ start represents the effective start time of the periodic task, format must strictly be: "yyyy-MM-dd HH:mm:ss", and time must be in 24-hour format.
+				+ end represents the expiration time of the periodic task, format same as above. The maximum span of periodic tasks cannot exceed one year.
+				+ time represents the periodic execution time to trigger the periodic task, format strictly: "HH:mm:ss", and in 24-hour format.
+				+ time_unit represents the minimum time unit for executing periodic tasks: "day", "week" and "month". Case insensitive, such as "day", "Day", "DAy" are all valid time_unit.
+				+ frequency The product of this item and time_unit together represents the execution cycle of the periodic task, frequency currently supports a maximum value of 100. If time_unit is day and frequency is 2, it means triggering a push every two days, with the first execution being the first execution time point 1 day after the start date. If time_unit is week and frequency is 2, it means triggering a push every two weeks, with the first execution being the first execution time point 7 days after the start date.
+				+ point A list, this item corresponds to time_unit:
 
 <div class="table-d" align="center" >
 	<table border="1" width = "100%">
 		<tr  bgcolor="#D3D3D3" >
 			<th >time_unit</th>
 			<th >point</th>
-			<th >描述</th>
+			<th >Description</th>
 		</tr>
 		<tr >
 			<td>day</td>
 			<td>NIL</td>
-			<td>当 time_unit 为 day 时 point 此项无效</td>
+			<td>When time_unit is day, point is invalid</td>
 		</tr>
 		<tr >
 			<td>week</td>
 			<td>"MON","TUE","WED","THU","FRI","SAT","SUN"</td>
-			<td>当 time_unit 为 week 时，point 为对应项的一项或多项，表示星期几进行触发，point 中的值大小写不敏感</td>
+			<td>When time_unit is week, point is one or more items from the corresponding items, indicating which day of the week to trigger, values in point are case insensitive</td>
 		</tr>
 		<tr >
 			<td>month</td>
 			<td>"01","02","03" .... "31"</td>
-			<td>当 time_unit 为 month 时，point 为当前进行月对应的日期，且必须有效，如 month 为 2 月，则 31 或 30 日是不会进行触发的</td>
+			<td>When time_unit is month, point is the date corresponding to the current month, and must be valid, such as if month is February, then 31st or 30th will not be triggered</td>
 		</tr>
 	</table>
 </div>
 
 
 
-## 创建定时任务
-### 调用地址
+## Create Scheduled Task
+### API Address
 ```
 POST https://api.jpush.cn/v3/schedules
 ```
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 POST /v3/schedules
@@ -140,20 +140,20 @@ POST /v3/schedules
  Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
- "name": "定时普通推送示例", 
+ "name": "Scheduled normal push example", 
  "enabled": true, 
  "trigger": { 
      "periodical": { 
        "start":"2014-09-17 12:00:00", 
        "end": "2014-10-18 12:00:00", 
        "time": "12:00:00", 
-       "time_unit": "WEEK", //month, week, day；大小写不敏感 
+       "time_unit": "WEEK", //month, week, day; case insensitive 
        "frequency": 2, 
-       "point": ["WED","FRI"] //time_unit 为 day 的时候，point 不能存在。WED,FRI 大小写不敏感。month:"01","02" 
+       "point": ["WED","FRI"] //When time_unit is day, point cannot exist. WED,FRI case insensitive. month:"01","02" 
      }
   },
  "push": {
@@ -175,7 +175,7 @@ POST /v3/schedules
 
 ```
 {
-    "name":"定时文件推送示例",
+    "name":"Scheduled file push example",
     "enabled":true,
     "trigger":{
         "periodical":{
@@ -207,18 +207,18 @@ POST /v3/schedules
 }
 ```
 
-**请求参数说明**
+**Request Parameter Description**
 
-+ 由于定时任务相对简单，我们例中只对定期任务进行说明
-+ 以上定时普通推送示例表示创建一个定期任务，起始时间为 '2014-09-17 12:00:00' ，过期时间为 '2014-10-18 12:00:00'，执行时间点 time 为 "12:00:00"，time_unit 为 week，frequency 为 2，point 为["WED","FRI"]，则表示在有效期内每两周的周三、周五中午 12 点分别执行一次推送。
-  + 首次执行是起始日期 7 天后的第一个执行时间点，起始日期'2014-09-17'当天是周三，则第一个执行时间点为'2014-09-24 12:00:00'（周三中午12点）。
-+ 定期任务首次创建时的触发时间不得晚于其 end 中指定的时间。否则创建失败
-+ 定期任务（包括定时任务）首次创建时其 enabled 项必须为 true。不能创建 enabled:false 的任务，否则创建失败
-+ push 必须为有效合法的 push 动作，否则创建失败。
++ Since scheduled tasks are relatively simple, we only explain periodic tasks in the example
++ The above scheduled normal push example represents creating a periodic task with start time '2014-09-17 12:00:00', expiration time '2014-10-18 12:00:00', execution time point time "12:00:00", time_unit week, frequency 2, point ["WED","FRI"], which means during the valid period, execute a push at 12:00 noon on Wednesday and Friday every two weeks.
+  + The first execution is the first execution time point 7 days after the start date. The start date '2014-09-17' is Wednesday, so the first execution time point is '2014-09-24 12:00:00' (Wednesday 12:00 noon).
++ The first creation trigger time of periodic task must not be later than the time specified in its end. Otherwise creation fails
++ When first creating periodic tasks (including scheduled tasks), their enabled item must be true. Cannot create enabled:false tasks, otherwise creation fails
++ push must be a valid and legal push action, otherwise creation fails.
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 CREATED 
@@ -228,11 +228,11 @@ HTTP/1.1 200 CREATED
 ```
 {
     "schedule_id":"0eac1b80-c2ac-4b69-948b-c65b34b96512",
-    "name":"定时推送示例"    //长度最大 255 字节，数字、字母、下划线、汉字。
+    "name":"Scheduled push example"    //Maximum length 255 bytes, numbers, letters, underscores, Chinese characters.
 }
 ```
 
-**失败返回**
+**Failure Response**
 
 ```
 HTTP/1.1 400 BAD REQUEST
@@ -249,20 +249,20 @@ HTTP/1.1 400 BAD REQUEST
 }
 ```
 
-## 获取有效的定时任务列表
+## Get Valid Scheduled Task List
 
-- 获取当前有效（endtime 未过期）的 schedule 列表。
+- Get the currently valid (endtime not expired) schedule list.
 
-### 调用地址
+### API Address
 ```
 GET https://api.jpush.cn/v3/schedules?page=
 ```
 
 
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/schedules?page=
@@ -271,14 +271,14 @@ GET /v3/schedules?page=
  Accept: application/json
 ```
 
-+ 返回当前请求页的详细的 schedule-task 列表，如未指定 page 则 page 为 1。
-+ 排序规则：创建时间，由 schedule-service 完成。
-+ 如果请求页数大于总页数，则 page 为请求值，schedules 为空。
-+ 每页最多返回 50 个 task，如请求页实际的 task 的个数小于 50，则返回实际数量的 task。
++ Returns a detailed schedule-task list for the current request page. If page is not specified, page is 1.
++ Sorting rule: creation time, completed by schedule-service.
++ If the requested page number is greater than the total number of pages, then page is the requested value, and schedules is empty.
++ Each page returns up to 50 tasks. If the actual number of tasks on the requested page is less than 50, the actual number of tasks is returned.
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK 
@@ -286,29 +286,29 @@ HTTP/1.1 200 OK
 ```
 ```
 {
-    "total_count":1000,  //表示总数
-    "total_pages":5,      //总页数。
-    "page":4,     //当前为第四页。
+    "total_count":1000,  //Represents total count
+    "total_pages":5,      //Total pages.
+    "page":4,     //Currently page 4.
     "schedules":[
-        {"schedule_id":"0eac1b80-c2ac-4b69-948b-c65b34b96512","name":"","enabled":...},{}, //详细信息列表。
+        {"schedule_id":"0eac1b80-c2ac-4b69-948b-c65b34b96512","name":"","enabled":...},{}, //Detailed information list.
     ]
 }
 ```
-+ 以上表示总共 1000 个 schedule-task，总共 5 页，当前为第 4 页，包含 50 个 schedule-task 的信息。
-+ 返回的 schedules 为 schedule-task 的详细信息列表。
++ The above indicates a total of 1000 schedule-tasks, 5 pages in total, currently page 4, containing information for 50 schedule-tasks.
++ The returned schedules is a detailed information list of schedule-tasks.
 
-## 获取定时任务详情
+## Get Scheduled Task Details
 
-+ 获取当前用户的 schedule 任务 id 为 {schedule_id} 的定时任务的详情。
++ Get the details of the current user's schedule task with id {schedule_id}.
 
-### 调用地址
+### API Address
 ```
  GET https://api.jpush.cn/v3/schedules/{schedule_id}
 ```
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/schedules/{schedule_id}
@@ -318,21 +318,21 @@ GET /v3/schedules/{schedule_id}
 ```
 
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK 
  Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 { 
       "schedule_id":"0eac1b80-c2ac-4b69-948b-c65b34b96512"
-      "name": "定时推送示例", 
+      "name": "Scheduled push example", 
       "enabled": true, 
       "trigger": {
          ...
@@ -341,22 +341,22 @@ HTTP/1.1 200 OK
 }
 ```
 
-+ 如 schedule_id 不存在，则返回 404，否则返回实际 schedule-task 的详情。
++ If schedule_id does not exist, returns 404, otherwise returns actual schedule-task details.
 
 
-## 获取某个定时任务的所有消息 id 
+## Get All Message IDs for a Scheduled Task
 
-+ 获取当前用户的 schedule 任务 id 为 {schedule_id} 对应的所有消息 id 列表。
++ Get the list of all message ids corresponding to the current user's schedule task id {schedule_id}.
 
-### 调用地址
+### API Address
 
 ```
  GET https://api.jpush.cn/v3/schedules/{schedule_id}/msg_ids
 ```
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/schedules/{schedule_id}/msg_ids
@@ -366,16 +366,16 @@ GET /v3/schedules/{schedule_id}/msg_ids
 ```
 
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK 
  Content-Type: application/json; charset=utf-8
 ```
 
-**新返回数据**
+**New Response Data**
 
 ```
 {
@@ -388,7 +388,7 @@ HTTP/1.1 200 OK
 }
 ```
 
-**旧返回数据**
+**Old Response Data**
 
 ```
 {
@@ -396,24 +396,24 @@ HTTP/1.1 200 OK
     "msgids":["12345567","2234567","3234567"]
 }
 ```
-+ 新返回数据格式在 2018-09-12 至 2018-09-13 号上线，若 schedule_id 是 12 日前，则返回旧返回数据格式；若 schedule_id 是 13 日后，则返回新返回数据格式；需要开发者做好兼容。
-+ 新返回数据格式中的 ts 字段表示定时任务执行成功的时间戳，精确到毫秒，对于 2022-03-17 后创建的定时任务，返回的内容中将增加该字段。
++ The new response data format was launched between September 12 and September 13, 2018. If schedule_id is before the 12th, the old response data format is returned; if schedule_id is after the 13th, the new response data format is returned; developers need to be compatible.
++ The ts field in the new response data format represents the timestamp when the scheduled task was executed successfully, accurate to milliseconds. For scheduled tasks created after March 17, 2022, the returned content will include this field.
 
 
 
 
-## 更新定时任务
+## Update Scheduled Task
 
-+ 更新指定 id 的 schedule 任务。
++ Update the schedule task with the specified id.
 
-### 调用地址
+### API Address
 
 
 ```
 PUT https://api.jpush.cn/v3/schedules/{schedule_id}
 ```
 
-### 请求示例
+### Request Example
 
 ```
 PUT /v3/schedules/{schedule_id}
@@ -433,12 +433,12 @@ PUT /v3/schedules/{schedule_id}
    "push": { ... } 
 }
 ```
-+ 更新操作可为 "name"，"enabled"、"trigger" 或 "push" 四项中的一项或多项。
-+ 不支持部分更新，如更新之前的任务为：
++ The update operation can be one or more of "name", "enabled", "trigger" or "push".
++ Partial updates are not supported. If the task before update is:
 
 ```
 { 
-  "name": "定时推送示例", 
+  "name": "Scheduled push example", 
   "enabled": true, 
   "trigger": {
      "periodical": { 
@@ -454,34 +454,34 @@ PUT /v3/schedules/{schedule_id}
         "platform":"ios",
         "options":{"apns_production":false},
         "audience":"all",
-        "notification" : {"alert":"定时任务更新"}
+        "notification" : {"alert":"Scheduled task update"}
    }
 }
 ```
-+ 则以下为错误的更新及与之对应的正确的更新示例：
++ The following are incorrect update examples and their corresponding correct update examples:
 
 ```
-## WRONG: 更新 push 中的平台为安卓：
+## WRONG: Update push platform to Android:
     { 
       "push":{"platform":"android"}
     }
-## RIGHT: 更新 push 中的平台为安卓：
+## RIGHT: Update push platform to Android:
     {
       "push":{       
           "platform":"android",
           "options":{"apns_production":false},
           "audience":"all",
-          "notification" : {"alert":"定时任务更新"}
+          "notification" : {"alert":"Scheduled task update"}
        }
     }
-    ## 此处的 push 更新后必须仍是有效的，否则也会更新失败。
+    ## The push here must still be valid after update, otherwise the update will also fail.
  
-## WRONG： 更新 periodical 中的过期时间延后一个月:
+## WRONG: Update periodical expiration time to one month later:
    {
       "trigger":{
          "end":"2014-11-18 12:00:00"
       }
-## RIGHT:  更新 periodical 中的过期时间延后一个月：
+## RIGHT: Update periodical expiration time to one month later:
    {
       "trigger":{
         "periodical": { 
@@ -494,16 +494,16 @@ PUT /v3/schedules/{schedule_id}
         }
       }
    }
-   ## time、time_unit、frequency、point 的更新同上。
-   ## 更新后的 trigger 必须仍是有效合法的，否则即使 trigger 整体更新也会失败。可以更新 enable:false 的任务。
-   ## 定时任务（single）与定期任务（periodical）之间不能进行相互更新，即，原先为 single 类任务，则不能更新为 periodical 任务，反之亦然。
-   ## 不能更新已过期的 schedule 任务
+   ## Updates for time, time_unit, frequency, point are same as above.
+   ## The trigger after update must still be valid and legal, otherwise even a complete trigger update will fail. Can update enable:false tasks.
+   ## Scheduled tasks (single) and periodic tasks (periodical) cannot be updated to each other, that is, if it was originally a single type task, it cannot be updated to a periodical task, and vice versa.
+   ## Cannot update expired schedule tasks
 ```
 
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.0 200 CREATED
@@ -512,7 +512,7 @@ HTTP/1.0 200 CREATED
 
 ```
 { 
-  "name": "定时推送示例", 
+  "name": "Scheduled push example", 
   "enabled": true, 
   "trigger": { 
     "periodical": { 
@@ -527,39 +527,39 @@ HTTP/1.0 200 CREATED
    "platform":"android", 
    "options":{"apns_production":false}, 
    "audience":"all", 
-   "notification" : {"alert":"定时任务更新"}
+   "notification" : {"alert":"Scheduled task update"}
    }
 }
 ```
 
-**失败返回**
+**Failure Response**
 
-+ schedule_id 无效，不是有效的 uuid。
++ schedule_id is invalid, not a valid uuid.
 
 ```
 HTTP/1.0 404 Not Found
  Content-Type: application/json
 ```
 
-+ 更新操作不合法
++ Update operation is illegal
 
 ```
 HTTP/1.0 400 BAD REQUEST
  Content-Type: application/json
 ```
 
-## 删除定时任务
+## Delete Scheduled Task
 
-- 删除指定 schedule_id 的任务，schedule_id 为已创建的 schedule 任务的 id，如果 schedule_id 不合法即不是有效的 uuid，则 404。
+- Delete the task with the specified schedule_id. schedule_id is the id of a created schedule task. If schedule_id is not valid, i.e. not a valid uuid, returns 404.
 
-### 调用地址
+### API Address
 ```
 DELETE https://api.jpush.cn/v3/schedules/{schedule_id}
 ```
 
 
 
-### 请求示例
+### Request Example
 
 ```
 DELETE /v3/schedules/{schedule_id}
@@ -568,9 +568,9 @@ DELETE /v3/schedules/{schedule_id}
  Accept: application/json
 ```
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.0 200 
@@ -578,7 +578,7 @@ HTTP/1.0 200
   Content-Length: 0
 ```
 
-**失败返回**
+**Failure Response**
 
 ```
 HTTP/1.0 404 Not Found 
@@ -595,69 +595,69 @@ HTTP/1.0 404 Not Found
 }
 ```
 
-## 错误码描述
+## Error Code Description
 
 <div class="table-d" align="center" >
 	<table border="1" width = "100%">
 		<tr  bgcolor="#D3D3D3" >
 			<th >Code</th>
 			<th >HTTP</th>
-			<th >描述</th>
+			<th >Description</th>
 			<th>Error Message</th>
-			<th>详细解释</th>
+			<th>Detailed Explanation</th>
 		</tr>
 		<tr >
 			<td>8000</td>
 			<td>200</td>
-			<td>正确返回</td>
+			<td>Correct return</td>
 			<td>nil</td>
-			<td>成功状态码</td>
+			<td>Success status code</td>
 		</tr>
 		<tr >
 			<td>8104</td>
 			<td>404</td>
-			<td>请求的 schedule 任务不存在</td>
+			<td>Requested schedule task does not exist</td>
 			<td>Request schedule operation doesn't exist</td>
-			<td>对应的任务已发送，或 schedule id 错误</td>
+			<td>Corresponding task has been sent, or schedule id is incorrect</td>
 		</tr>
 		<tr >
 			<td>8101</td>
 			<td>401</td>
-			<td>鉴权失败</td>
+			<td>Authentication failed</td>
 			<td>Basic authentication failed.</td>
-			<td>appkey masterscrect 不匹配</td>
+			<td>appkey masterscrect mismatch</td>
 		</tr>
 		<tr >
 			<td>8100</td>
 			<td>400</td>
-			<td>参数无效</td>
+			<td>Invalid parameters</td>
 			<td>The schedule-task is invalid：section is invalid;has been at term;expired;request data is not json;update target task;Delete target task;schedule request is not exist</td>
-			<td>参数不合法或者无效，或 推送超过限制（比如推送广播超限制、定时任务数超限制、定速任务超限制），或 参数体超长</td>
+			<td>Parameters are illegal or invalid, or push exceeds limits (such as broadcast push exceeds limit, scheduled task count exceeds limit, scheduled rate task exceeds limit), or parameter body is too long</td>
 		</tr>
 		<tr >
 			<td>8203</td>
 			<td>503</td>
-			<td>系统内部错误，建议稍后重试</td>
+			<td>System internal error, recommend retrying later</td>
 			<td>Execute action timeout, please try later again</td>
-			<td>与 schedule-server 通信错误</td>
+			<td>Communication error with schedule-server</td>
 		</tr>
 		<tr >
 			<td>8200</td>
 			<td>500</td>
-			<td>系统内部错误</td>
+			<td>System internal error</td>
 			<td>Server internal error.</td>
-			<td>发生未预料错误。</td>
+			<td>Unexpected error occurred.</td>
 		</tr>
 	</table>
 </div>
 
-**错误返回格式**
+**Error Return Format**
 
 ```
 {"error":{"code":errcode, "message":"error message"}}
 ```
 
-## 调用限制
-+ 定时最多有效数（当前未过期数）与周期最多有效数（当前未过期数）总数 50 个（从2025.01.23开始，免费应用限制调整50个），超过后失败。
-+ VIP 客户可申请提高总数上限，最高可达 2000 个，[联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)开通。
-+ 定时任务（single）的最晚时间与定期任务（periodical）的最大跨度均不能超过 1 年。
+## Call Restrictions
++ Maximum valid count for scheduled (current not expired count) and periodic maximum valid count (current not expired count) total 50 (from January 23, 2025, free application limit adjusted to 50), exceeding will fail.
++ VIP customers can apply to increase the total limit, up to a maximum of 2000, [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) to enable.
++ The latest time for scheduled tasks (single) and the maximum span for periodic tasks (periodical) cannot exceed 1 year.

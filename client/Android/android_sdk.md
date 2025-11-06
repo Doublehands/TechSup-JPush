@@ -1,55 +1,55 @@
-# Android SDK 概述
+# Android SDK Overview
 
-- [Android 常见问题](android_faq)
-- [Android 客户端 SDK 下载](https://www.jiguang.cn/sdk-download?platform=android&service=push)
+- [Android FAQ](android_faq)
+- [Android Client SDK Download](https://www.jiguang.cn/sdk-download?platform=android&service=push)
 
 ### JPush Android
 
 ![jpush_android](https://img.jiguang.cn/docs/2021/jpush/client/image/jpush_android.png)
 
-开发者集成 JPush Android SDK 到其应用里，JPush Android SDK 创建到 JPush Cloud 的长连接，为 App 提供长期在线的能力。
-当开发者想要及时地推送消息到达 App 时，只需要调用 JPush API 推送，或者使用其他方便的智能推送工具，即可轻松与用户交流。<br/>
+Developers integrate JPush Android SDK into their applications, and JPush Android SDK creates a long connection to JPush Cloud, providing long-term online capabilities for the App.
+When developers want to push messages to the App in a timely manner, they only need to call the JPush API to push, or use other convenient intelligent push tools to easily communicate with users.<br/>
 
-图中红色部分，是 JPush 与 App 开发者的接触点。手机客户端侧，App 需要集成 JPush SDK；服务器端部分，开发者调用 JPush REST API 来进行推送。
+The red part in the figure shows the contact points between JPush and App developers. On the mobile client side, the App needs to integrate the JPush SDK; on the server side, developers call the JPush REST API to perform push.
 
-### Android SDK 服务
+### Android SDK Service
 
-JPush Android SDK 是作为 Android Service 长期运行在后台的，从而创建并保持长连接，为 App 提供长期在线的能力，当然也会受到厂商设备系统级进程管理机制控制，详情参见 [常见问题](https://docs.jiguang.cn/jpush/client/Android/android_faq#第三方系统收不到推送的消息)。
+JPush Android SDK runs as an Android Service in the background for a long time, thereby creating and maintaining a long connection to provide long-term online capabilities for the App. Of course, it is also subject to the system-level process management mechanism of vendor devices. For details, see [FAQ](https://docs.jiguang.cn/jpush/client/Android/android_faq#第三方系统收不到推送的消息).
 
-#### 多平台支持
+#### Multi-platform Support
 
-JPush Android SDK 除了 jar 包，还有一个 .so 文件，.so 文件需要与 CPU 平台适配，需要支持哪个平台的 CPU，就需要包含这个平台相应的 .so 编译文件。
+In addition to the jar package, JPush Android SDK also has a .so file. The .so file needs to be adapted to the CPU platform. Which CPU platform you need to support requires the corresponding .so compilation file for that platform.
 
-除支持默认的 ARM CPU 平台之外，JPush SDK 还提供 x86 与 MIPs 平台的 CPU 版本 SDK。请单独到 [资源下载](https://www.jiguang.cn/sdk-download?platform=android&service=push) 页下载。
+In addition to supporting the default ARM CPU platform, JPush SDK also provides SDK versions for x86 and MIPS platform CPUs. Please download separately from the [Resource Downloads](https://www.jiguang.cn/sdk-download?platform=android&service=push) page.
 
-#### 电量与流量
+#### Power and Data Consumption
 
-JPush Android SDK 由于使用自定义协议，协议体做得极致地小，流量消耗非常地小。
+JPush Android SDK uses a custom protocol with an extremely small protocol body, resulting in very low data consumption.
 
-电量方面，JPush Android SDK 经过持续地优化，尽可能减少不必要的代码执行；并且，长期的版本升级迭代，不断地调优，在保证一定的网络连接稳定性的要求小，减少电量消耗。
+In terms of power consumption, JPush Android SDK has been continuously optimized to reduce unnecessary code execution as much as possible; and through long-term version upgrades and iterations, continuous optimization has been carried out to reduce power consumption while ensuring a certain level of network connection stability.
 
-#### 压缩包说明
+#### Package Description
 
-供下载的 JPush Android SDK 压缩包，一般包含以下几个部分：
+The downloadable JPush Android SDK package generally includes the following parts:
 
-- .jar 文件
-- .so 文件
-- AndroidManifest.xml 配置示例
+- .jar file
+- .so file
+- AndroidManifest.xml configuration example
 
-其中 .jar, .so 文件有版本号后缀，需要互相匹配。请升级时一定记得检查版本号，并删除旧版本。
+The .jar and .so files have version number suffixes and need to match each other. Please remember to check the version number when upgrading and delete the old version.
 
-AndroidManifest.xml 配置示例可能在版本升级时，会有变更。请留意 [版本发布说明](/jpush/jpush_changelog/updates_Android)。
+The AndroidManifest.xml configuration example may change during version upgrades. Please note the [Version Release Notes](/jpush/jpush_changelog/updates_Android).
 
-### Android SDK 集成
+### Android SDK Integration
 
-请参考以下文档与教程，来集成 Android SDK。
+Please refer to the following documents and tutorials to integrate the Android SDK.
 
-- [三分钟完成 Demo 体验（Android）](/jpush/quickstart/3m_demo)
-- [Android 集成指南](/jpush/jpush_changelog/updates_Android)
+- [3-Minute Demo Experience (Android)](/jpush/quickstart/3m_demo)
+- [Android Integration Guide](/jpush/jpush_changelog/updates_Android)
 
-### 集成到其他平台
+### Integration with Other Platforms
 
-[客户端集成插件](../client_plugins)
+[Client Integration Plugins](../client_plugins)
 
 [0]: https://img.jiguang.cn/docs/2021/jpush/image/product_android.png
 [1]: https://www.jpush.cn/downloads/sdk/android/

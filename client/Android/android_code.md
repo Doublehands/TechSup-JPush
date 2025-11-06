@@ -1,188 +1,188 @@
-# Android SDK 错误码
+# Android SDK Error Codes
 
-## 极光通道错误码定义
+## JiGuang Channel Error Code Definitions
 
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
             <th >Code</th>
-            <th >描述</th>
-            <th>详细解释</th>
+            <th >Description</th>
+            <th>Detailed Explanation</th>
         </tr>
         <tr >
             <td>-994</td>
-            <td>网络连接超时</td>
-            <td>稍后重试</td>
+            <td>Network Connection Timeout</td>
+            <td>Retry later</td>
         </tr>
         <tr >
             <td>-996</td>
-            <td>网络连接断开</td>
-            <td>如果确保设备网络正常，可能是由于包名不正确，服务器强制断开客户端的连接</td>
+            <td>Network Connection Disconnected</td>
+            <td>If device network is confirmed to be normal, it may be due to incorrect package name, and the server forcibly disconnects the client connection</td>
         </tr>
         <tr >
             <td>-997</td>
-            <td>注册失败/登录失败</td>
-            <td>（一般是由于没有网络造成的）如果确保设备网络正常，还是一直遇到此问题，则还有另外一个原因：JPush 服务器端拒绝注册。而这个的原因一般是：你当前 App 的 Android 包名以及 AppKey，与你在 Portal 上注册的应用的 Android 包名与 AppKey 不相同</td>
+            <td>Registration Failed/Login Failed</td>
+            <td>(Usually caused by no network) If device network is confirmed to be normal and this problem persists, there is another reason: JPush server refuses registration. The reason for this is generally: the Android package name and AppKey of your current App are different from the Android package name and AppKey of the application you registered on the Portal</td>
         </tr>
         <tr >
             <td>1005</td>
-            <td>包名和 AppKey 不匹配</td>
-            <td>请检查客户端配置的包名与官网对应 Appkey 应用下配置的包名是否一致</td>
+            <td>Package Name and AppKey Mismatch</td>
+            <td>Please check if the package name configured on the client is consistent with the package name configured under the corresponding Appkey application on the official website</td>
         </tr>
         <tr >
             <td>1008</td>
-            <td>AppKey 非法</td>
-            <td>请到官网检查此应用信息中的 appkey，确认无误</td>
+            <td>Invalid AppKey</td>
+            <td>Please check the appkey in this application information on the official website to confirm it is correct</td>
         </tr>
         <tr >
             <td>1009</td>
-            <td><li>当前的 appkey 下没有创建 Android 应用<li>你所使用的 SDK 版本低于 1.8.2</td>
-            <td><li>请到官网检查此应用的应用详情<li>更新应用中集成的极光 SDK 至最新</td>
+            <td><li>No Android application created under the current appkey<li>The SDK version you are using is lower than 1.8.2</td>
+            <td><li>Please check the application details of this application on the official website<li>Update the JiGuang SDK integrated in the application to the latest</td>
         </tr>
         <tr >
             <td>6001</td>
-            <td>无效的设置</td>
-            <td>3.0.7 以前的旧接口设置 tag/alias/property 不应参数都为 null，3.0.7 开始的新 tag/alias 接口报此错误码表示 tag/alia/property 参数不能为空</td>
+            <td>Invalid Setting</td>
+            <td>Before version 3.0.7, the old interface for setting tag/alias/property should not have all parameters as null. Starting from version 3.0.7, the new tag/alias interface reports this error code indicating that tag/alias/property parameters cannot be empty</td>
         </tr>
         <tr >
             <td>6002</td>
-            <td>设置超时</td>
-            <td>建议重试，一般出现在网络不佳、初始化尚未完成时</td>
+            <td>Setting Timeout</td>
+            <td>Retry recommended, generally occurs when network is poor or initialization has not been completed</td>
         </tr>
         <tr >
             <td>6003</td>
-            <td>alias 字符串不合法</td>
-            <td>有效的别名、标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符( 2.1.6 支持)@!#$&*+=.|</td>
+            <td>Invalid alias String</td>
+            <td>Valid alias and tag composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters (supported in 2.1.6)@!#$&*+=.|</td>
         </tr>
         <tr >
             <td>6004</td>
-            <td>alias 超长，最多 40 个字节</td>
-            <td>中文 UTF-8 是 3 个字节</td>
+            <td>alias Too Long, Maximum 40 Bytes</td>
+            <td>Chinese UTF-8 is 3 bytes</td>
         </tr>
         <tr >
             <td>6005</td>
-            <td>某一个 tag 字符串不合法</td>
-            <td>有效的别名、标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符( 2.1.6 支持)@!#$&*+=.|</td>
+            <td>Invalid tag String</td>
+            <td>Valid alias and tag composition: letters (case-sensitive), numbers, underscores, Chinese characters, special characters (supported in 2.1.6)@!#$&*+=.|</td>
         </tr>
         <tr >
             <td>6006</td>
-            <td>某一个 tag 超长，一个 tag 最多 40个字节</td>
-            <td>中文 UTF-8 是 3 个字节</td>
+            <td>A tag is Too Long, Maximum 40 Bytes per tag</td>
+            <td>Chinese UTF-8 is 3 bytes</td>
         </tr>
         <tr >
             <td>6007</td>
-            <td>tags 数量超出限制，最多 1000 个</td>
-            <td>这是一台设备的限制，一个应用全局的标签数量无限制</td>
+            <td>tags Number Exceeds Limit, Maximum 1000</td>
+            <td>This is a limit for one device, there is no limit on the global number of tags for an application</td>
         </tr>
         <tr >
             <td>6008</td>
-            <td>tag 超出总长度限制</td>
-            <td>3.0.7 版本中新增 tag/alias 接口最长度最多 5000 字节，tag/alias 老接口总长度最多 7000 字节</td>
+            <td>tag Total Length Limit Exceeded</td>
+            <td>In version 3.0.7, the new tag/alias interface has a maximum length of 5000 bytes, the old tag/alias interface has a maximum total length of 7000 bytes</td>
         </tr>
         <tr >
             <td>6009</td>
-            <td>未知错误</td>
-            <td>由于权限问题，导致的 PushService 启动异常，客户端日志中将有详细的报错信息，可据此排查</td>
+            <td>Unknown Error</td>
+            <td>PushService startup exception caused by permission issues, the client log will have detailed error information for troubleshooting</td>
         </tr>
         <tr >
             <td>6011</td>
-            <td>短时间内操作过于频繁</td>
-            <td>10s 内设置 tag/alias/property 大于 10 次，或 10s 内设置手机号码大于 3 次</td>
+            <td>Operation Too Frequent in Short Time</td>
+            <td>Setting tag/alias/property more than 10 times within 10s, or setting phone number more than 3 times within 10s</td>
         </tr>
         <tr >
             <td>6012</td>
-            <td>在 JPush 服务 stop 状态下设置了 tag 或 alias 或手机号码</td>
-            <td>3.0.0 版本新增的错误码，调了 stopPush 必须调用 resumePush 恢复服务后方可调用其他的 API，开发者可根据这个错误码的信息做相关处理或者提示</td>
+            <td>Set tag or alias or Phone Number While JPush Service is in stop State</td>
+            <td>New error code in version 3.0.0. After calling stopPush, you must call resumePush to restore the service before calling other APIs. Developers can handle or prompt based on this error code information</td>
         </tr>
         <tr >
             <td>6013</td>
-            <td>用户设备时间轴异常</td>
-            <td>3.0.6 版本新增的错误码，设备本地时间轴异常变化影响了设置频率</td>
+            <td>User Device Timeline Abnormal</td>
+            <td>New error code in version 3.0.6, abnormal changes in device local timeline affect setting frequency</td>
         </tr>
         <tr >
             <td>6014</td>
-            <td>服务器繁忙,建议重试</td>
-            <td>3.0.7 版本新增的错误码</td>
+            <td>Server Busy, Retry Recommended</td>
+            <td>New error code in version 3.0.7</td>
         </tr>
         <tr >
             <td>6015</td>
-            <td>appkey 在黑名单中</td>
-            <td>3.0.7 版本新增，该 appkey 在黑名单中，请联系 support 解除</td>
+            <td>appkey is in Blacklist</td>
+            <td>New in version 3.0.7, this appkey is in the blacklist, please contact support to remove</td>
         </tr>
         <tr >
             <td>6016</td>
-            <td>无效用户</td>
-            <td>3.0.7 版本新增的错误码</td>
+            <td>Invalid User</td>
+            <td>New error code in version 3.0.7</td>
         </tr>
         <tr >
             <td>6017</td>
-            <td>无效请求</td>
-            <td>3.0.7 版本新增的错误码；2020/03/10 日新增：别名绑定的设备数超过限制，最高允许绑定 10 个，更多请联系商务</td>
+            <td>Invalid Request</td>
+            <td>New error code in version 3.0.7; Added on 2020/03/10: the number of devices bound to alias exceeds the limit, up to 10 allowed, contact sales for more</td>
         </tr>
         <tr >
             <td>6018</td>
-            <td>Tags 过多</td>
-            <td>3.0.7 版本新增，该设备设置的 tag 数超过 1000 个，建议先清除部分 tag</td>
+            <td>Too Many Tags</td>
+            <td>New in version 3.0.7, the number of tags set for this device exceeds 1000, it is recommended to clear some tags first</td>
         </tr>
         <tr >
             <td>6019</td>
-            <td>查询请求已过期</td>
-            <td>3.0.7 版本新增的错误码</td>
+            <td>Query Request Expired</td>
+            <td>New error code in version 3.0.7</td>
         </tr>
         <tr >
             <td>6020</td>
-            <td>tag/alias 操作暂停</td>
-            <td>3.0.7 版本新增的错误码，建议过一段时间再设置</td>
+            <td>tag/alias Operation Suspended</td>
+            <td>New error code in version 3.0.7, it is recommended to set again after a while</td>
         </tr>
         <tr >
             <td>6021</td>
-            <td>tags 操作正在进行中，暂时不能进行其他 tags 操作</td>
-            <td>3.0.7 版本新增的错误码，多次调用 tag 相关的 API，请在获取到上一次调用回调后再做下一次操作；在未取到回调的情况下，等待 20 秒后再做下一次操作</td>
+            <td>tags Operation in Progress, Other tags Operations Cannot be Performed Temporarily</td>
+            <td>New error code in version 3.0.7. Multiple calls to tag-related APIs, please perform the next operation after receiving the callback from the previous call; if the callback is not received, wait 20 seconds before performing the next operation</td>
         </tr>
         <tr >
             <td>6022</td>
-            <td>alias 操作正在进行中，暂时不能进行其他 alias 操作</td>
-            <td>3.0.7 版本新增的错误码，多次调用 alias 相关的 API，请在获取到上一次调用回调后再做下一次操作；在未取到回调的情况下，等待 20 秒后再做下一次操作</td>
+            <td>alias Operation in Progress, Other alias Operations Cannot be Performed Temporarily</td>
+            <td>New error code in version 3.0.7. Multiple calls to alias-related APIs, please perform the next operation after receiving the callback from the previous call; if the callback is not received, wait 20 seconds before performing the next operation</td>
         </tr>
          <tr >
             <td>6023</td>
-            <td>手机号码不合法</td>
-            <td>3.1.1 版本新增的错误码；只能以 “+” 或者 数字开头；后面的内容只能包含 “-” 和 数字</td>
+            <td>Invalid Phone Number</td>
+            <td>New error code in version 3.1.1; can only start with "+" or digits; subsequent content can only contain "-" and digits</td>
         </tr>
          <tr >
             <td>6024</td>
-            <td>服务器内部错误</td>
-            <td>3.1.1 版本新增的错误码；服务器内部错误，过一段时间再重试</td>
+            <td>Server Internal Error</td>
+            <td>New error code in version 3.1.1; server internal error, retry after a while</td>
         </tr>
          <tr >
             <td>6025</td>
-            <td>手机号码太长</td>
-            <td>3.1.1 版本新增的错误码；手机号码过长，目前极光检测手机号码的最大长度为 20</td>
+            <td>Phone Number Too Long</td>
+            <td>New error code in version 3.1.1; phone number is too long, currently JiGuang detects a maximum phone number length of 20</td>
         </tr>
         <tr >
             <td>6026</td>
-            <td>数据包体过大</td>
-            <td>3.1.5 版本新增的错误码；数据包体过大，目前极光支持的数据通信包体最大为 8128</td>
+            <td>Data Packet Too Large</td>
+            <td>New error code in version 3.1.5; data packet is too large, currently JiGuang supports a maximum data communication packet size of 8128</td>
         </tr>
         <tr >
             <td>6027</td>
-            <td>别名绑定的设备数超过限制</td>
-            <td>3.5.8 版本新增的错误码；极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备，如需更高上限，请联系商务</td>
+            <td>Number of Devices Bound to alias Exceeds Limit</td>
+            <td>New error code in version 3.5.8; JiGuang limited the upper limit of "alias setting" on 2020/03/10, allowing a maximum of 10 devices to be bound. For a higher limit, please contact sales</td>
         </tr>
         <tr >
 			<td>6036</td>
-			<td>属性操作权限限制</td>
-			<td>4.8.0 版本新增的错误码；该 appkey 未开通用户属性功能，如需要，请联系商务</td>
+			<td>Property Operation Permission Restricted</td>
+			<td>New error code in version 4.8.0; this appkey has not enabled user property function. If needed, please contact sales</td>
 		</tr>
 		 <tr >
 			<td>6037</td>
-			<td>属性操作参数错误</td>
-			<td>请检查属性参数类型格式是否正确；属性名应为 string 类型，属性值只支持 string、number、bool、datetime 类型</td>
+			<td>Property Operation Parameter Error</td>
+			<td>Please check if the property parameter type format is correct; property name should be string type, property value only supports string, number, bool, datetime types</td>
 		</tr>
 		 <tr >
 			<td>6038</td>
-			<td>上一次的 property 请求还在等待响应，暂时不能执行下一次请求</td>
-			<td> 多次调用 property 相关的 API，请在获取到上一次调用回调后再做下一次操作；在未取到回调的情况下，等待 20 秒后可做下一次操作</td>
+			<td>Previous property Request Still Waiting for Response, Cannot Execute Next Request Temporarily</td>
+			<td>Multiple calls to property-related APIs, please perform the next operation after receiving the callback from the previous call; if the callback is not received, the next operation can be performed after waiting 20 seconds</td>
 		</tr>
     </table>
 </div>

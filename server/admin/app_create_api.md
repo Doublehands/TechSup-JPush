@@ -1,16 +1,16 @@
 # App-Create-API
-## 创建 App
-### 功能说明
+## Create App
+### Function Description
 
-方便开发者创建 App
+Facilitates developers to create App
 
-### 调用地址
+### Call Address
 
 POST https://admin.jpush.cn/v1/app
 
-### 请求示例
+### Request Example
 
-	curl  -X POST -v https://admin.jpush.cn/v1/app
+	curl  -X POST -v https://admin.jpush.cn/v1/app
 		  -H 'Content-type: application/json'
 		  -u 'd61988533983cbc7a2eceb0a:fb3ea2a1830d9731ef202a8f'
 		  -d '{"app_name":"myapp","android_package":"cn.jpush.app","group_name":"groupOne"}'
@@ -19,61 +19,61 @@ POST https://admin.jpush.cn/v1/app
 	> Authorization: Basic ZDYxOTg4NTMzOTgzY2JjN2EyZWNlYjBhOmZiM2VhMmExODMwZDk3MzFlZjIwMmE4Zg==
 	
 	
-### 响应示例
+### Response Example
 
 	< HTTP/1.1 200 OK
 	< Content-Type: application/json
 	{"app_key":"dc51b6829206b2736e7e6d63","is_new_created":true,"android_package":"cn.jpush.app"}
 	
 	
-## 请求参数
+## Request Parameters
 
-### 请求头
+### Request Header
 
-HTTP Header Authorization 的值：Basic base64_auth_string
+Value of HTTP Header Authorization: Basic base64_auth_string
 
-+ base64_auth_string 生成规则是：base64(dev_key:dev_secret),dev_key 及 dev_secret 请登录官网的帐号页面获取。
-+ 留意 dev_key 与 dev_secret中间使用 ":" 冒号隔开
-+ 请参考相关规范文档：[HTTP 基本认证](http://zh.wikipedia.org/zh/HTTP基本认证)。
++ base64_auth_string generation rule is: base64(dev_key:dev_secret), dev_key and dev_secret please log into official website account page to obtain.
++ Pay attention dev_key and dev_secret are separated by ":" colon in middle
++ Please refer to related specification documentation: [HTTP Basic Authentication](http://zh.wikipedia.org/zh/HTTP基本认证).
 
-### 请求体
+### Request Body
 
-请求参数为一个 App 对象，以 JSON 格式表达，包含的字段信息如下：
+Request parameter is an App object, expressed in JSON format, containing following field information:
 
 
-参数名称           | 类型          |是否必需  |描述
+Parameter Name           | Type          |Required  |Description
 ---------------- | ------------  | -------- | ------------
-app_name         |string 	      | 是       |应用名称
-android_package  |string 	      | 是       |应用包名(Android)
-group_name       |string 	      | 否       |应用分组名称
+app_name         |string 	      | Yes       |Application name
+android_package  |string 	      | Yes       |Application package name (Android)
+group_name       |string 	      | No       |Application group name
 
 	{"app_name":"myapp","android_package":"cn.jpush.app","group_name":"groupOne"}
 
-## 响应参数
+## Response Parameters
 
-参数名称          | 描述         |描述
+Parameter Name          | Description         |Description
 ---------------- | ----------- | ------------
-app_key          |string 	    | 应用标识
-android_package  |string 	    | 应用包名(Android)
+app_key          |string 	    | Application identifier
+android_package  |string 	    | Application package name (Android)
 is_new_created   |boolean 	    | 
 
 
-## HTTP 状态码及业务错误码
+## HTTP Status Codes and Business Error Codes
 
-### HTTP 状态码
+### HTTP Status Codes
 
-- HTTP 返回码：[HTTP-Status-Code](http_status_code/)
+- HTTP Return codes: [HTTP-Status-Code](http_status_code/)
 
-HTTP Status Code| Code|描述|详细解释|提示信息
+HTTP Status Code| Code|Description|Detailed Explanation|Prompt Message
 ----- | ----- | ----- | ----- |------
 200||OK|Success!|
-405|4001|只支持 HTTP Post 方法|不支持 Get 方法。|Get HTTP method is not allowed
-400|4002|请求参数非法|必须改正。|Request parameter {param} is null or empty
-400|4003|请求参数非法|必须改正，目前仅校验 android_package。|Request parameter {param} is null or empty
-401|4004|权限校验错误: dev_key 不存在|必须改正，请输入正确的dev_key。|Authentication failed: dev_key does not exist
-401|4005|权限校验错误: dev_secret 不正确|必须改正，请输入正确的dev_secret。|Authentication failed: dev_key and dev_secret are not matched
-401|4006|验证参数非法|不是一个合法的 HTTP Basic 验证串|Authentication failed: it is not a valid authorization string
-500|10|系统错误||System error
+405|4001|Only supports HTTP Post method|Get method not supported.|Get HTTP method is not allowed
+400|4002|Request parameter illegal|Must correct.|Request parameter {param} is null or empty
+400|4003|Request parameter illegal|Must correct, currently only validates android_package.|Request parameter {param} is null or empty
+401|4004|Permission validation error: dev_key does not exist|Must correct, please input correct dev_key.|Authentication failed: dev_key does not exist
+401|4005|Permission validation error: dev_secret incorrect|Must correct, please input correct dev_secret.|Authentication failed: dev_key and dev_secret are not matched
+401|4006|Verification parameter illegal|Not a valid HTTP Basic verification string|Authentication failed: it is not a valid authorization string
+500|10|System error||System error
 
 
 

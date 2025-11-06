@@ -1,34 +1,34 @@
-#  应用分组推送 API
+#  Application Group Push API
 
-## 调用地址
+## Call Address
 
 POST [https://api.jpush.cn/v3/grouppush](https://api.jpush.cn/v3/grouppush)
 
-## 功能说明
+## Function Description
 
-该 API 用于为开发者在 portal 端创建的应用分组创建推送。
-- 暂不支持 option 中 override_msg_id 的属性；分组推送仅在官网支持设置定时，调 Schedule API 时不支持。
+This API is used to create pushes for application groups created by developers on portal.
+- Temporarily does not support override_msg_id attribute in option. Group push only supports setting scheduled on official website. Not supported when calling Schedule API.
 
-- 2020.08.11 此接口新增返回 group_msgid 字段，用于唯一标识本次分组推送请求，后续可用于分组推送统计。
+- 2020.08.11 This interface newly added return group_msgid field, used to uniquely identify this group push request. Can be used for group push statistics subsequently.
 
-## 调用验证
+## Call Verification
 
-极光 REST API 采用 [HTTP 基本认证](http://zh.wikipedia.org/wiki/HTTP%E5%9F%BA%E6%9C%AC%E8%AE%A4%E8%AF%81) 的验证方式。
+JiGuang REST API adopts [HTTP Basic Authentication](http://zh.wikipedia.org/wiki/HTTP%E5%9F%BA%E6%9C%AC%E8%AE%A4%E8%AF%81) verification method.
 
-基本做法为，HTTP Header（头）里加 Authorization：
+Basic approach is to add Authorization in HTTP Header (head):
 
     Authorization: Basic ${base64_auth_string}
 
-即上述 base64_auth_string 的生成算法为：`base64(username:password)`
+That is above base64_auth_string generation algorithm is: `base64(username:password)`
 
-- Header 名称是 "Authorization"，值是 base64 转换过的 "username:password" 对（中间有个冒号）。
-- 在分组推送 API 的场景里，username 是 “group-” 前缀加上 GroupKey，password 是 Group Master Secret。这二者可以在控制台【分组管理】-【设置】中查看。
+- Header name is "Authorization", value is base64 converted "username:password" pair (with a colon in middle).
+- In group push API scenario, username is "group-" prefix plus GroupKey, password is Group Master Secret. These two can be viewed in console【Group Management】-【Settings】.
 ![](https://img.jiguang.cn/docs/2023/jpush/server/push/assets/16599437443875.jpg)
 
 
-## 请求示例
+## Request Example
 
-使用参数同 [推送 API](/jpush/server/push/rest_api_v3_push)。
+Use same parameters as [Push API](/jpush/server/push/rest_api_v3_push).
 
 ```
 curl --insecure -X POST -v https://api.jpush.cn/v3/grouppush -H "Content-Type: application/json" -u "group-e4c938578ee598be517a2243:71d1dc4dae126674ed386b7b" -d '{
@@ -48,7 +48,7 @@ curl --insecure -X POST -v https://api.jpush.cn/v3/grouppush -H "Content-Type: a
 }'
 ```
 
-## 返回示例
+## Response Example
 
 ```
 {
@@ -67,5 +67,5 @@ curl --insecure -X POST -v https://api.jpush.cn/v3/grouppush -H "Content-Type: a
     "group_msgid": "cbou2uum98lps87rtic0"
 }
 ```
-## 调用返回
-详情参考 [推送 API](/jpush/server/push/rest_api_v3_push#调用返回)。
+## Call Return
+Details refer to [Push API](/jpush/server/push/rest_api_v3_push#call-return).

@@ -1,19 +1,19 @@
-# 智能时机统计
-## 智能时机说明
-使用“智能时机”策略推送，能助力开发者智能选取最合适的时间下发消息，以此提升消息点击率，使用详情参考 [ai_opportunity 说明](/jpush/server/push/rest_api_v3_push#ai_opportunity)。
-## 统计说明
-进入【消息推送】-【统计分析】-【智能时机统计】页面，可以查看智能时机推送的趋势图数据和详细数据。
-> - 实验组：使用「智能时机」策略下发通知的用户。
-> - 对照组：使用常规策略下发通知的用户。
-> - 送达率：该时间段内产生的发送任务，送达总量/发送总量。
-> - 点击率：该时间段内产生的发送任务，点击总量/送达总量。
-> - 有效目标：该时间段内产生的发送任务所选定的目标人群，经过有效性筛选后的目标设备数量。
-> - 发送数量：该时间段内产生的发送任务，有效目标设备中，极光服务器实际成功创建了发送任务的设备数量。
-> - 送达数量：该时间段内产生的发送任务，通过极光通道、厂商通道下发，设备终端实际收到通知消息的回执数量。
-> - 点击数量：该时间段内产生的发送任务，通知消息成功展示后，点击通知消息的用户回执数量。
+# Smart Timing Statistics
+## Smart Timing Description
+Using "Smart Timing" strategy for push can help developers intelligently select most suitable time to deliver messages, thereby improving message click-through rate. Usage details refer to [ai_opportunity description](/jpush/server/push/rest_api_v3_push#ai_opportunity).
+## Statistics Description
+Enter【Message Push】-【Statistical Analysis】-【Smart Timing Statistics】page, can view trend chart data and detailed data of smart timing push.
+> - Experimental Group: Users who receive notifications delivered using "Smart Timing" strategy.
+> - Control Group: Users who receive notifications delivered using regular strategy.
+> - Delivery Rate: For sending tasks generated in this time period, total deliveries/total sends.
+> - Click Rate: For sending tasks generated in this time period, total clicks/total deliveries.
+> - Valid Targets: For target population selected by sending tasks generated in this time period, number of target devices after validity filtering.
+> - Send Quantity: For sending tasks generated in this time period, among valid target devices, number of devices for which JiGuang server actually successfully created sending task.
+> - Delivery Quantity: For sending tasks generated in this time period, delivered through JiGuang channel and vendor channels, number of receipts for notification messages actually received by device terminals.
+> - Click Quantity: For sending tasks generated in this time period, after notification messages successfully displayed, number of user receipts clicking notification messages.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426505701995.jpg)
 
-## 导出数据
-点击右侧“导出”可以下载详细数据。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426505796232.jpg)
+## Export Data
+Click "Export" on right side to download detailed data.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426505796232.jpg)
 

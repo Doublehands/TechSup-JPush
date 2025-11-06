@@ -1,38 +1,38 @@
-# 测试模式
-为解决开发者在推送功能中区分测试用户与生产用户的难题，我们新推出了测试模块功能。该功能确保每次推送仅触达测试用户，无需手动标记或创建多应用，简化运营流程，提升推送效率，让测试更精准、高效。
+# Test Mode
+To solve developers' challenge of distinguishing test users from production users in push functions, we launched new test module function. This function ensures each push only reaches test users, without manual marking or creating multiple applications, simplifying operational process, improving push efficiency, making testing more accurate and efficient.
 
-## 使用步骤
-1. 添加「测试设备」：
-支持通过极光 WebPortal 添加/删除/修改设备，也支持通过 Reset API 接口添加/删除/修改设备，详见下文说明。
+## Usage Steps
+1. Add「Test Devices」:
+Supports adding/deleting/modifying devices through JiGuang WebPortal, also supports adding/deleting/modifying devices through Reset API interface, see details below.
 <br/>
-2. 指定**「测试模式」**下发推送：
-支持通过极光 WebPortal 发送，也支持通过 Reset API 接口发送，详见下文说明。
+2. Specify**「Test Mode」**to deliver push:
+Supports sending through JiGuang WebPortal, also supports sending through Reset API interface, see details below.
 <br/>
-3. 查看「测试记录」：
-仅支持通过极光 WebPortal 查看。
+3. View「Test Records」:
+Only supports viewing through JiGuang WebPortal.
 
 ## WebPortal
 
-### 测试设备
-在【推送管理】-【测试模式】-【测试设备】页面添加测试设备，后续测试消息仅发送给在测试设备列表的目标用户。<br />
+### Test Devices
+On【Push Management】-【Test Mode】-【Test Devices】page add test devices. Subsequent test messages will only be sent to target users in test device list.<br />
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/test_mode_01.png)
 
-### 测试消息
-在【推送管理】-【测试模式】-【测试消息】页面可创建测试模式推送消息，支持「通知消息」、「自定义消息」、「应用内消息」、「实时活动消息」几种类型；其功能逻辑、操作和使用方式同<a href="https://docs.jiguang.cn/jpush/console/push_manage/creat">正式创建推送</a>，区别在于此处目标人群只针对给测试设备。<br />
+### Test Messages
+On【Push Management】-【Test Mode】-【Test Messages】page can create test mode push messages, supports several types:「Notification Message」,「Custom Message」,「In-App Message」,「Real-Time Activity Message」. Its functional logic, operations and usage methods are same as <a href="https://docs.jiguang.cn/jpush/console/push_manage/creat">formal create push</a>, difference is target population here only targets test devices.<br />
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/test_mode_02.png)
 
-### 测试记录
-测试消息发送完成后，可通过专属【推送管理】-【测试模式】-【测试记录】页面查看发送记录情况，其功能逻辑、操作和使用方式同<a href="https://docs.jiguang.cn/jpush/console/push_manage/record">正式推送记录</a>，区别在于此页面仅仅只展示测试记录。<br />
+### Test Records
+After test message is sent, can view sending records through dedicated【Push Management】-【Test Mode】-【Test Records】page. Its functional logic, operations and usage methods are same as <a href="https://docs.jiguang.cn/jpush/console/push_manage/record">formal push records</a>, difference is this page only displays test records.<br />
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/test_mode_03.png)
 
 
 ## API
 
-### 测试设备管理 API
-支持通过 Rest API 接口新增、删除、查询、修改 测试设备，此部分接口具体可参考文档：<a href="https://docs.jiguang.cn/jpush/server/push/rest_api_v3_device#测试设备管理（vip）">测试设备管理</a>。<br />
+### Test Device Management API
+Supports adding, deleting, querying, modifying test devices through Rest API interface. This part of interface can refer to document: <a href="https://docs.jiguang.cn/jpush/server/push/rest_api_v3_device#test-device-management-vip">Test Device Management</a>.<br />
 
-### 创建测试模式消息 API
-使用 Push API 接口对接时，其协议中 [options.test_model](https://docs.jiguang.cn/jpush/server/push/rest_api_v3_push#测试模式-说明) 字段即表示是否测试模式消息：
-- false：正式模式消息（默认值）
-- true：测试模式消息
-按照业务实际场景，指定 options.test_model 字段为对应值推送即可。
+### Create Test Mode Message API
+When interfacing using Push API interface, [options.test_model](https://docs.jiguang.cn/jpush/server/push/rest_api_v3_push#test-mode-description) field in protocol indicates whether test mode message:
+- false: Formal mode message (default value)
+- true: Test mode message
+According to actual business scenario, specify options.test_model field as corresponding value to push.

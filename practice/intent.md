@@ -1,56 +1,56 @@
-# Android 通知点击跳转
-本文旨要介绍有目标地址时如何使用 intent、deeplink 和直接打开应用的方式实现点击通知跳转到目标页面。极光强烈建议你升级 SDK 至 4.6.0 及以上版本，并配置 intent 方式来实现点击通知跳转功能。
->- SDK ＜ 4.6.0 版本时，极光通道有 onNotifyMessageOpened 点击回调，厂商通道没有 onNotifyMessageOpened 点击回调。
->- SDK ≥ 4.6.0 版本时，Android 极光通道和厂商通道统一处理：无通知跳转目标地址有 onNotifyMessageOpened 点击回调，有通知跳转目标地址时没有 onNotifyMessageOpened 点击回调。
+# Android Notification Click Jump
+This article aims to introduce how to use intent, deeplink and direct app opening methods to implement click notification jump to target page when there is target address. JiGuang strongly recommends you upgrade SDK to version 4.6.0 and above, and configure intent method to implement click notification jump function.
+>- When SDK < 4.6.0 version, JiGuang channel has onNotifyMessageOpened click callback, vendor channels don't have onNotifyMessageOpened click callback.
+>- When SDK ≥ 4.6.0 version, Android JiGuang channel and vendor channels unified processing: no notification jump target address has onNotifyMessageOpened click callback, has notification jump target address doesn't have onNotifyMessageOpened click callback.
 
-## 支持版本
+## Supported Versions
 
-Rest API 的 intent 字段包括 intent、deeplink 和直接打开应用的跳转方式。
-- SDK＜4.2.2 的版本，intent 字段值仅走华硕通道和极光通道时生效，不影响请求走其它厂商通道。
-- SDK ≥ 4.2.2 的版本，API 推送时建议填写 intent 字段，否则点击通知可能无跳转动作。
+Rest API intent field includes intent, deeplink and direct app opening jump methods.
+- SDK < 4.2.2 versions, intent field value only takes effect when using Asus channel and JiGuang channel, doesn't affect request using other vendor channels.
+- SDK ≥ 4.2.2 versions, recommend filling intent field when API pushing, otherwise clicking notification may have no jump action.
 
-## 配置目标地址说明
-配置通知跳转目标地址指推送下发时有在控制台或者 API 中完成以下配置。
-### 控制台配置
-控制台下发时配置 “Android 点击通知打开”中任意一个选项。
+## Configure Target Address Description
+Configure notification jump target address refers to completing following configuration in console or API when push delivery.
+### Console Configuration
+When console delivery, configure any one option in "Android Click Notification Open".
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16488113370468.jpg)
 
-### API 使用
-API 推送时在 notification.android 下发 intent 或者 uri_activity、uri_action 字段。
+### API Usage
+When API pushing, deliver intent or uri_activity, uri_action fields under notification.android.
 
-- SDK ≥ 4.2.2 的版本，只需要填写 intent 参数。
-- SDK＜4.2.2 的版本，且配置过 uri_activity 和 uri_action 跳转的，只需要填写 uri_activity 和 uri_action。
+- SDK ≥ 4.2.2 versions, only need to fill intent parameter.
+- SDK < 4.2.2 versions, and configured uri_activity and uri_action jump, only need to fill uri_activity and uri_action.
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| intent | JSON Object | 可选 | 指定跳转页面 | 使用 intent 里的 url 指定点击通知栏后跳转的目标页面;<li>SDK＜4.2.2的版本，此字段值仅对走华硕通道和极光自有通道下发生效，不影响请求走其它厂商通道。<li>SDK≥4.2.2的版本，API 推送时建议填写 intent 字段，否则点击通知可能无跳转动作。此字段支持以下三种类型:<br />1. 跳转到目标页:<br />intent:#Intent;action=action 路径;component=包名/Activity 全名;end<br />（OPPO 和 FCM 通道必须传"action 路径", 其他厂商必须传"Activity 全名", 否则将出现对应厂商无法跳转问题）<br />2. 跳转到 deeplink 地址:<br />scheme://test?key1=val1&key2=val2<br />3. 应用首页: intent:#Intent;action=android.intent.action.MAIN;end (固定为此地址)<br /> |
-| uri_activity | string | 可选 | 指定跳转页面 | <li>该字段用于指定开发者想要打开的 activity，值为 activity 节点的 “android:name”属性值。<li>适配华为、小米、vivo 厂商通道跳转。<li>Jpush SDK≥V4.2.2，可不再填写本字段，仅设置 intent 字段即可。|
-| uri_action | string | 可选 | 指定跳转页面 | <li>该字段用于指定开发者想要打开的 activity，值为 "activity"-"intent-filter"-"action" 节点的 "android:name" 属性值。<li>适配 oppo、fcm跳转。<li>Jpush SDK≥V4.2.2，可不再填写本字段，仅设置 intent 字段即可，但若需兼容旧版 SDK 必须填写该字段。|
+| intent | JSON Object | Optional | Specify jump page | Use url in intent to specify target page to jump to after clicking notification bar;<li>SDK < 4.2.2 versions, this field value only takes effect for Asus channel and JiGuang self-owned channel delivery, doesn't affect request using other vendor channels.<li>SDK ≥ 4.2.2 versions, recommend filling intent field when API pushing, otherwise clicking notification may have no jump action. This field supports following three types:<br />1. Jump to target page:<br />intent:#Intent;action=action path;component=package name/Activity full name;end<br />(OPPO and FCM channels must pass "action path", other vendors must pass "Activity full name", otherwise will have corresponding vendor unable to jump problem)<br />2. Jump to deeplink address:<br />scheme://test?key1=val1&key2=val2<br />3. Application homepage: intent:#Intent;action=android.intent.action.MAIN;end (fixed to this address)<br /> |
+| uri_activity | string | Optional | Specify jump page | <li>This field used to specify activity developer wants to open, value is activity node's "android:name" attribute value.<li>Adapts Huawei, Xiaomi, vivo vendor channel jump.<li>Jpush SDK≥V4.2.2, no need to fill this field anymore, only set intent field.|
+| uri_action | string | Optional | Specify jump page | <li>This field used to specify activity developer wants to open, value is "activity"-"intent-filter"-"action" node's "android:name" attribute value.<li>Adapts oppo, fcm jump.<li>Jpush SDK≥V4.2.2, no need to fill this field anymore, only set intent field, but if need to be compatible with old SDK must fill this field.|
 
 
-## intent 方式（推荐）
-### 格式说明
-固定格式 ：intent:#Intent;action="action 路径";component="包名"/"Activity 组件路径";end
-> - intenturi 必须以 "intent:#Intent;" 开头，以 ";end" 结尾。
-> - 不允许存在多个 "action=" 字符或 "component=" 字符。
+## intent Method (Recommended)
+### Format Description
+Fixed format: intent:#Intent;action="action path";component="package name"/"Activity component path";end
+> - intenturi must start with "intent:#Intent;", end with ";end".
+> - Not allowed to have multiple "action=" characters or "component=" characters.
 
-示例：
+Example:
 ```
 intent:#Intent;action=cn.jiguang.myaction;component=cn.jiguang.jumptest/cn.jiguang.jumptest.OpenClickActivity;end
 ```
 
-携带参数格式：intent:#Intent;action=“action 路径”;component="包名"/"Activity 组件路径";S.key1=value1;i.key2=2;end
-> - "S."：代表参数值是 String 格式。
-> - "i."：代表参数值是 Int 格式。
+Carrying parameters format: intent:#Intent;action="action path";component="package name"/"Activity component path";S.key1=value1;i.key2=2;end
+> - "S.": Indicates parameter value is String format.
+> - "i.": Indicates parameter value is Int format.
 
-示例：
+Example:
 ```
 intent:#Intent;action=cn.jiguang.myaction;component=cn.jiguang.jumptest/cn.jiguang.jumptest.OpenClickActivity;S.key1=value;i.key2=2;end
 ```
 
-### 客户端配置
-在 AndroidManifest 中完成以下配置。
-> OPPO 通道和 FCM 通道必须配置 action 和 category 才可以跳转。
+### Client Configuration
+Complete following configuration in AndroidManifest.
+> OPPO channel and FCM channel must configure action and category to jump.
 
 ```
 <activity
@@ -65,12 +65,12 @@ intent:#Intent;action=cn.jiguang.myaction;component=cn.jiguang.jumptest/cn.jigua
 </activity>
 ```
 
-### 服务端使用
-#### 控制台使用
-进入【消息推送】-【推送管理】-【创建推送】页面，选择 Android 平台， 并在 “Android 点击通知打开”中选择“intent（推荐）”，填写 intent 。![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16485250671009.jpg)
-#### API 使用
-- SDK ≥ 4.2.2 的版本，只需要填写 intent 参数，参数详情参考 [API 使用](#api-使用)。
-- SDK＜4.2.2 的版本，且配置过 uri_activity 和 uri_action 跳转的，只需要填写 uri_activity 和 uri_action。
+### Server Side Usage
+#### Console Usage
+Enter [Message Push]-[Push Management]-[Create Push] page, select Android platform, and select "intent (recommended)" in "Android Click Notification Open", fill in intent.![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16485250671009.jpg)
+#### API Usage
+- SDK ≥ 4.2.2 versions, only need to fill intent parameter, parameter details refer to [API Usage](#api-usage).
+- SDK < 4.2.2 versions, and configured uri_activity and uri_action jump, only need to fill uri_activity and uri_action.
 
 
 ```java
@@ -82,17 +82,17 @@ intent:#Intent;action=cn.jiguang.myaction;component=cn.jiguang.jumptest/cn.jigua
              "intent": {
                 "url": "intent:#Intent;action=cn.jiguang.myaction;component=cn.jiguang.jumptest/cn.jiguang.jumptest.OpenClickActivity;S.key1=value;i.key2=3;end"
             },
-            "uri_activity": "cn.jiguang.jumptest.OpenClickActivity",//兼容4.2.2以下版本
-            "uri_action": "cn.jiguang.jumptest.OpenClickActivity"//兼容4.2.2以下版本
+            "uri_activity": "cn.jiguang.jumptest.OpenClickActivity",//Compatible with versions below 4.2.2
+            "uri_action": "cn.jiguang.jumptest.OpenClickActivity"//Compatible with versions below 4.2.2
             
         }
     }
 }
 ```
 
-### 客户端获取 intent 携带参数
-- 若需要跳转至页面指定位置，推送时可以下发自定义参数，获取参数后自行处理业务跳转逻辑。
-- SDK 针对 intent 配置的参数均是透传的，所以在目标 Activity 直接获取 intent 跳转获取参数即可。
+### Client Get intent Carrying Parameters
+- If need to jump to specified position on page, can deliver custom parameters when pushing, get parameters then handle business jump logic by yourself.
+- SDK for intent configured parameters are all pass-through, so directly get intent jump get parameters in target Activity.
 
 ```
 package cn.jiguang.jumptest;
@@ -126,32 +126,32 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
-### 客户端获取 Extras 附加参数
-若需要跳转至页面指定位置，推送时可以下发自定义参数，获取参数后自行处理业务跳转逻辑。
+### Client Get Extras Additional Parameters
+If need to jump to specified position on page, can deliver custom parameters when pushing, get parameters then handle business jump logic by yourself.
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16445716890734.jpg)
->- SDK ＜ 4.6.0 版本时，极光通道有 onNotifyMessageOpened 点击回调，厂商通道没有 onNotifyMessageOpened 点击回调。
->- SDK ≥ 4.6.0 版本时，Android 极光通道和厂商通道统一处理：无通知跳转目标地址有 onNotifyMessageOpened 点击回调，有通知跳转目标地址时没有 onNotifyMessageOpened 点击回调。
+>- When SDK < 4.6.0 version, JiGuang channel has onNotifyMessageOpened click callback, vendor channels don't have onNotifyMessageOpened click callback.
+>- When SDK ≥ 4.6.0 version, Android JiGuang channel and vendor channels unified processing: no notification jump target address has onNotifyMessageOpened click callback, has notification jump target address doesn't have onNotifyMessageOpened click callback.
 
-1.有配置通知跳转目标地址时：
-- SDK＜4.6.0 版本
-  - 华为通道使用`getIntent().getData().toString()`方法获取参数。
-  - 小米、vivo、OPPO、FCM、魅族通道使用 `getIntent().getExtras().getString(“JMessageExtra”)` 方法获取参数。
-  - 极光通道在回调的函数 `onNotifyMessageOpened(Context context, NotificationMessage message)` 中的 message 中获取参数。
-- SDK ≥ 4.6.0 版本
-  - 华为通道使用`getIntent().getData().toString()`方法获取参数。
-  - 小米、vivo、OPPO、FCM、魅族、荣耀、极光通道使用 `getIntent().getExtras().getString(“JMessageExtra”)` 方法获取参数。
+1.When has configured notification jump target address:
+- SDK < 4.6.0 versions
+  - Huawei channel uses `getIntent().getData().toString()` method to get parameters.
+  - Xiaomi, vivo, OPPO, FCM, Meizu channels use `getIntent().getExtras().getString("JMessageExtra")` method to get parameters.
+  - JiGuang channel gets parameters in message in callback function `onNotifyMessageOpened(Context context, NotificationMessage message)`.
+- SDK ≥ 4.6.0 versions
+  - Huawei channel uses `getIntent().getData().toString()` method to get parameters.
+  - Xiaomi, vivo, OPPO, FCM, Meizu, Honor, JiGuang channels use `getIntent().getExtras().getString("JMessageExtra")` method to get parameters.
   
-2.无配置通知跳转目标地址时：
-> **注意：**
->- REST API 下发时不配置 intent 参数时可以走 `onNotifyMessageOpened` 回调。
->- 控制台下发仅选择 intent 且不填参数时走 `onNotifyMessageOpened` 回调，其余都是配置了通知目标地址，无法走 `onNotifyMessageOpened` 回调！详情参考 [配置通目标地址说明](#配置目标地址说明)。
+2.When hasn't configured notification jump target address:
+> **Note:**
+>- When REST API delivers without configuring intent parameter can go through `onNotifyMessageOpened` callback.
+>- Console delivery only selects intent and doesn't fill parameters goes through `onNotifyMessageOpened` callback, rest all configured notification target address, cannot go through `onNotifyMessageOpened` callback! Details refer to [Configure Target Address Description](#configure-target-address-description).
 
-- SDK＜4.6.0 版本时：
-  - 厂商通道没有点击回调，点击无法跳转，无法获取参数。
-  - 极光通道在回调的函数 `onNotifyMessageOpened(Context context, NotificationMessage message)` 中的 message 中获取参数。
-- SDK ≥ 4.6.0 版本时，所有通道在回调的函数 `onNotifyMessageOpened(Context context, NotificationMessage message)` 中的 message 中获取参数。
+- When SDK < 4.6.0 versions:
+  - Vendor channels have no click callback, clicking cannot jump, cannot get parameters.
+  - JiGuang channel gets parameters in message in callback function `onNotifyMessageOpened(Context context, NotificationMessage message)`.
+- When SDK ≥ 4.6.0 versions, all channels get parameters in message in callback function `onNotifyMessageOpened(Context context, NotificationMessage message)`.
 
-**示例如下**
+**Example as follows**
 ```
 package com.HuananThirdPush.cn;
 
@@ -166,7 +166,7 @@ import cn.jpush.android.api.JPushInterface;
 
 public class OpenClickActivity extends Activity {
     private static final String TAG = "OpenClickActivity";
-    /**通知附加字段**/
+    /**Notification additional field**/
     private static final String KEY_EXTRAS = "n_extras";
     private TextView mTextView;
 
@@ -179,20 +179,20 @@ public class OpenClickActivity extends Activity {
     }
 
     /**
-     * 处理点击事件，当前启动配置的Activity都是使用
+     * Handle click event, current startup configured Activity all use
      * Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK
-     * 方式启动，只需要在onCreat中调用此方法进行处理
+     * method startup, only need to call this method for processing in onCreate
      */
     private void handleOpenClick() {
-        Log.d(TAG, "用户点击打开了通知");
+        Log.d(TAG, "User clicked to open notification");
         String data = null;
         
-        //获取华为平台附带的jpush信息
+        //Get jpush information attached by Huawei platform
         if (getIntent().getData() != null) {
             data = getIntent().getData().toString();
         }
 
-        //获取fcm/oppo/小米/vivo/魅族/荣耀 平台附带的jpush信息
+        //Get jpush information attached by fcm/oppo/xiaomi/vivo/meizu/honor platform
         if (TextUtils.isEmpty(data) && getIntent().getExtras() != null) {
             data = getIntent().getExtras().getString("JMessageExtra");
         }
@@ -212,24 +212,24 @@ public class OpenClickActivity extends Activity {
 }
 ```
 
-## deeplink 方式
-### 格式说明
+## deeplink Method
+### Format Description
 
-**固定格式：**
+**Fixed format:**
 
 - scheme://
 - scheme://host
 - scheme://host/path
 
-**携带参数格式：**<br/>
+**Carrying parameters format:**<br/>
 scheme://host/path?key1=val1&key2=val2
 
 
-### 客户端配置
+### Client Configuration
 
-在 AndroidManifest 中完成以下配置。
->- action、category 必须按照下列示例配置。
->- data 的 scheme 必须配置，其他参数可选。
+Complete following configuration in AndroidManifest.
+>- action, category must be configured according to following example.
+>- data's scheme must be configured, other parameters optional.
 
 ```
 
@@ -246,15 +246,15 @@ scheme://host/path?key1=val1&key2=val2
 </activity>
 ```
 
-### 服务端使用
-#### 控制台使用
-进入【消息推送】-【推送管理】-【创建推送】页面，选择 Android 平台， 并在 “Android 点击通知打开”中选择“DeepLink”，填写 DeepLink。
+### Server Side Usage
+#### Console Usage
+Enter [Message Push]-[Push Management]-[Create Push] page, select Android platform, and select "DeepLink" in "Android Click Notification Open", fill in DeepLink.
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16485222606733.jpg)
 
 
-#### API 使用
-- SDK ≥ 4.2.2 的版本，只需要填写 intent 参数，参数详情参考 [API 使用](#api-使用)。
-- SDK＜4.2.2 的版本，且配置过 uri_activity 和 uri_action 跳转的，只需要填写 uri_activity 和 uri_action。
+#### API Usage
+- SDK ≥ 4.2.2 versions, only need to fill intent parameter, parameter details refer to [API Usage](#api-usage).
+- SDK < 4.2.2 versions, and configured uri_activity and uri_action jump, only need to fill uri_activity and uri_action.
 
 ```java
 {
@@ -265,23 +265,23 @@ scheme://host/path?key1=val1&key2=val2
              "intent": {
                 "url": "jiguang://deeptest/index?key1=val1&key2=val2"
             },
-            "uri_activity": "cn.jiguang.jumptest.DeeplinkTestActivity",//兼容4.2.2以下版本
-            "uri_action": "cn.jiguang.jumptest.DeeplinkTestActivity"//兼容4.2.2以下版本
+            "uri_activity": "cn.jiguang.jumptest.DeeplinkTestActivity",//Compatible with versions below 4.2.2
+            "uri_action": "cn.jiguang.jumptest.DeeplinkTestActivity"//Compatible with versions below 4.2.2
             
         }
     }
 }
 ```
 
-## 打开应用方式
-### API 使用
-#### 控制台使用
-进入【消息推送】-【推送管理】-【创建推送】页面，选择 Android 平台， 并在 “Android 点击通知打开”中选择“打开应用”。
+## Open Application Method
+### API Usage
+#### Console Usage
+Enter [Message Push]-[Push Management]-[Create Push] page, select Android platform, and select "Open Application" in "Android Click Notification Open".
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16485235187263.jpg)
 
-#### API 使用
-- SDK ≥ 4.2.2 的版本，只需要填写 intent 参数，参数详情参考 [API 使用](#api-使用)。
-- SDK＜4.2.2 的版本，且配置过 uri_activity 和 uri_action 跳转的，只需要填写 uri_activity 和 uri_action。
+#### API Usage
+- SDK ≥ 4.2.2 versions, only need to fill intent parameter, parameter details refer to [API Usage](#api-usage).
+- SDK < 4.2.2 versions, and configured uri_activity and uri_action jump, only need to fill uri_activity and uri_action.
 
 ```java
 {
@@ -292,8 +292,8 @@ scheme://host/path?key1=val1&key2=val2
             "intent": {
                 "url": "intent:#Intent;action=android.intent.action.MAIN;end"
             },
-            "uri_activity": "cn.jiguang.jumptest.MainActivity", //兼容4.2.2以下版本
-            "uri_action": "cn.jiguang.jumptest.MainActivity" //兼容4.2.2以下版本
+            "uri_activity": "cn.jiguang.jumptest.MainActivity", //Compatible with versions below 4.2.2
+            "uri_action": "cn.jiguang.jumptest.MainActivity" //Compatible with versions below 4.2.2
         }
     }
 }

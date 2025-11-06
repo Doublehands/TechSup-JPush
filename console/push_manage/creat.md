@@ -1,312 +1,312 @@
-# 创建推送
+# Create Push
 
-本文旨在指导用户如何在极光控制台上创建通知消息、自定义消息、应用内消息（富媒体消息）、实时活动消息、A/B 测试等推送任务。<br/>
-以及如何使用 AIGC 生产智能文案功能。
+This document aims to guide users on how to create notification messages, custom messages, in-app messages (rich media messages), real-time activity messages, A/B tests and other push tasks on JiGuang console.<br/>
+And how to use AIGC to generate smart copy function.
 
-## AI智能文案
+## AI Smart Copy
 
-- AIGC 生成智能文案是收费功能，近期为免费试用期，免费试用期间所有应用每天均可免费拥有最多100次智能文案生成机会，如希望调高次数上限请[联系商务咨询](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
-- 目前仅支持通过极光 WebPortal 控制台使用此功能，使用入口页面主要是「通知消息」、「自定义消息」，具体见使用指南请见下文。
+- AIGC generated smart copy is a paid function. Currently in free trial period. During free trial period all applications can have up to 100 free smart copy generation opportunities daily. If wish to increase limit please [contact sales for consultation](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
+- Currently only supports using this function through JiGuang WebPortal console. Usage entrance pages are mainly「Notification Message」,「Custom Message」. Specific usage guide see below.
 
-### 应用场景
-通过 AIGC 生成文案，可显著提升运营人员工作效率及消息点击率，其应用场景主要包括：
-+ 智能提取关键信息
-  + 以新闻资讯类 APP 为例，AIGC 技术能精准提炼新闻核心，输入新闻原文或片段，即可快速生成包含标题、摘要和关键信息的推送内容。
-  + 小说阅读行业，可以输入小说原文或者大纲，通过 AIGC 提取出通知内容的标题和内容
+### Application Scenarios
+Generating copy through AIGC can significantly improve operational personnel work efficiency and message click-through rate. Its application scenarios mainly include:
++ Intelligently Extract Key Information
+  + Taking news and information APP as example, AIGC technology can accurately refine news core. Input original news text or fragment to quickly generate push content including title, summary and key information.
+  + For novel reading industry, can input novel original text or outline. Through AIGC extract notification content title and content.
 
-+ 优化已有的消息标题内容
-  + 针对电商购物 APP，运营者提供商品详情文案，AIGC将依据关键词生成多个富有吸引力的标题和描述，助力商品推广。
-  + 对于学习辅导 APP，AI 能优化课程介绍文案，输入原始文案，生成更加精准匹配用户需求的标题与内容，促进课程报名。
++ Optimize Existing Message Title Content
+  + For e-commerce shopping APP, operators provide product details copy. AIGC will generate multiple attractive titles and descriptions based on keywords to help product promotion.
+  + For learning tutoring APP, AI can optimize course introduction copy. Input original copy to generate title and content that more accurately matches user needs, promoting course registration.
 
-### 使用指南
-在【消息推送】-【推送管理】-【创建推送】-【通知消息】页面 或者 【消息推送】-【推送管理】-【创建推送】-【自定义消息】页面，标题和内容部分，之前只能由运营人员输入标题和内容，现在支持由 AIGC 生成标题和通知内容。
+### Usage Guide
+On【Message Push】-【Push Management】-【Create Push】-【Notification Message】page or【Message Push】-【Push Management】-【Create Push】-【Custom Message】page, title and content section, previously only operational personnel could input title and content. Now supports AIGC generating title and notification content.
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_01.png)
 
-点击【AI创建文案】按钮，进入到内容生成页面，需要运营人员输入必要的信息进行内容的自动生成。
+Click【AI Create Copy】button to enter content generation page. Requires operational personnel to input necessary information for automatic content generation.
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_02.png)
 
-支持选择不同行业，生成符合行业特性的相关内容，使用说明如下：<br/>
+Supports selecting different industries to generate relevant content符合industry characteristics. Usage instructions as follows:<br/>
 
-#### 全部行业-通用场景
-+ 生成文案
-  + 行业背景：请选择您的应用所处的一级行业
-  + 场景细分：除了图书阅读和电商行业，其他行业均只有默认的一种通用场景。图书阅读行业支持小说推荐场景和通用场景两种，电商行业支持电商营销场景和通用场景两种。如果您希望有新的细分场景，请[联系极光](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
-  + 消息关键词/描述/详细内容：不同参数之间用逗号间隔，例如描述商品的详细内容、优惠详情、商品的卖点等等
-  + 语气风格：不同行业，不用应用场景和场合，可用不用语气生成文案，使得文案更生动
-  + 消息标题字数限制：必填，即消息标题的长度限制，输入范围在1~20之间
-  + 消息正文字数限制：必填，即消息内容的长度限制，输入范围在1~50之间
-  + 生成方案个数：默认每次生成返回5个方案
+#### All Industries - General Scenario
++ Generate Copy
+  + Industry Background: Please select primary industry your application is in
+  + Scenario Subdivision: Except book reading and e-commerce industries, other industries only have default general scenario. Book reading industry supports novel recommendation scenario and general scenario. E-commerce industry supports e-commerce marketing scenario and general scenario. If you希望have new subdivision scenarios, please [contact JiGuang](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
+  + Message Keywords/Description/Detailed Content: Different parameters separated by commas, such as describing product details, discount details, product selling points etc.
+  + Tone Style: Different industries, different application scenarios and occasions, can use different tones to generate copy to make copy more vivid
+  + Message Title Length Limit: Required, message title length limit, input range between 1~20
+  + Message Body Length Limit: Required, message content length limit, input range between 1~50
+  + Generate Plan Quantity: Default generates and returns 5 plans each time
   ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_03.png)
 
-+ 使用文案
-  + 根据生成结果，选取您认为最优质的文案，鼠标Hover点击右侧的【使用】按钮，即可将AIGC生成的文案自动填充到创建推送页面标题内容输入框中
++ Use Copy
+  + Based on generated results, select copy you think is highest quality. Mouse hover click【Use】button on right side. AIGC generated copy will automatically fill into create push page title content input box
   ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_04.png)
 
-#### 图书阅读-小说推荐场景
-如果您的应用行业是图书阅读，场景选择了【小说推荐】，那么输入内容相比通用场景有细微变化
-+ 生成文案
-  + 行业背景：请选择您的应用所处的一级行业
-  + 场景细分：图书阅读行业支持小说推荐场景和通用场景两种。如果您希望有新的细分场景，请[联系极光](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
-  + 小说介绍/原文/标题：必填，可以填写小说的简单介绍、小说精华原文片段、小说主要卖点信息等等
-  + 小说分类：选填，可以多选，输入此小说的分类，例如甜宠、爽文、言情等等
-  + 语气风格：可用不用语气生成文案，使得文案更生动
-  + 消息标题字数限制：必填，即消息标题的长度限制，输入范围在1~20之间
-  + 消息正文字数限制：必填，即消息内容的长度限制，输入范围在1~50之间
-  + 生成方案个数：默认每次生成返回5个方案
+#### Book Reading - Novel Recommendation Scenario
+If your application industry is book reading and scenario selected【Novel Recommendation】, then input content has slight changes compared to general scenario
++ Generate Copy
+  + Industry Background: Please select primary industry your application is in
+  + Scenario Subdivision: Book reading industry supports novel recommendation scenario and general scenario. If you希望have new subdivision scenarios, please [contact JiGuang](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
+  + Novel Introduction/Original Text/Title: Required, can fill in novel's simple introduction, novel essence original text fragment, novel main selling point information etc.
+  + Novel Classification: Optional, can select multiple, input this novel's classification, such as sweet romance, enjoyable text, romance etc.
+  + Tone Style: Can use different tones to generate copy to make copy more vivid
+  + Message Title Length Limit: Required, message title length limit, input range between 1~20
+  + Message Body Length Limit: Required, message content length limit, input range between 1~50
+  + Generate Plan Quantity: Default generates and returns 5 plans each time
   ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_05.png)
 
-+ 使用文案
-  + 输出结果和使用方式同通用场景
++ Use Copy
+  + Output results and usage method same as general scenario
 
-#### 电商行业-电商营销场景
-如果您的应用行业是电商，场景选择了【电商营销】，那么输入内容相比通用场景有细微变化
-+ 生成文案
-  + 行业背景：请选择您的应用所处的一级行业
-  + 场景细分：电商行业支持电商营销场景和通用场景两种。如果您希望有新的细分场景，请[联系极光](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
-  + 消息关键词/商品描述/详细卖点：必填，可填写此商品的详细描述、卖点信息等。不同关键词/商品描述/详细卖点之间用逗号分隔。例如：299元！, 降噪耳机, 品牌ProX, 蓝牙5.3, 30小时续航
-  + 商品名称：选填，输入品牌名称+具体商品名称
-  + 面向人群特性：选填，描述你的目标人群特性，不同人群特性之间用逗号分隔。例如：通勤族, 音乐发烧友, 差旅常客
-  + 语气风格：可用不用语气生成文案，使得文案更生动
-  + 消息标题字数限制：必填，即消息标题的长度限制，输入范围在1~20之间
-  + 消息正文字数限制：必填，即消息内容的长度限制，输入范围在1~50之间
-  + 生成方案个数：默认每次生成返回5个方案
+#### E-commerce Industry - E-commerce Marketing Scenario
+If your application industry is e-commerce and scenario selected【E-commerce Marketing】, then input content has slight changes compared to general scenario
++ Generate Copy
+  + Industry Background: Please select primary industry your application is in
+  + Scenario Subdivision: E-commerce industry supports e-commerce marketing scenario and general scenario. If you希望have new subdivision scenarios, please [contact JiGuang](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
+  + Message Keywords/Product Description/Detailed Selling Points: Required, can fill in this product's detailed description, selling point information etc. Different keywords/product descriptions/detailed selling points separated by commas. For example: 299 yuan!, Noise-canceling headphones, Brand ProX, Bluetooth 5.3, 30-hour battery life
+  + Product Name: Optional, input brand name + specific product name
+  + Target Audience Characteristics: Optional, describe your target audience characteristics. Different audience characteristics separated by commas. For example: Commuters, Music enthusiasts, Frequent travelers
+  + Tone Style: Can use different tones to generate copy to make copy more vivid
+  + Message Title Length Limit: Required, message title length limit, input range between 1~20
+  + Message Body Length Limit: Required, message content length limit, input range between 1~50
+  + Generate Plan Quantity: Default generates and returns 5 plans each time
   ![](https://img.jiguang.cn/docs/2025/jpush/console/push_manage/assets/ai_content_06.png)
 
-+ 使用文案
-  + 输出结果和使用方式同通用场景
++ Use Copy
+  + Output results and usage method same as general scenario
 
 
-## 创建通知消息
+## Create Notification Message
 
-进入【消息推送】-【推送管理】-【创建推送】-【通知消息】页面创建推送任务，参数配置说明如下：
+Enter【Message Push】-【Push Management】-【Create Push】-【Notification Message】page to create push task. Parameter configuration instructions as follows:
 
-### 基础设置
+### Basic Settings
 
-- 目标平台：根据集成 SDK 的平台，选择需要推送的平台。
-  - 选择平台前需在【推送设置】中设置对应的平台。 <br /> 
-  - 子账号仅支持选择主账号授权的平台。
+- Target Platform: Select platform that needs push based on platform integrated SDK.
+  - Before selecting platform need to set corresponding platform in【Push Settings】. <br /> 
+  - Sub-accounts only support selecting platforms authorized by main account.
 
-- 通知标题：推送消息的标题，请尽量避免“test、测试、纯数字” 等无意义内容，否则可能会被厂商拦截而无法接收到通知消息。
-- 通知内容：推送消息的内容，请尽量避免“test、测试、纯数字” 等无意义内容，否则可能会被厂商拦截而无法接收到通知消息。
-- 发送时间：选择需要发送的时间
-  - 立即：立即下发消息。<br />
-  - 定时：发送时间只能设置当前时间 3 分钟以后的时间，并且定时任务不能超过一年。<br /> 
-- 定速推送：在设定时间内完成推送，降低服务器压力。
-- 点击打开通知：点击通知后的动作，详情参考 [Android 通知点击跳转](/jpush/practice/intent)。
+- Notification Title: Title of push message. Please try to avoid meaningless content like "test, testing, pure numbers" otherwise may be intercepted by vendors and unable to receive notification messages.
+- Notification Content: Content of push message. Please try to avoid meaningless content like "test, testing, pure numbers" otherwise may be intercepted by vendors and unable to receive notification messages.
+- Send Time: Select time to send
+  - Immediately: Deliver message immediately.<br />
+  - Scheduled: Send time can only be set to time 3 minutes after current time, and scheduled task cannot exceed one year.<br /> 
+- Paced Push: Complete push within set time to reduce server pressure.
+- Click Open Notification: Action after clicking notification. Details refer to [Android Notification Click Jump](/jpush/practice/intent).
 ![](https://img.jiguang.cn/docs/2024/jpush/console/push_manage/assets/create_push_01.png)
 <br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427589697287.jpg)
 
-### 高级设置
+### Advanced Settings
 
-- 消息类型：极光会以开发者所指定的消息类型，去自动适配各个厂商通道的消息分类字段，避免消息被限制发送和浪费厂商消息配额。
-    - 系统消息：对应各个厂商通道的服务类通知消息（华为 / 荣耀：服务与通讯类，小米 /OPPO：私信，vivo：系统消息），通常厂商不限制发送数量。
-    - 运营消息：对应各个厂商通道的营销运营类消息（华为 / 荣耀：营销咨询类，小米 /OPPO：公信，vivo：运营消息），通常厂商会严格限制发送数量。
-- 离线消息保留时长：可以通过该值指定离线消息的时长。如果该用户当前不在线，则会保存为离线消息，待该用户下次上线时继续推送给他。即在该时长范围内用户上线会继续收到推送，否则过期。
-  - 默认时长为 1 天。<br />
-  - 设置为 0，则表示不保留离线消息，即只有当前在线的用户才可以收到，所有不在线的都不会收到。
-- 地理围栏：自由圈定地理区域、商圈，针对区域内人群进行精准推送。
-- 附加字段：客户端获取附加字段内容，用于自定义事件处理。
-- 应用内提醒：对应用通知权限被关闭而无法触达的用户，使用应用内消息进行触达。Android SDK ≥3.9.0、iOS SDK ≥3.4.0 方可支持此功能。
+- Message Type: JiGuang will automatically adapt each vendor channel's message classification field based on message type specified by developer, avoiding messages being restricted from sending and wasting vendor message quota.
+    - System Message: Corresponds to service notification messages of each vendor channel (Huawei / Honor: Service and Communication, Xiaomi /OPPO: Private message, vivo: System message). Usually vendors do not restrict sending quantity.
+    - Operational Message: Corresponds to marketing operational messages of each vendor channel (Huawei / Honor: Marketing Information, Xiaomi /OPPO: Public信, vivo: Operational message). Usually vendors strictly restrict sending quantity.
+- Offline Message Retention Duration: Can specify offline message duration through this value. If this user is currently not online, will be saved as offline message. When this user comes online next time will continue to push to him. That is within this duration range if user comes online will continue to receive push, otherwise expired.
+  - Default duration is 1 day.<br />
+  - Set to 0 means do not retain offline messages, that is only currently online users can receive. All offline users will not receive.
+- Geofence: Freely circle geographic area, business district, perform accurate push to people within area.
+- Additional Fields: Client obtains additional field content for custom event processing.
+- In-App Reminder: For users whose application notification permission is closed and cannot be reached, use in-app messages to reach. Android SDK ≥3.9.0, iOS SDK ≥3.4.0 can support this function.
 
 ![](./assets/create_push_02.jpg)
 
 #### Android
 
-- 厂商通道状态：完成了对应的厂商通道集成和配置后，对应通道的厂商通道状态会高亮。
-- 通知下发策略：可以指定厂商通道和极光通道的优先下发策略，选择厂商策略时，需确保厂商通道已配置成功，详情参考 [通知下发策略文档](/jpush/practice/push_strategy)。
-- 厂商配额策略：此策略仅表示是否忽略和跳过极光系统侧的配额判断及扣除逻辑，实际依旧遵循和受厂商相关配额机制约束。目前仅对小米、OPPO 厂商有效；小米通知消息、OPPO 私信可选择“忽略”，其它类型推送消息建议“不忽略”。
-- 通知栏样式：不同于 JPush SDK 内置的通知栏样式，这里的通知栏样式是用系统 api 来构建的三种常用样式，详情点击“？”查看说明。在 JPush Android SDK 3.0.1 及以后版本支持。
-    - 自定义通知栏样式：在客户端可设置多套样式指定不同的编号，服务器端推送时指定编号就可以展现时使用之前设置的样式。这个值默认值为 0，即使用默认的样式。通知栏样式的定义参考 [自定义通知栏样式](/jpush/client/Android/android_api#通知栏样式定制-api) 文档。
-- 通知栏图标：通知栏右侧图标。
-  - 默认 logo：通知栏展示应用默认的图标。<br /> 
-  - 指定图标路径：通知栏展示指定路径的图标。图片可以为 http 或 https 开头的网络资源，或 drawable 资源文件夹路径。<br /> 
-  - 上传图标：通知栏展示上传的图标。
-- 通知消息模版：可以设置通知的提醒优先级，避免频繁打扰客户。默认选择“常规提醒模板”，模板包含模板名称、渠道名称、渠道 ID、通知优先级、通知类别、通知提醒类型、提示音设置。
-    - 常规提醒模板：通知优先级为 “PRIORITY_DEFAULT”，通知提醒类型为“提示音 | 震动 | 指示灯”。
-    - 无感知提醒模板：通知优先级为 “PRIORITY_LOW”，通知提醒类型为“指示灯”。
-    - 强提醒模板：通知优先级为 “PRIORITY_HIGH”，通知提醒类型为“提示音 | 震动 | 指示灯”。
-    - 点击“新建消息提醒模板”可以自定义提醒模板。
-        -  channel_id：针对 Android 8.0 及之后系统通知渠道特性功能，推送需要指定通知渠道 ID。
-        - 通知优先级：该优先级仅对极光通道生效，默认的 priority 属性设置为 PRIORITY_DEFAULT，官方描述见 [开发者文档](https://developer.android.com/reference/android/app/Notification.html#priority)。在 JPush Android SDK 3.0.1 及以后版本生效。
-        - 通知类别：系统可能会用通知的 category 属性来做在通知栏的排序或者过滤。在 JPush Android SDK 3.0.1 及以后版本生效，官方描述见 [开发者文档](https://developer.android.com/reference/android/app/Notification.html#category)。
-        - 通知提醒类型：开发者可勾选对应的项来指定通知送达时在手机上的提醒类型，但不能越过系统的限制，比如手机的声音要是开着的，振动是允许的，有 LED 指示灯并且是可开启的状态。在 JPush Android SDK 3.0.3 及以后版本生效。
+- Vendor Channel Status: After completing corresponding vendor channel integration and configuration, corresponding channel's vendor channel status will be highlighted.
+- Notification Delivery Strategy: Can specify priority delivery strategy for vendor channels and JiGuang channel. When selecting vendor strategy, need to ensure vendor channel is configured successfully. Details refer to [Notification Delivery Strategy Document](/jpush/practice/push_strategy).
+- Vendor Quota Strategy: This strategy only indicates whether to ignore and skip quota judgment and deduction logic on JiGuang system side. Actually still follows and is constrained by vendor related quota mechanisms. Currently only effective for Xiaomi, OPPO vendors. Xiaomi notification messages, OPPO private messages can choose "Ignore", other types of push messages suggest "Not ignore".
+- Notification Bar Style: Different from notification bar styles built into JPush SDK, notification bar styles here are three common styles built with system api. Details click "?" to view instructions. Supported in JPush Android SDK 3.0.1 and later versions.
+    - Custom Notification Bar Style: Multiple sets of styles can be set on client specifying different numbers. When pushing on server side specify number to use previously set style during display. This value defaults to 0, that is use default style. For notification bar style definition refer to [Custom Notification Bar Style](/jpush/client/Android/android_api#notification-bar-style-customization-api) document.
+- Notification Bar Icon: Icon on right side of notification bar.
+  - Default logo: Notification bar displays application's default icon.<br /> 
+  - Specify icon path: Notification bar displays icon at specified path. Image can be network resource starting with http or https, or drawable resource folder path.<br /> 
+  - Upload icon: Notification bar displays uploaded icon.
+- Notification Message Template: Can set notification reminder priority to avoid frequently disturbing customers. Default select "Regular Reminder Template". Template includes template name, channel name, channel ID, notification priority, notification category, notification reminder type, alert sound settings.
+    - Regular Reminder Template: Notification priority is "PRIORITY_DEFAULT", notification reminder type is "Alert sound | Vibration | Indicator light".
+    - Imperceptible Reminder Template: Notification priority is "PRIORITY_LOW", notification reminder type is "Indicator light".
+    - Strong Reminder Template: Notification priority is "PRIORITY_HIGH", notification reminder type is "Alert sound | Vibration | Indicator light".
+    - Click "Create New Message Reminder Template" to customize reminder template.
+        -  channel_id: For Android 8.0 and later system notification channel feature function, push needs to specify notification channel ID.
+        - Notification Priority: This priority only takes effect for JiGuang channel. Default priority attribute set to PRIORITY_DEFAULT. Official description see [Developer Documentation](https://developer.android.com/reference/android/app/Notification.html#priority). Takes effect in JPush Android SDK 3.0.1 and later versions.
+        - Notification Category: System may use notification's category attribute to do sorting or filtering in notification bar. Takes effect in JPush Android SDK 3.0.1 and later versions. Official description see [Developer Documentation](https://developer.android.com/reference/android/app/Notification.html#category).
+        - Notification Reminder Type: Developers can check corresponding items to specify reminder type on phone when notification is delivered, but cannot exceed system restrictions, such as phone's sound must be on, vibration is allowed, has LED indicator light and is in openable state. Takes effect in JPush Android SDK 3.0.3 and later versions.
 
-- 角标数字：应用图标右上角的角标，详情参考 [数字角标相关说明](/jpush/practice/set_badge)。
-  - 此属性目前仅针对华为 EMUI 8.0 及以上、小米 MIUI 6 及以上设备生效，在 JPush Android SDK 3.3.6 及以后版本支持。<br /> 
-  - 此字段如果不填，表示不改变角标数字（小米设备由于系统控制，不论推送走极光通道下发还是厂商通道下发，即使不传递依旧是默认 +1 的效果。）；否则下一条通知栏消息配置的 badge_add_num 数据会和之前角标数量进行增加。建议 badge_add_num 配置为 1；举例：badge_add_num 配置 1，应用之前角标数为 2，发送此角标消息后，应用角标数显示为 3。<br />
-- 厂商特殊设置：此处设置的字段，如果和上述“通知提醒模板”中设置的字段有重合，以此处设置为准；此处未例举的厂商暂不涉及特殊个性化设置。
-    - 小米 channel_id：小米通知类别标识；对应 Push API 的 options.third_party_channel.xiaomi.channel_id 字段，使用详情参考 [小米消息分类使用指南](/jpush/client/Android/android_channel_id#小米消息分类使用指南)。
-    - 华为：importance、category、target_user_type 使用详情参考 [REST API 文档](/jpush/server/push/rest_api_v3_push#third_party_channel-说明)。
-        - 华为 channel_id：华为自定义通知渠道标识；对应 Push API 的 options.third_party_channel.huawei.channel_id 字段，使用详情参考 [华为通道通知实现](/jpush/practice/custom_ringtone#%E5%8D%8E%E4%B8%BA%E9%80%9A%E9%81%93%E9%80%9A%E7%9F%A5%E5%AE%9E%E7%8E%B0)。
-        - 华为 importance：华为厂商消息提醒级别；对应 Push API 的 options.third_party_channel.huawei.importance 字段。
-        - 华为 category：华为厂商的消息类型标识，需要申请华为自分类权益；对应 Push API 的 options.third_party_channel.huawei.category 字段。
-        - 华为 target_user_type：华为厂商普通消息 / 测试消息标识；对应 Push API 的 options.third_party_channel.huawei.target_user_type 字段。
-    - 荣耀 importance：荣耀厂商消息分类；对应 Push API 的 options.third_party_channel.honor.importance 字段，使用详情参考 [荣耀消息分类使用指南](/jpush/client/Android/android_channel_id#荣耀消息分类使用指南)。
-    - OPPO channel_id：OPPO 通知栏通道标识；对应 Push API 的 options.third_party_channel.oppo.channel_id 字段，使用详情参考 [OPPO 消息分类使用指南](/jpush/client/Android/android_channel_id#oppo-消息分类使用指南)。
-    - vivo：
-        - vivo pushMode：vivo 厂商推送模式；对应 Push API 的 options.third_party_channel.vivo.push_mode 字段。
-        - vivo category：vivo 厂商的消息二级分类标识；对应 Push API 的 options.third_party_channel.vivo.category 字段，使用详情参考 [vivo 消息分类使用指南](/jpush/client/Android/android_channel_id#vivo-消息分类使用指南)。
+- Badge Number: Badge on upper right corner of application icon. Details refer to [Badge Number Related Instructions](/jpush/practice/set_badge).
+  - This attribute currently only takes effect for Huawei EMUI 8.0 and above, Xiaomi MIUI 6 and above devices. Supported in JPush Android SDK 3.3.6 and later versions.<br /> 
+  - If this field is not filled, means do not change badge number (Due to system control on Xiaomi devices, whether push is delivered through JiGuang channel or vendor channel, even if not passed still defaults to +1 effect.). Otherwise badge_add_num data configured in next notification bar message will be added to previous badge quantity. Suggest badge_add_num configured as 1. Example: badge_add_num configured 1, application previous badge number is 2. After sending this badge message, application badge number displays as 3.<br />
+- Vendor Special Settings: Fields set here, if overlap with fields set in above "Notification Reminder Template", take settings here as准. Vendors not listed here temporarily do not involve special personalized settings.
+    - Xiaomi channel_id: Xiaomi notification category identifier; corresponds to Push API's options.third_party_channel.xiaomi.channel_id field. Usage details refer to [Xiaomi Message Classification Usage Guide](/jpush/client/Android/android_channel_id#xiaomi-message-classification-usage-guide).
+    - Huawei: importance, category, target_user_type usage details refer to [REST API Documentation](/jpush/server/push/rest_api_v3_push#third_party_channel-description).
+        - Huawei channel_id: Huawei custom notification channel identifier; corresponds to Push API's options.third_party_channel.huawei.channel_id field. Usage details refer to [Huawei Channel Notification Implementation](/jpush/practice/custom_ringtone#huawei-channel-notification-implementation).
+        - Huawei importance: Huawei vendor message reminder level; corresponds to Push API's options.third_party_channel.huawei.importance field.
+        - Huawei category: Huawei vendor's message type identifier. Needs to apply for Huawei self-classification privileges; corresponds to Push API's options.third_party_channel.huawei.category field.
+        - Huawei target_user_type: Huawei vendor regular message / test message identifier; corresponds to Push API's options.third_party_channel.huawei.target_user_type field.
+    - Honor importance: Honor vendor message classification; corresponds to Push API's options.third_party_channel.honor.importance field. Usage details refer to [Honor Message Classification Usage Guide](/jpush/client/Android/android_channel_id#honor-message-classification-usage-guide).
+    - OPPO channel_id: OPPO notification bar channel identifier; corresponds to Push API's options.third_party_channel.oppo.channel_id field. Usage details refer to [OPPO Message Classification Usage Guide](/jpush/client/Android/android_channel_id#oppo-message-classification-usage-guide).
+    - vivo:
+        - vivo pushMode: vivo vendor push mode; corresponds to Push API's options.third_party_channel.vivo.push_mode field.
+        - vivo category: vivo vendor's message secondary classification identifier; corresponds to Push API's options.third_party_channel.vivo.category field. Usage details refer to [vivo Message Classification Usage Guide](/jpush/client/Android/android_channel_id#vivo-message-classification-usage-guide).
 
 ![](./assets/create_push_03.jpg)
 
 #### iOS
-- silent_push：content-available: 1，不携带任何 badge，sound 和消息内容等参数，可以在不打扰用户的情况下进行内容更新等操作，参考“[Silent Remote Notifications](/jpush/client/iOS/ios_new_fetures#ios-7-background-remote-notification)”。
-- 通知子标题：该字段仅针对 iOS 10 以上的系统版本。Android 平台和 iOS 其他系统版本不受该字段内容影响。
-- content-available（推送唤醒）：iOS 7 开始新增特性，此处开启说明是 Background Remote Notification，如果不启用则是普通的 Remote Notification。详情参考：[Background Remote Notification](/jpush/client/iOS/ios_new_fetures#ios-7-background-remote-notification)”。
-- mutable-content：iOS 10 开始新增的特性功能，此处开启说明支持 iOS 10 的 UNNotificationServiceExtension 特性，如果不开启则是普通的 Remote Notification。详情参考：[UNNotificationServiceExtension](/jpush/client/iOS/ios_new_fetures#ios-10-new-features)”。
-- collapse id：通知携带 collapse id 参数，将会覆盖掉通知中心里携带相同 collapse id 的通知。collapse id 的值不可超过 64 bytes , 该字段详细介绍参考 [APNs Guide](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CommunicatingwithAPNs.html#//apple_ref/doc/uid/TP40008194-CH11-SW1)。
-- 通知消息模版：可以设置通知的提醒优先级，避免频繁打扰客户。默认选择“常规提醒模板”，模板包含模板名称、通知类型、sound、volume、critical、category、thread-id、interruption-level。
-    - 常规提醒模板：通知类型为“通知类型”，sound 为 “默认通知”，interruption-level 为 “active”。
-    - 无感知提醒模板：通知类型为“通知类型”，sound 为 “无声”，interruption-level 为 “passive”。
-    - 点击“新建消息提醒模板”可以自定义提醒模板。
-        - 普通通知：通过 sound 字段指定声音。默认为 default，即系统默认声音。 如果设置为空值，则为静音。如果设置为特殊的名称，则需要你的 App 里配置了该声音才可以正常。
-        - 告警通知：需要推送告警通知的应用需要前往 [Apple 开发者官网](https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement) 申请权限。
-        - category：iOS 分类，只有 iOS 8 及以上系统才支持此参数推送。
-        - thread-id：用于对通知分组的特定于应用的标识符，同一个 thread-id 的通知归为一组。
-        - interruption-level：用于定义通知优先级和交付时间的中断级别，详情查看 [interruption-level](/jpush/server/push/rest_api_v3_push#ios) 字段。
-- badge: 可指定 APNs 推送通知的 badge，直接展示在桌面应用图标的右上角，含义是应用未读的消息数，也可以进行角标 +N/-N，例：接受者 A，B 的角标分别为 1 和 2，那么推送 +2 后 A 的角标变为 3，B 的角标变为 4。系统默认值为 1。详情参考 [数字角标相关说明](/jpush/practice/set_badge)。<br />
+- silent_push: content-available: 1, does not carry any badge, sound and message content等parameters. Can update content without disturbing users. Refer to "[Silent Remote Notifications](/jpush/client/iOS/ios_new_fetures#ios-7-background-remote-notification)".
+- Notification Subtitle: This field only for iOS 10 and above system versions. Android platform and iOS other system versions not affected by this field content.
+- content-available (Push Wakeup): New feature starting iOS 7. Enabling here indicates is Background Remote Notification. If not enabled is regular Remote Notification. Details refer to: [Background Remote Notification](/jpush/client/iOS/ios_new_fetures#ios-7-background-remote-notification)".
+- mutable-content: New feature starting iOS 10. Enabling here indicates supports iOS 10's UNNotificationServiceExtension feature. If not enabled is regular Remote Notification. Details refer to: [UNNotificationServiceExtension](/jpush/client/iOS/ios_new_fetures#ios-10-new-features)".
+- collapse id: Notification carries collapse id parameter, will override notifications in notification center carrying same collapse id. collapse id value cannot exceed 64 bytes. For detailed introduction of this field refer to [APNs Guide](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CommunicatingwithAPNs.html#//apple_ref/doc/uid/TP40008194-CH11-SW1).
+- Notification Message Template: Can set notification reminder priority to avoid frequently disturbing customers. Default select "Regular Reminder Template". Template includes template name, notification type, sound, volume, critical, category, thread-id, interruption-level.
+    - Regular Reminder Template: Notification type is "Notification Type", sound is "Default Notification", interruption-level is "active".
+    - Imperceptible Reminder Template: Notification type is "Notification Type", sound is "Silent", interruption-level is "passive".
+    - Click "Create New Message Reminder Template" to customize reminder template.
+        - Regular Notification: Specify sound through sound field. Default is default, that is system default sound. If set to empty value, is silent. If set to special name, needs your App to have configured this sound to be normal.
+        - Alert Notification: Applications needing to push alert notifications need to go to [Apple Developer Official Website](https://developer.apple.com/contact/request/notifications-critical-alerts-entitlement) to apply for permission.
+        - category: iOS classification. Only iOS 8 and above systems support this parameter push.
+        - thread-id: Application-specific identifier for grouping notifications. Notifications with same thread-id grouped together.
+        - interruption-level: Interruption level used to define notification priority and delivery time. Details view [interruption-level](/jpush/server/push/rest_api_v3_push#ios) field.
+- badge: Can specify APNs push notification's badge, directly displayed on upper right corner of desktop application icon. Meaning is application's unread message count. Can also perform badge +N/-N. Example: Recipients A, B's badges are 1 and 2 respectively. After pushing +2, A's badge becomes 3, B's badge becomes 4. System default value is 1. Details refer to [Badge Number Related Instructions](/jpush/practice/set_badge).<br />
   ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16535514440391.jpg)
 
 #### HarmonyOS
 
-- 通知栏样式：目前仅支持系统默认样式。
-- 通知栏图标：目前仅支持展示应用默认图标。
-- 角标数字：默认 +1 的效果。<br />
-- 厂商特殊设置：
-    - category：鸿蒙厂商的消息类型标识，需要申请鸿蒙自分类权益；对应 Push API 的 notification.hmos.category 字段。
-    - test_message：鸿蒙厂商普通消息/测试消息标识；对应 Push API 的 notification.hmos.test_message 字段。
-    - receipt_id：鸿蒙厂商推送数据回执地址标识；对应 Push API 的 notification.hmos.receipt_id 字段。
+- Notification Bar Style: Currently only supports system default style.
+- Notification Bar Icon: Currently only supports displaying application default icon.
+- Badge Number: Default +1 effect.<br />
+- Vendor Special Settings:
+    - category: HarmonyOS vendor's message type identifier. Needs to apply for HarmonyOS self-classification privileges; corresponds to Push API's notification.hmos.category field.
+    - test_message: HarmonyOS vendor regular message/test message identifier; corresponds to Push API's notification.hmos.test_message field.
+    - receipt_id: HarmonyOS vendor push data receipt address identifier; corresponds to Push API's notification.hmos.receipt_id field.
 
 
 ![](./assets/create_push_04.jpg)
 
-### 目标人群
+### Target Population
 
-选择目标：需要推送的目标人群，测试时建议使用注册日志中获取的 registrationID 进行推送。
-- tag：一次推送最多 20 个。
-- alias：一次推送最多 1000 个。
-- registrationID：一次推送最多 1000 个。
+Select target: Target population that needs push. Suggest using registrationID obtained in registration logs for testing.
+- tag: Maximum 20 per push.
+- alias: Maximum 1000 per push.
+- registrationID: Maximum 1000 per push.
 
-### 发送预览
+### Send Preview
 
-配置推送参数后，点击发送预览，可以查看配置的推送参数和预估推送人数。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613045482.png)
-<br /> 确认预估人数 >0，点击确认即可成功创建推送任务。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613136164.jpg)
-<br /> 若预估人数为 0，推送无法发送，并会返回以下错误：<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613280018.jpg)
+After configuring push parameters, click send preview to view configured push parameters and estimated push count.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613045482.png)
+<br /> Confirm estimated count >0, click confirm to successfully create push task.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613136164.jpg)
+<br /> If estimated count is 0, push cannot send and will return following error:<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427613280018.jpg)
 
-## 创建自定义消息
-进入【消息推送】-【推送管理】-【创建推送】-【自定义消息】页面创建推送任务，参数配置说明参考 [创建通知消息](#创建通知消息）。<br />![](./assets/16427613396398.jpg)
+## Create Custom Message
+Enter【Message Push】-【Push Management】-【Create Push】-【Custom Message】page to create push task. Parameter configuration instructions refer to [Create Notification Message](#create-notification-message).<br />![](./assets/16427613396398.jpg)
 
-> 特别说明：鸿蒙平台暂不支持推送自定义消息。
+> Special note: HarmonyOS platform temporarily does not support pushing custom messages.
 
-## 创建实时活动消息
+## Create Real-Time Activity Message
 
-进入【消息推送】-【创建推送】-【实时活动消息】页面创建推送任务，参数配置说明如下：
+Enter【Message Push】-【Create Push】-【Real-Time Activity Message】page to create push task. Parameter configuration instructions as follows:
 
-### 基础设置
+### Basic Settings
 
-- 选择平台：根据集成 SDK 的平台，选择需要推送的平台。
-  - 选择平台前需在【推送设置】中设置对应的平台。 <br /> 
-  - 子账号仅支持选择主账号授权的平台。 <br /> 
-  - 实时活动目前暂支持 iOS 平台。
+- Select Platform: Select platform that needs push based on platform integrated SDK.
+  - Before selecting platform need to set corresponding platform in【Push Settings】. <br /> 
+  - Sub-accounts only support selecting platforms authorized by main account. <br /> 
+  - Real-time activity currently temporarily supports iOS platform.
 
-- 消息内容：实时活动消息的内容体。
-  - 事件类型：更新、结束；选择“结束”事件时可选择指定活动消失时间。 <br /> 
-  - 活动内容：key-value 形式，key 需和 SDK 设置 key 相符。 
+- Message Content: Content body of real-time activity message.
+  - Event Type: Update, End; When selecting "End" event can choose to specify activity disappear time. <br /> 
+  - Activity Content: key-value form, key needs to match key set by SDK. 
 
-- 发送时机：选择需要发送的时间
-  - 立即：立即下发消息。<br />
+- Send Timing: Select time to send
+  - Immediately: Deliver message immediately.<br />
 
-### 目标人群
+### Target Population
 
-Live Activity：需要推送的实时活动标识，对应 iOS SDK liveActivityId 的值，参考客户端：registerLiveActivity。
+Live Activity: Real-time activity identifier that needs push. Corresponds to iOS SDK liveActivityId value. Refer to client: registerLiveActivity.
 
-### 高级设置
+### Advanced Settings
 
-- 提示文案：文案展示到 Apple Watch 上，手机终端则根据 App 运行情况和设备使用情况不同会在亮屏、声音提醒、灵动岛样式表现上出现不同效果。
-- sound：手表自定义提示音。
+- Prompt Copy: Copy displays on Apple Watch. Mobile terminal will have different effects in bright screen, sound reminder, Dynamic Island style performance based on different App running situations and device usage situations.
+- sound: Watch custom alert sound.
 
-### 发送预览
+### Send Preview
 
-配置推送参数后，点击发送预览，可以查看配置的推送参数和预估推送人数。
+After configuring push parameters, click send preview to view configured push parameters and estimated push count.
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/创建实时活动消息.png)
 
-## 创建应用内消息
-应用内消息是一种在应用中显示的消息，用于传达信息、促销活动或者提醒用户进行某些操作。
->- 应用内消息仅走极光通道下发，仅支持 Android、iOS 平台。
->- 应用内消息仅支持通过控制台发送，暂不提供 API 发送接口。
+## Create In-App Message
+In-app message is a type of message displayed within application, used to convey information, promotional activities or remind users to perform certain operations.
+>- In-app messages only delivered through JiGuang channel. Only support Android, iOS platforms.
+>- In-app messages only support sending through console. Temporarily do not provide API sending interface.
 
-### 支持的消息类型
-我们的应用内消息系统支持插屏、横幅、全屏三种类型，详细展示如下：
+### Supported Message Types
+Our in-app message system supports three types: interstitial, banner, full screen. Detailed display as follows:
 
-#### 插屏
-插屏是一种半屏幕的应用内消息，通常在应用的关键点显示，以吸引用户关注。![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800003284367.jpg)
+#### Interstitial
+Interstitial is a half-screen in-app message, usually displayed at key points in application to attract user attention.![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800003284367.jpg)
 
-#### 横幅
+#### Banner
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800000821129.jpg)
-#### 全屏
+#### Full Screen
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800002179378.jpg)
 
-### 基础设置
-进入【消息推送】-【创建推送】-【应用内消息】页面创建推送任务，这里以「插屏」-「图片 + 标题 + 内容 + 操作按钮」为例，参数配置说明如下：
-- 任务说明：本次推送任务的基本描述说明。
-- 目标平台：根据集成 SDK 的平台，选择需要推送的平台。
-    - 选择平台前需在【推送设置】中设置对应的平台。
-    - 子账号仅支持选择主账号授权的平台。
-    - 消息弹出页面：
-      - 不限制页面：表示此应用内消息在任意页面都可以展示（一条消息仅弹出 1 次）。
-      - 指定具体页面路径：表示此应用内消息在 App 指定页面才弹出（一条消息仅弹出 1 次）。
+### Basic Settings
+Enter【Message Push】-【Create Push】-【In-App Message】page to create push task. Here taking「Interstitial」-「Image + Title + Content + Action Button」as example. Parameter configuration instructions as follows:
+- Task Description: Basic description of this push task.
+- Target Platform: Select platform that needs push based on platform integrated SDK.
+    - Before selecting platform need to set corresponding platform in【Push Settings】.
+    - Sub-accounts only support selecting platforms authorized by main account.
+    - Message Pop-up Page:
+      - No Page Restriction: Indicates this in-app message can display on any page (One message only pops up 1 time).
+      - Specify Specific Page Path: Indicates this in-app message only pops up on App specified page (One message only pops up 1 time).
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800054225079.jpg)
 
-- 消息内容：
-    - 消息图片：
-        - 图片地址：支持网络图片和本地图片。
-        - 图片操作：使用网络链接或深层链接将您的用户引导至外部页面或您的应用中的特定页面。支持选择跳转 URL、打开 Deeplink、无动作，详情参考应用内消息回调（[Android](/jpush/client/Android/android_api#应用内消息点击回调)、[iOS](/jpush/client/iOS/ios_api#获取应用内消息推送内容)）。
-    - 文案标题：
-        - 消息标题：支持设置加粗、字体大小、位置和字体颜色。
-    - 文案内容：
-        - 消息内容：支持设置加粗、字体大小、位置和字体颜色。
-    - 操作按钮：如发送营销推广类信息、广告，请您确保页面有显著一键关闭功能。
-        - 支持设置主要按钮和次要按钮。
-        - 可以自定义按钮名称和按钮操作，按钮操作使用参考上文图片操作。
-    - 关闭按钮：点击后关闭当前页面。支持设置在底部居中或右上角。
+- Message Content:
+    - Message Image:
+        - Image Address: Supports network images and local images.
+        - Image Action: Use network link or deep link to guide your users to external page or specific page in your application. Supports selecting jump URL, open Deeplink, no action. Details refer to in-app message callback ([Android](/jpush/client/Android/android_api#in-app-message-click-callback), [iOS](/jpush/client/iOS/ios_api#get-in-app-message-push-content)).
+    - Copy Title:
+        - Message Title: Supports setting bold, font size, position and font color.
+    - Copy Content:
+        - Message Content: Supports setting bold, font size, position and font color.
+    - Action Buttons: If sending marketing promotional information, advertisements, please ensure page has obvious one-click close function.
+        - Supports setting primary button and secondary button.
+        - Can customize button name and button action. Button action usage refer to above image action.
+    - Close Button: Click to close current page. Supports setting at bottom center or upper right corner.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800055052653.jpg)
     
 
-### 目标人群
+### Target Population
 
-选择目标：需要推送的目标人群，测试时建议使用注册日志中获取的 registrationID 进行推送。
-- tag：一次推送最多 20 个。
-- alias：一次推送最多 1000 个。
-- registrationID：一次推送最多 1000 个。
+Select target: Target population that needs push. Suggest using registrationID obtained in registration logs for testing.
+- tag: Maximum 20 per push.
+- alias: Maximum 1000 per push.
+- registrationID: Maximum 1000 per push.
 
-### 高级设置
-- 展示截止时间：即在该时长范围内用户上线并进入展示页面才能正常展示消息，否则过期。
-    - 一条给某个用户的推送，如果该用户当前不在线，“展示截止时间”之前，会保存为离线消息，待该用户下次上线时继续推送给他。
-    - 已下发到 App 的消息，但是终端用户一直未进入指定页面，等超过“展示截止时间”后再进入页面，此时应用内消息也不会展示。
-- 附加参数：用于客户端自定义事件处理，详情参考客户端获取参数（[Android](/jpush/practice/intent#客户端获取-extras-附加参数)、[iOS](/jpush/practice/intent_ios#客户端获取参数)）。
+### Advanced Settings
+- Display Deadline Time: That is within this duration range if user comes online and enters display page can normally display message, otherwise expired.
+    - For a push to某user, if this user currently not online, before "Display Deadline Time", will be saved as offline message. When this user comes online next time will continue pushing to him.
+    - Message already delivered to App, but terminal user never entered specified page. After exceeding "Display Deadline Time" when entering page again, in-app message also will not display.
+- Additional Parameters: Used for client custom event processing. Details refer to client obtain parameters ([Android](/jpush/practice/intent#client-obtain-extras-additional-parameters), [iOS](/jpush/practice/intent_ios#client-obtain-parameters)).
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800057543128.jpg)
 
 
-## 创建 A/B 测试
-### A/B 测试设置
-设置目标平台、用户比例、发送时间等参数，参数配置说明参考 [创建通知消息](#创建通知消息)。
-> 用户比例：设置的用户比例为满足上述条件用户的百分比。
-> - A、 B 两组参与测试的用户比例相等。
-> - 例如用户比例为 40%，则 A、B 两组的用户比例分别为 20%。若目标平台为 iOS 和 Android，以 A 组为例，A 组中参与测试的 iOS 用户占 iOS 平台用户的 20%，A 组中参与测试的 Android 用户占 Android 平台用户的 20%。
+## Create A/B Test
+### A/B Test Settings
+Set target platform, user ratio, send time and other parameters. Parameter configuration instructions refer to [Create Notification Message](#create-notification-message).
+> User Ratio: Set user ratio is percentage of users meeting above conditions.
+> - User ratios of groups A, B participating in test are equal.
+> - For example user ratio is 40%, then user ratios of groups A, B are 20% respectively. If target platforms are iOS and Android, taking group A as example, iOS users participating in test in group A account for 20% of iOS platform users, Android users participating in test in group A account for 20% of Android platform users.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427614218416.jpg)
 
-### 设置通知内容
-点击“下一步”，进入通知内容编辑页面，参数配置说明参考 [创建通知消息](#创建通知消息)。
+### Set Notification Content
+Click "Next Step" to enter notification content editing page. Parameter configuration instructions refer to [Create Notification Message](#create-notification-message).
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427614302437.jpg)
 
-### 选择目标人群
-推送目标至少为 2 人，若参与 A/B Test 的目标人数小于 2 人，推送将失败。
-> 计算人数的最终结果取整数，舍弃小数。
+### Select Target Population
+Push target must be at least 2 people. If target count participating in A/B Test is less than 2 people, push will fail.
+> Final result of count calculation rounds to integer, discards decimal.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16427614378954.jpg)

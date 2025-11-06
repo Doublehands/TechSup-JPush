@@ -1,17 +1,17 @@
 # Report API 
 
-Received API 以 msg_id 作为参数，去获取该 msg_id 的送达统计数据。
+The Received API uses msg_id as a parameter to retrieve delivery statistics for that msg_id.
 
-如果一次 API 调用推送有很多对象（比如广播推送），则此 API 返回的统计数据会因为持续有客户端送达而持续增加。
+If one API call pushes to many targets (such as a broadcast push), the statistics returned by this API will continue to increase as clients continue to receive the message.
 
-每条推送消息的送达统计数据最多保留 10 天。即一条消息推送发起 10 天后送达统计将被清除。
+Delivery statistics for each push message are kept for up to 10 days. That is, delivery statistics will be cleared 10 days after a message push is initiated.
 
 ### API Endpoint
 
 https://report.jpush.cn
 
 ```
-(消息)说明：仅支持 https 访问，不支持直接 http 访问。
+(Message) Note: Only https access is supported, direct http access is not supported.
 ```
 
 ### Resource
@@ -21,18 +21,18 @@ GET /v2/received
 ### Example Request
 
 	curl -v https://report.jpush.cn/v2/received?msg_ids=1613113584,1229760629,1174658841,1174658641 -u "7d431e42dfa6a6d693ac2d04:5e987ac6d2e04d95a9d8f0d1"
-	 
+	 
 	< GET /v2/received?msg_ids=1613113584,1229760629,1174658841,1174658641 HTTP/1.1
 	< Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 
 
 ### Request Params
 
-+ msg_ids 推送API返回的 msg_id 列表，多个 msg_id 用逗号隔开，最多支持 100 个 msg_id。
-+ HTTP Header Authorization 的值：Basic base64_auth_string
-	+ base64_auth_string 生成规则是：base64(appKey:masterSecret) 
-	+ 留意 appKey 与 masterSecret 中间使用 ":" 冒号隔开
-	+ 请参考相关规范文档：[HTTP 基本认证。](http://zh.wikipedia.org/zh/HTTP基本认证)
++ msg_ids: List of msg_id returned by Push API, multiple msg_ids separated by commas, supports up to 100 msg_ids.
++ HTTP Header Authorization value: Basic base64_auth_string
+	+ base64_auth_string generation rule: base64(appKey:masterSecret) 
+	+ Note that appKey and masterSecret are separated by ":" colon
+	+ Please refer to the specification: [HTTP Basic Authentication.](http://zh.wikipedia.org/zh/HTTP基本认证)
 
 
 ### Example Response
@@ -60,8 +60,8 @@ GET /v2/received
 
 JSON Array.
 
-+ android_received Android 送达。如果无此项数据则为 null。
-+ ios_apns_sent iOS 推送成功。如果无此项数据则为 null。
++ android_received: Android delivery count. null if no data available.
++ ios_apns_sent: iOS push success count. null if no data available.
 
 ### Example Error Response
 
@@ -75,16 +75,16 @@ JSON Array.
 	     }
 	}
 
-### HTTP 返回码
+### HTTP Status Code
 
-参考文档：[HTTP-Status-Code](http://zh.wikipedia.org/zh/HTTP基本认证)
+Reference documentation: [HTTP-Status-Code](http://zh.wikipedia.org/zh/HTTP基本认证)
 
-### 错误码定义
+### Error Code Definitions
 
-| Code | 描述	| 详细解释 |
+| Code | Description	| Detailed Explanation |
 | ----| ---- | ---- |
-|10|系统内部错误||	 
-|3001	|HTTP Basic authorization 失败。|请参考 API 文档相关说明
-|3002	|msg_ids 参数不存在	 
+|10|System internal error||	 
+|3001	|HTTP Basic authorization failed.|Please refer to API documentation for details
+|3002	|msg_ids parameter does not exist	 
 
 

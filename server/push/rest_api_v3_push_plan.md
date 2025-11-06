@@ -1,26 +1,26 @@
-# 推送计划管理 API
+# Push Plan Management API
 
 
-## 概述
+## Overview
 
-- API 层面支持按计划推送，具体推送方式参考 [推送计划使用指南](https://docs.jiguang.cn/jpush/console/config_manage/push_plan#%E9%80%9A%E8%BF%87-api-%E6%8E%A8%E9%80%81)；
+- API level support for scheduled push, refer to [Push Plan Usage Guide](https://docs.jiguang.cn/jpush/console/config_manage/push_plan#%E9%80%9A%E8%BF%87-api-%E6%8E%A8%E9%80%81) for specific push methods;
 
-- 此模块 API 主要针对的是推送计划本身创建、修改、查询操作。
+- This module API is mainly for create, modify, and query operations on push plans themselves.
 
-### 调用域名
+### API Domain
 
 https://api.jpush.cn/
 
-### 调用验证
-- 详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+- For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
 
-## 创建推送计划
+## Create Push Plan
 
-- 接口路径：/v3/push_plan/create
-- 请求方法：POST	
+- API Path: /v3/push_plan/create
+- Request Method: POST	
 
-- 请求参数：
+- Request Parameters:
 
 ```
 {
@@ -29,41 +29,41 @@ https://api.jpush.cn/
 }
 ```
 
-- 返回参数
+- Response Parameters
 
 ```
 {
 	"code":int,
 	"message":string
 }
-成功返回0，success，失败返回对应错误码和描述
+Returns 0, success on success, returns corresponding error code and description on failure
 ```
 
 
 
-## 查询推送计划列表
+## Query Push Plan List
 
-- 接口路径：/v3/push_plan/list?page=1&page_size=10&info=xxx&send_source=1
+- API Path: /v3/push_plan/list?page=1&page_size=10&info=xxx&send_source=1
 
-- 请求方法：GET
+- Request Method: GET
 
-- 请求参数：
-
-```
-url查询参数格式
-
-info: string 可选参数，模糊查询，表示推送计划或者推送标识，只要其中之一匹配到即可
-page: int 可选参数，查询页数
-page_size：int 可选参数，每页个数
-send_source:int 可选参数，创建来源，0表示api，1表示web（控制台创建），不传或者非0和1值表示不区分
-
-page和page_size不传取默认值（默认为1和50）
-```
-
-- 返回参数
+- Request Parameters:
 
 ```
-返回
+URL query parameter format
+
+info: string Optional parameter, fuzzy query, represents push plan name or push identifier, matches if either one is found
+page: int Optional parameter, query page number
+page_size: int Optional parameter, items per page
+send_source: int Optional parameter, creation source, 0 for API, 1 for web (created via console), not passed or non-0/1 value means no distinction
+
+If page and page_size are not passed, default values are used (defaults are 1 and 50)
+```
+
+- Response Parameters
+
+```
+Response
 
 
 {
@@ -83,57 +83,57 @@ page和page_size不传取默认值（默认为1和50）
 		}]
 	}
 }
-send_source: 1表示web，0表示api
-push_count: 推送次数
-name: 计划标识
-description: 计划描述
-create_time,last_used_time 格式"2025-01-01 00:00:00"，分别表示计划创建时间和最后使用时间
+send_source: 1 for web, 0 for API
+push_count: Number of pushes
+name: Plan identifier
+description: Plan description
+create_time, last_used_time format "2025-01-01 00:00:00", representing plan creation time and last used time respectively
 ```
 
 
 
-## 修改推送计划描述
+## Update Push Plan Description
 
-- 接口路径：/v3/push_plan/update
+- API Path: /v3/push_plan/update
 
-- 请求方法：PUT
+- Request Method: PUT
 
-- 请求参数：
+- Request Parameters:
 
 ```
 {
 	"name":string,
 	"description":string
 }
-用于修改指定推送计划标识的描述
+Used to modify the description of a specified push plan identifier
 ```
 
-- 返回参数
+- Response Parameters
 
 ```
 {
 	"code":int,
 	"message":string
 }
-成功返回0，success，失败返回对应错误码和描述
+Returns 0, success on success, returns corresponding error code and description on failure
 ```
 
-## 错误码
+## Error Codes
 
-| http状态码 | 错误码 | 错误描述                   |
+| HTTP Status Code | Error Code | Error Description                   |
 | ---------- | ------ | -------------------------- |
-| 500        | 1000   | 内部服务错误               |
-| 400        | 1003   | 参数错误，具体错误查看描述 |
-| 401        | 1004   | 鉴权失败                   |
-| 400        | 1008   | appkey不存在               |
-| 429        | 2002   | 请求频率超限，请稍后重试   |
-| 403        | 2006   | 无权限调用此接口           |
+| 500        | 1000   | Internal service error               |
+| 400        | 1003   | Parameter error, check description for details |
+| 401        | 1004   | Authentication failed                   |
+| 400        | 1008   | appkey does not exist               |
+| 429        | 2002   | Request rate limit exceeded, please try again later   |
+| 403        | 2006   | No permission to call this interface           |
 
 
-## 调用限制
+## Call Restrictions
 
-+ 仅针对 Push VIP 客户提供，非 Push VIP 客户需升级服务才能使用<br />
-+ 最多允许创建 1000 个计划<br />
-+ 以上所有API相关接口的频率总量固定为 100次/min
-+ 此文档对应的所有接口均是 VIP 应用专属接口，非 VIP 使用会返回 2006 错误码。
++ Only available to Push VIP customers, non-Push VIP customers need to upgrade service to use<br />
++ Maximum of 1000 plans can be created<br />
++ The total frequency of all API-related interfaces above is fixed at 100 times/min
++ All interfaces corresponding to this document are VIP application exclusive interfaces, non-VIP usage will return error code 2006.
 

@@ -1,29 +1,29 @@
-# 如何实现消息覆盖和撤回
-## 支持通道
-| 平台 | 消息覆盖 | 消息撤回 |
+# How to Implement Message Override and Revoke
+## Supported Channels
+| Platform | Message Override | Message Revoke |
 | --- | --- | --- |
-| Android | <li>极光通道<li>小米通道<li>魅族通道<li>OPPO 通道<li>FCM 通道<li>华为通道（EMUI10 及以上的设备） | <div style="width: 120pt"><li>极光通道<li>小米通道<li>vivo通道</div>|
-| iOS | APNs 通道 | - |
-| HarmonyOS | 鸿蒙通道 | 未下发到厂商的可以撤回 |
+| Android | <li>JiGuang Channel<li>Xiaomi Channel<li>Meizu Channel<li>OPPO Channel<li>FCM Channel<li>Huawei Channel (EMUI10 and above devices) | <div style="width: 120pt"><li>JiGuang Channel<li>Xiaomi Channel<li>vivo Channel</div>|
+| iOS | APNs Channel | - |
+| HarmonyOS | HarmonyOS Channel | Can revoke if not delivered to vendor |
 
-## 消息覆盖
-### 说明
-JPush Android 基于 override_msg_id ，iOS 基于 apns_collapse_id 来定义消息覆盖逻辑。<br />即对于同一个应用，如果新的一条消息其 override_msg_id 或 apns_collapse_id 存在并与老的一条消息相同，则会被认为是要覆盖老的消息。<br />这个情况对于是否保存离线消息有所不同：
+## Message Override
+### Description
+JPush Android is based on override_msg_id, iOS is based on apns_collapse_id to define message override logic.<br />That is, for the same application, if a new message's override_msg_id or apns_collapse_id exists and is same as an old message, it will be considered to override the old message.<br />This situation differs for whether offline messages are saved:
 
-- 如果客户端已经收到，用户已经点击打开通知：则新的消息（override_msg_id 存在的消息）还是会显示在通知栏，用户看到的是有新的一条消息。
-- 如果客户端已经收到，但还在通知栏：则新的消息会在通知栏上覆盖老的消息。用户看到新的消息内容。
-- 如果 Android 客户端还未收到，消息还在离线消息里，则：新的消息会覆盖老的消息，用户不会收到老的消息。
-- 如果 iOS 客户端还未收到，由于 Apple 服务器仅保留一条 apns 消息，所以上线后用户也不会收到老的消息。
+- If client has already received, user has clicked to open notification: Then new message (message with override_msg_id existing) will still display in notification bar, user sees there is a new message.
+- If client has already received, but still in notification bar: Then new message will override old message in notification bar. User sees new message content.
+- If Android client has not received yet, message still in offline messages, then: New message will override old message, user will not receive old message.
+- If iOS client has not received yet, since Apple server only retains one apns message, so after online user will also not receive old message.
 
-### 服务端使用
-下发时在 options 字段下配置 override_msg_id 和 apns_collapse_id 参数，可以实现消息覆盖。
+### Server Side Usage
+When delivering, configure override_msg_id and apns_collapse_id parameters under options field to implement message override.
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| override_msg_id | long | 可选 | 要覆盖的消息 ID |  如果当前的推送要覆盖之前的一条推送，这里填写前一条推送的 msg_id 就会产生覆盖效果，即：<li>该 msg_id 离线收到的消息是覆盖后的内容，即使该 msg_id Android 端用户已经收到，如果通知栏还未清除，则新的消息内容会覆盖之前这条通知。<li>覆盖功能起作用的时限是：1 天，如果在覆盖指定时限内该 msg_id 不存在，则返回 1003 错误，提示不是一次有效的消息覆盖操作，当前的消息不会被推送。<li>该字段仅对 Android 有效仅支持极光通道、小米通道、OPPO 通道、FCM 通道、魅族通道和华为通道（EMUI10 及以上的设备）。 |
-| apns_collapse_id | string | 可选 | 更新 iOS 通知的标识符 | <li>APNs 新通知如果匹配到当前通知中心有相同 apns_collapse_id 字段的通知，则会用新通知内容来更新它，并使其置于通知中心首位。<li>collapse id 长度不可超过 64 bytes。 |
+| override_msg_id | long | Optional | Message ID to override |  If current push wants to override a previous push, fill in msg_id of previous push here will produce override effect, that is:<li>Message received offline for this msg_id is overridden content, even if Android端user has already received this msg_id, if notification bar not cleared yet, new message content will override previous notification.<li>Override function effective time limit is: 1 day, if this msg_id does not exist within override specified time limit, returns 1003 error, indicating not a valid message override operation, current message will not be pushed.<li>This field only valid for Android, only supports JiGuang Channel, Xiaomi Channel, OPPO Channel, FCM Channel, Meizu Channel and Huawei Channel (EMUI10 and above devices). |
+| apns_collapse_id | string | Optional | Identifier to update iOS notification | <li>APNs new notification if matches current notification center has notification with same apns_collapse_id field, will update it with new notification content and place it at top of notification center.<li>collapse id length cannot exceed 64 bytes. |
 
-#### Android 示例
+#### Android Example
 
 ```
 {
@@ -40,7 +40,7 @@ JPush Android 基于 override_msg_id ，iOS 基于 apns_collapse_id 来定义消
         }
     },
     "options": {
-        "override_msg_id": 67554224848096790,//要覆盖的消息 ID
+        "override_msg_id": 67554224848096790,//Message ID to override
         "third_party_channel": {
             "oppo": {
                 "distribution": "jpush"
@@ -50,7 +50,7 @@ JPush Android 基于 override_msg_id ，iOS 基于 apns_collapse_id 来定义消
 }
 ```
 
-#### iOS 示例
+#### iOS Example
 
 ```
 {
@@ -73,13 +73,13 @@ JPush Android 基于 override_msg_id ，iOS 基于 apns_collapse_id 来定义消
     },
     "options": {
         "apns_production": false,
-        "apns_collapse_id": "12345"//需要与覆盖的消息使用相同的id,APNs 新通知如果匹配到当前通知中心有相同 apns_collapse_id 字段的通知，则会用新通知内容来更新它，并使其置于通知中心首位。
+        "apns_collapse_id": "12345"//Need to use same id as message to override, APNs new notification if matches current notification center has notification with same apns_collapse_id field, will update it with new notification content and place it at top of notification center.
     }
 }
 ```
 
 
-#### HarmonyOS 示例
+#### HarmonyOS Example
 
 ```
 {
@@ -96,18 +96,18 @@ JPush Android 基于 override_msg_id ，iOS 基于 apns_collapse_id 来定义消
         }
     },
     "options": {
-        "override_msg_id": 67554224848096790,//要覆盖的消息 ID
+        "override_msg_id": 67554224848096790,//Message ID to override
     }
 }
 ```
 
-## 消息撤回
-撤销操作首先会从服务端尝试撤销（Android消息，排队中/发送中状态可以服务端撤销；iOS消息，排队中状态可以服务端撤销）；其次，针对 Push SDK（JPush Android SDK v3.5.0 及以上），会尝试从设备端撤销已展示但未被点击的消息。
-> 注意：仅安卓极光通道、小米通道、vivo通道支持消息撤回。
+## Message Revoke
+Revoke operation first attempts to revoke from server side (Android messages, queued/sending status can be revoked from server side; iOS messages, queued status can be revoked from server side); secondly, for Push SDK (JPush Android SDK v3.5.0 and above), will attempt to revoke messages displayed but not clicked from device side.
+> Note: Only Android JiGuang Channel, Xiaomi Channel, vivo Channel support message revoke.
 
-### 调用地址
+### Call Address
 DELETE [https://api.jpush.cn/v3/push/{msgid}](https://api.jpush.cn/v3/push/%7Bmsgid%7D)
-### 请求示例
+### Request Example
 
 ```
 DELETE /v3/push/{msgid}
@@ -116,8 +116,8 @@ DELETE /v3/push/{msgid}
     Accept: application/json
 ```
 
-### 请求响应
-**成功响应**
+### Request Response
+**Success Response**
 
 ```
 HTTP/1.0 200 
@@ -125,7 +125,7 @@ HTTP/1.0 200
   Content-Length: 0
 ```
 
-**失败响应**
+**Failure Response**
 
 ```
 HTTP/1.0 400 

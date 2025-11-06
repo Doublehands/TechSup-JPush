@@ -1,125 +1,125 @@
-# 证书设置指南
+# Certificate Setup Guide
 
-## 创建应用程序 ID
+## Create Application ID
 
-+ 登陆 [苹果开发者网站](https://developer.apple.com/) 进入开发者账户。
++ Log in to [Apple Developer Website](https://developer.apple.com/) and enter developer account.
 ![go_to_account_page](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/appid_1_goToAccountPage.png)
 
-+ 从开发者账户页面左侧入口进入 “Certificates, IDs & Profiles” 页面。<br/>
++ Enter "Certificates, IDs & Profiles" page from the left entrance of developer account page.<br/>
 ![go_to_cert_page](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/appid_2_goToCertPage.png)
 
-+ 创建 App ID，填写 App ID 的 NAME 和 Bundle ID（如果 ID 已经存在可以直接跳过此步骤）。
++ Create App ID, fill in App ID NAME and Bundle ID (if ID already exists, can skip this step directly).
 ![add_appid](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/appid_3_addAppid.png)
 	~~~
-	注: 此处需要指定具体的 Bundle ID 不要使用通配符。
+	Note: Specific Bundle ID must be specified here, do not use wildcard.
 	~~~
 	![appid_suffix](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/appid_4_regAppid.png)
 
-+ 为 App 开启 Push Notification 功能。如果是已经创建的 App ID 也可以通过设置开启 Push Notification 功能。
++ Enable Push Notification function for App. If it is already created App ID, you can also enable Push Notification function through settings.
 ![appid_service](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/appid_5_servicesPushNoti.png)
 
-+ 填写好以上属性后，点击 “Continue”，确认 AppId 属性的正确性，点击 “Register”，注册 AppId 成功。
++ After filling in the above properties, click "Continue", confirm correctness of AppId properties, click "Register", successfully register AppId.
 
-## 两种鉴权方式的配置
+## Configuration for Two Authentication Methods
 
-极光官网应用的鉴权信息一旦配置，只能用相同 bundleID 的鉴权信息进行更新，无法修改为其他的 bundleID，请在配置前仔细检查 bundleID 是否正确，若因特殊原因需要修改，请联系 support@jiguang.cn
+Once authentication information for JiGuang official website application is configured, it can only be updated with authentication information of the same bundleID and cannot be modified to other bundleIDs. Please carefully check whether bundleID is correct before configuration. If you need to modify it for special reasons, please contact support@jiguang.cn
 
-### 方式一：通过 .p12 证书鉴权
+### Method 1: Authentication via .p12 Certificate
 
-+ 如果你之前没有创建过 Push 证书或者是要重新创建一个新的，请在证书列表下面新建。
++ If you haven't created Push certificate before or want to recreate a new one, please create a new one under certificate list.
 ![add_cert](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_1_addCert.png)
 
-+ 新建证书需要注意选择 APNs 证书种类。如图 APNs 证书有开发（Development）和生产（Production）两种。
++ When creating new certificate, pay attention to selecting APNs certificate type. As shown in figure, APNs certificates have two types: Development and Production.
 	~~~
-	注：开发证书用于开发调试使用；生产证书既能用于开发调试，也可用于产品发布。此处我们选择生产证书为例。
+	Note: Development certificate is used for development and debugging; Production certificate can be used for both development debugging and product release. Here we take production certificate as example.
 	~~~	
 	![cert_type](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_2_certType.png)
 
-+ 点击 "Continue", 之后选择该证书准备绑定的 AppID。
++ Click "Continue", then select AppID that this certificate is ready to bind to.
 ![cert_to_app](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_3_certToApp.png)
 
-+ 再点 “Continue” 会让你上传 CSR 文件。（ CSR 文件会在下一步创建）
++ Click "Continue" again and you will be asked to upload CSR file. (CSR file will be created in next step)
 ![update_CSR](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_5_uploadCSR.png)
 
-+ 打开系统自带的 KeychainAccess 创建 Certificate Signing Request。如下图操作：
++ Open system built-in KeychainAccess to create Certificate Signing Request. Operate as shown in figure:
 ![open_keychain](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_6_openKeychain.png)
 
-+ 填写“用户邮箱”和“常用名称” ，并选择“存储到磁盘”，证书文件后缀为 .certSigningRequest 。
++ Fill in "User Email Address" and "Common Name", and select "Saved to disk". Certificate file suffix is .certSigningRequest.
 ![cert_info](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_7_certInfo.png)
 
-+ 回到浏览器中 CSR 上传页面，上传刚刚生成的后缀为 .certSigningRequest 的文件。
-+ 生成证书成功后，点击 “Download” 按钮把证书下载下来，是后缀为 .cer 的文件。
++ Return to browser CSR upload page, upload the file with suffix .certSigningRequest just generated.
++ After certificate is generated successfully, click "Download" button to download certificate, which is a file with suffix .cer.
 ![cert_ready](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_8_certReady.png)
 
-+ 双击证书后，会在 “KeychainAccess” 中打开，选择左侧“钥匙串”列表中“登录”，以及“种类”列表中“我的证书”，找到刚才下载的证书，并导出为 .p12 文件。如下图：
++ After double-clicking certificate, it will open in "KeychainAccess". Select "Login" in "Keychains" list on left, and "My Certificates" in "Category" list, find certificate just downloaded, and export as .p12 file. As shown in figure:
 ![export_p12](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_9_exportP12.png)
 ![save_p12](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/p12_10_saveAsP12.png)
 
-+ 在极光控制台上，进入你应用的应用设置中 iOS 的鉴权方式选择 “iOS 证书配置”，上传刚才导出的 .p12 证书。极光会在后台为你的应用进行鉴权。
-+ Apple 的生产推送证书允许用于开发环境的推送，勾选将生产证书用于开发环境，开发者可以仅上传生产证书，即可在官网推送平台处选择开发环境做推送，不用再生成和上传开发证书。
++ On JiGuang console, go to your application's application settings, select "iOS Certificate Configuration" for iOS authentication method, upload .p12 certificate just exported. JiGuang will authenticate your application in backend.
++ Apple's production push certificate is allowed to be used for development environment push. Check "Use production certificate for development environment", developers can only upload production certificate, and can select development environment on official website push platform for push, without needing to generate and upload development certificate again.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/iOS/assets/16569054715086.jpg)
 
 
 
-### 方式二：通过 APNs Auth Key 鉴权
+### Method 2: Authentication via APNs Auth Key
 
-+ 点击左侧列表 “Keys” 中的 “All”，看账户中是否已有 auth key，没有则点击 “+” 新建。
++ Click "All" in "Keys" on left list, check if there is already auth key in account, if not, click "+" to create new one.
 ![go_to_add_auth_key](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/authkey_1_addAuthKey.png)
 
-+ 填写该 key 的描述并选择服务，如下图。 （注：在开发和生产环境均可使用，且不会过期。）
++ Fill in description of this key and select service, as shown in figure. (Note: Can be used in both development and production environments, and will not expire.)
 ![create_auth_key](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/authkey_2_createAuthKey.png)
 
-+ 选择 Sandbox & Production
++ Select Sandbox & Production
 ![Sandbox & Production](https://img.jiguang.cn/docs/2025/jpush/client/iOS/assets/Sandbox&Production.png)
 
-+ 点击 “Continue” 让你确认信息，再点击 “confirm”，就可以下载该 key 了。（注意：记下 key id，而且只可以下载一次，请妥善保存。）
++ Click "Continue" to let you confirm information, then click "confirm", you can download this key. (Note: Record key id, and can only download once, please keep it properly.)
 ![download_auth_key](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/authkey_3_downloadAuthKey.png)
 
-+ 获取你之前创建过的应用的 Bundle ID
++ Get Bundle ID of application you created before
 ![get_bundle_id](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/authkey_4_getBundleId.png)
 
-+ 在开发者账户的 “Membership” 页面获取 Team ID
++ Get Team ID on "Membership" page of developer account
 ![get_team_id](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/authkey_5_getTeamId.png)
 
-+ 在极光控制台上，进入你应用的应用设置中 iOS 的鉴权方式选择 “Token Authentication配置”，上传 APNs Auth Key 文件，并填写你的 KEY ID，Team ID，和指定应用的 Bundle ID。极光会在后台为你的应用进行鉴权。
++ On JiGuang console, go to your application's application settings, select "Token Authentication Configuration" for iOS authentication method, upload APNs Auth Key file, and fill in your KEY ID, Team ID, and specified application's Bundle ID. JiGuang will authenticate your application in backend.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/iOS/assets/16569056089569.jpg)
 
 
-## Provisioning Profile 的创建
+## Creation of Provisioning Profile
 
-+ 创建 Provisioning Profile 的前提，已在 Apple Developer 网站创建待发布应用所使用的 Bundle ID 的 App ID，且为该 App ID 创建了 iOS Development 证书。
++ Prerequisite for creating Provisioning Profile is that App ID of Bundle ID used by application to be released has been created on Apple Developer website, and iOS Development certificate has been created for this App ID.
 
-+ 在 [苹果开发者账号的 Provisioning Profile ](https://developer.apple.com/account/ios/profile/)页面点击下图按钮，创建 Provisioning Profile
++ Click button in figure on [Provisioning Profile page of Apple developer account](https://developer.apple.com/account/ios/profile/) to create Provisioning Profile
 ![go_to_add_pp](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_1_addPP.png)
 
-+ 选择此 Provisioning Profile 的环境后点击 [Continue]：
++ Select environment of this Provisioning Profile and click [Continue]:
 ![select_type](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_2_selectType.png)
 
-+ 选择要创建 Provisioning Profile 的 App ID 后点击 [Continue]：
++ Select App ID to create Provisioning Profile for and click [Continue]:
 ![select_appid](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_3_selectAppId.png)
 
-+ 选择所属的开发者证书，（这里创建了多个开发者证书，建议只创建一个，方便管理）为了方便，选择了 [Select All]，再点击 [Continue] 进入下一步：
++ Select developer certificate it belongs to (multiple developer certificates created here, suggest creating only one for easier management). For convenience, selected [Select All], then click [Continue] to enter next step:
 ![select_cert](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_4_selectCert.png)
 
-+ 为该 Provisioning Profile 选择将要安装的设备（一般选择 [Select All]），点击 [Continue]:
++ Select devices to install this Provisioning Profile on (generally select [Select All]), click [Continue]:
 ![select_device](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_5_selectDevice.png)
 
-+ 给该 Provisioning Profile 填写 Profile Name，点击 [generate] 完成创建。
++ Fill in Profile Name for this Provisioning Profile, click [generate] to complete creation.
 ![pp_name](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_6_ppName.png)
 
-+ 填写完 Profile Name 后点击 [generate] 完成创建，之后点击 [DownLoad] 下载 Provisioning Profile
++ After filling in Profile Name, click [generate] to complete creation, then click [DownLoad] to download Provisioning Profile
 ![pp_download](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/pp_7_downloadPP.png)
 
-+ 双击下载下来的 Provisioning Profile，添加到 xcode。
++ Double-click downloaded Provisioning Profile to add to xcode.
 
-## XCode 的证书配置教程
+## XCode Certificate Configuration Tutorial
 
-参照 [iOS SDK 集成指南](ios_guide_new/)集成 JPush SDK 和上传了推送用到的 p12 证书后在编译运行前需要先配置一下证书，步骤如下：
+After integrating JPush SDK and uploading p12 certificate used for push by referring to [iOS SDK Integration Guide](ios_guide_new/), you need to configure certificate before compiling and running. Steps are as follows:
 
-+ 打开 xxx-info.plist 的 Bundle identifier 项把上传到 JPush 控制台的 bundle id 填写进去：
++ Open Bundle identifier item in xxx-info.plist and fill in bundle id uploaded to JPush console:
 ![settings_bundle](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/xcode_2_bundle.png)
 
-+ 点击项目，选择目标 TARGETS 后进入 Build Setting 界面，搜索 “Code signing”，按照下图配置
++ Click project, select target TARGETS and enter Build Setting interface, search for "Code signing", configure as shown in figure
 ![build_settings](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_cert/xcode_1_buildsettings_cs.png)
 
 

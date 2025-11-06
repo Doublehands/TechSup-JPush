@@ -1,69 +1,69 @@
-# 推送统计
+# Push Statistics
 
-本文旨在介绍推送统计的各个统计页面，方便用户快速查询统计数据。
+This document aims to introduce各statistical pages of push statistics, convenient for users to quickly query statistical data.
 
-## 推送AI分析
-> 特别说明：如果您是VIP客户，可[联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)申请体验[AI智能分析](https://docs.jiguang.cn/jpush/console/stat/push_stat)功能，帮助您深入理解您的推送数据现状，并为您提供有价值的见解和建议！
+## Push AI Analysis
+> Special note: If you are VIP customer, can [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) to apply for [AI Smart Analysis](https://docs.jiguang.cn/jpush/console/stat/push_stat) function experience. Helps you deeply understand your push data current situation and provides valuable insights and suggestions!
 
 ![](https://img.jiguang.cn/docs/2025/jpush/console/stat/assets/AI01.png)
 ![](https://img.jiguang.cn/docs/2025/jpush/console/stat/assets/AI02.png)
 
-## 数据概况
-进入【极光推送】-【概况】页面，可以查看该应用的实时数据、昨日概况、转化趋势和折损原因分析。
-### 实时数据
-实时数据以小时为纬度展示当天的推送总体情况，可以分别点击有效目标数、发送数量、送达数量、展示数量和点击数量查看对应的趋势图。
+## Data Overview
+Enter【JiGuang Push】-【Overview】page, can view this application's real-time data, yesterday's overview, conversion trends and loss reason analysis.
+### Real-time Data
+Real-time data displays overall push situation for current day in hourly dimension. Can click valid target count, send quantity, delivery quantity, display quantity and click quantity respectively to view corresponding trend charts.
 
->- 有效目标数：将推送任务所选定的目标人群，经过有效性筛选后的目标设备数量。
->- 发送数量：有效目标设备中，极光服务器实际成功创建了发送任务的设备数量。
->- 送达数量：通过极光通道、厂商通道下发，设备终端实际收到通知消息的回执数量，5天之后的送达数量不被计算在内，厂商送达参考 [厂商通道回执配置指南](/jpush/client/Android/android_callback)。
->- 展示数量：通知消息送达设备终端后，在设备终端成功展示的回执数量，5天之后的展示数量不被计算在内。
->- 点击数量：通知消息成功展示后，点击通知消息的用户回执数量，5天之后的点击数量不被计算在内。
+>- Valid Target Count: Target device count after validity filtering of target population selected by push task.
+>- Send Quantity: Among valid target devices, device count for which JiGuang server actually successfully created sending task.
+>- Delivery Quantity: Number of receipts for notification messages actually received by device terminals delivered through JiGuang channel and vendor channels. Delivery quantity after 5 days not counted. For vendor delivery refer to [Vendor Channel Receipt Configuration Guide](/jpush/client/Android/android_callback).
+>- Display Quantity: Number of receipts for notification messages successfully displayed on device terminals after notification messages delivered to device terminals. Display quantity after 5 days not counted.
+>- Click Quantity: Number of user receipts clicking notification messages after notification messages successfully displayed. Click quantity after 5 days not counted.
 
-### 昨日概况
-昨日概况展示推送转化漏斗和通知权限状态分布，方便用户了解昨日推送总体的转化。
+### Yesterday's Overview
+Yesterday's overview displays push conversion funnel and notification permission status distribution, convenient for users to understand yesterday's overall push conversion.
 
-### 转化趋势
-转化趋势可以查看选定周期内的送达率、展示率、点击率的趋势图，方便用户根据数据做运营推送调整。
->- 送达率：该时间段内产生的发送任务，送达总量/发送总量。
->- 展示率：该时间段内产生的发送任务，展示总量/送达总量。
->- 点击率：该时间段内产生的发送任务，点击总量/送达总量。
+### Conversion Trends
+Conversion trends can view trend charts of delivery rate, display rate, click rate within selected period, convenient for users to make operational push adjustments based on data.
+>- Delivery Rate: For sending tasks generated in this time period, total deliveries/total sends.
+>- Display Rate: For sending tasks generated in this time period, total displays/total deliveries.
+>- Click Rate: For sending tasks generated in this time period, total clicks/total deliveries.
 
-### 折损原因分析
-折损原因可以分平台查看各个阶段的折损的具体原因，帮助用户快速定位原因，及时调整推送参数和推送目标等，提高转化率。<br />
+### Loss Reason Analysis
+Loss reasons can view specific reasons for losses at each stage by platform, helps users quickly locate reasons, timely adjust push parameters and push targets etc., improve conversion rate.<br />
 
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16425802904877.jpg)
 
-## 消息推送统计
-进入【消息推送】-【统计分析】-【推送统计】-【消息推送统计】页面，可以查看选定周期内的推送趋势。
+## Message Push Statistics
+Enter【Message Push】-【Statistical Analysis】-【Push Statistics】-【Message Push Statistics】page, can view push trends within selected period.
 
-> 点击“?”可以查看详细数据说明。
+> Click "?" to view detailed data description.
 
 <br />![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16425803349763.jpg)
 
-## 推送用户统计
-进入【消息推送】-【统计分析】-【推送统计】-【推送用户统计】页面，可以查看选定周期内的推送用户的趋势和详细数据。
->- 推送新增用户：新注册的 jpush sdk 用户。
->- 在线用户：Jpush SDK 与 jpush server 建立网络连接成功的用户（不区分前台后）。
->- 活跃用户：应用在设备前台运行过的用户。
->- 关闭通知用户：关闭本应用通知权限的用户。
->- 卸载用户：极光监测到卸载本应用的用户，无法区分渠道和 APP 版本。
+## Push User Statistics
+Enter【Message Push】-【Statistical Analysis】-【Push Statistics】-【Push User Statistics】page, can view trends and detailed data of push users within selected period.
+>- Push New Users: Newly registered jpush sdk users.
+>- Online Users: Users who successfully established network connection between Jpush SDK and jpush server (regardless of foreground/background).
+>- Active Users: Users who had application running in foreground on device.
+>- Notification Closed Users: Users who closed notification permission for this application.
+>- Uninstall Users: Users detected by JiGuang to have uninstalled this application. Cannot distinguish channels and APP versions.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16425803461146.jpg)
 
-## 通知权限统计
-进入【消息推送】-【统计分析】-【推送统计】-【通知权限统计】页面，可以查看选定周期内的通知启用趋势和详细数据。
->- 通知开启：本应用通知权限状态为开启的用户总数。
->- 通知关闭：本应用通知权限状态为关闭的用户总数。
->- 新增开启：新开启本应用通知权限的用户。
->- 新增关闭：新关闭本应用通知权限的用户。
+## Notification Permission Statistics
+Enter【Message Push】-【Statistical Analysis】-【Push Statistics】-【Notification Permission Statistics】page, can view notification enable trends and detailed data within selected period.
+>- Notification Enabled: Total number of users whose notification permission status for this application is enabled.
+>- Notification Disabled: Total number of users whose notification permission status for this application is disabled.
+>- Newly Enabled: Users who newly enabled notification permission for this application.
+>- Newly Disabled: Users who newly disabled notification permission for this application.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16425803556286.jpg)
 
-## API 调用统计
-进入【消息推送】-【统计分析】-【推送统计】-【API 调用统计】页面，可以查看选定周期内的 API 调用趋势和详细数据。
-> - API 调用次数：统计时长内调用 Push API 的总次数。
-> - API 次数不同于消息数，一次广播推送与一次别名推送均为1次 API 调用。
+## API Call Statistics
+Enter【Message Push】-【Statistical Analysis】-【Push Statistics】-【API Call Statistics】page, can view API call trends and detailed data within selected period.
+> - API Call Count: Total number of times calling Push API within statistical duration.
+> - API count different from message count. One broadcast push and one alias push both count as 1 API call.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16425803674541.jpg)
 

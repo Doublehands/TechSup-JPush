@@ -1,14 +1,14 @@
-# 周报设置
+# Weekly Report Settings
 
-## 说明
-启用周报后，完成验证的接受者邮箱在每周一都可以收到极光推送周报。
+## Description
+After enabling weekly report, verified recipient emails can receive JiGuang Push weekly report every Monday.
 
-## 设置
-进入【极光控制台】-【消息推送】-【推送设置】-【周报设置】页面，点击“启用周报”，添加邮箱并完成激活后，即可订阅该应用推送周报。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16433642795399.jpg)
+## Settings
+Enter【JiGuang Console】-【Message Push】-【Push Settings】-【Weekly Report Settings】page, click "Enable Weekly Report", add email and complete activation, can subscribe to this application push weekly report.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16433642795399.jpg)
 
-## 查询发送记录
-周报邮件发送记录，可以进入【极光控制台】-【消息推送】-【数据统计】-【周报汇总】页面查询<br />
-> 特别说明：如果您是VIP客户，还可以[联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)申请体验[AI智能分析](https://docs.jiguang.cn/jpush/console/stat/push_stat)功能，届时您的周报邮件中会有AI智能分析数据情况哦！
+## Query Sending Records
+Weekly report email sending records can be queried by entering【JiGuang Console】-【Message Push】-【Data Statistics】-【Weekly Report Summary】page<br />
+> Special note: If you are VIP customer, you can also [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) to apply for [AI Smart Analysis](https://docs.jiguang.cn/jpush/console/stat/push_stat) function experience. Your weekly report emails will include AI smart analysis data!
 
 ![](https://img.jiguang.cn/docs/2025/jpush/console/push_setting/assets/email_his.png)
 

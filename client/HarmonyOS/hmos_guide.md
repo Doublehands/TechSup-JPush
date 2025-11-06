@@ -1,52 +1,52 @@
-# HarmonyOS SDK 集成指南
+# HarmonyOS SDK Integration Guide
 
-## 使用提示
+## Usage Tips
 
-本文是 JPush HarmonyOS SDK 标准的集成指南文档。用以指导 SDK 的使用方法，默认读者已经熟悉 DevEco Studio 的基本使用方法，以及具有一定的 HarmonyOS 编程知识基础。
+This document is a standard integration guide for JPush HarmonyOS SDK. Used to guide SDK usage methods, assumes readers are already familiar with basic usage of DevEco Studio, and have certain HarmonyOS programming knowledge foundation.
 
-本篇指南匹配的 JPush HarmonyOS SDK 版本为：1.1.0 及以后版本。
+This guide matches JPush HarmonyOS SDK version: 1.1.0 and later versions.
 
-- 目前支持 HarmonyOS API 12 及其以上版本。
+- Currently supports HarmonyOS API 12 and above versions.
 
-- 极光推送 [文档网站](http://docs.jiguang.cn/) 上，有极光推送相关的所有指南、API、教程等全部的文档。包括本文档的更新版本，都会及时地发布到该网站上。
+- On JiGuang Push [Documentation Website](http://docs.jiguang.cn/), there are all guides, APIs, tutorials and all documents related to JiGuang Push. Including updated versions of this document, all will be timely published to this website.
 
-## 产品功能说明
+## Product Function Description
 
-极光推送（JPush）是一个端到端的推送服务，使得服务器端消息能够及时地推送到终端用户手机上，让开发者积极地保持与用户的连接，从而提高用户活跃度、提高应用的留存率。极光推送客户端支持 Android，iOS，HarmonyOS，QuickApp 多个平台。
+JiGuang Push (JPush) is an end-to-end push service that enables server-side messages to be timely pushed to end-user mobile phones, allowing developers to actively maintain connection with users, thereby improving user activity and application retention rate. JiGuang Push client supports multiple platforms including Android, iOS, HarmonyOS, QuickApp.
 
-本 HarmonyOS SDK 方便开发者基于 JPush 来快捷地为 HarmonyOS App 增加推送功能。
+This HarmonyOS SDK facilitates developers to quickly add push functionality to HarmonyOS Apps based on JPush.
 
-### 主要功能
+### Main Functions
 
-- 保持与服务器的长连接，以便消息能够即时推送到达客户端
-- 接收通知，并向开发者 App 传递相关信息
+- Maintain long connection with server so messages can instantly reach client
+- Receive notifications and pass related information to developer App
 
-### 主要特点
+### Main Features
 
-- 客户端维持连接占用资源少、耗电低
-- SDK 丰富的接口，可定制通知栏提示样式
-- 服务器大容量、稳定
+- Client maintains connection with low resource consumption and power consumption
+- SDK rich interfaces, can customize notification bar prompt style
+- Server large capacity, stable
 
 
-## 集成方式
+## Integration Method
 
-### 自动集成
+### Automatic Integration
 
-#### har 依赖
+#### har Dependency
 
-**说明**：在 entry 模块下的 oh-package.json5 文件添加
+**Note**: Add in oh-package.json5 file under entry module
 ```
 "dependencies": {
-    "@jg/push": "x.x.x"//填写对应版本号，如："@jg/push": "1.3.0"
+    "@jg/push": "x.x.x"//Fill in corresponding version number, such as: "@jg/push": "1.3.0"
 }
 ```
-**说明2**：现在har为字节码，需升级ide到5.0.3.500以上，并在工程级（最外层）build-profile.json5，配置"useNormalizedOHMUrl": true
+**Note 2**: Now har is bytecode, need to upgrade ide to 5.0.3.500 or above, and configure "useNormalizedOHMUrl": true in project-level (outermost) build-profile.json5
 ```
     "products": [
       {
         "buildOption": {
           "strictMode": {
-            "useNormalizedOHMUrl": true//打开
+            "useNormalizedOHMUrl": true//Turn on
           }
         },
         "name": "default",
@@ -57,37 +57,37 @@
       }
     ]
 ```
-### 手动集成
-集成压缩包下载链接：[前往下载](/jpush/resources)，集成压缩包内容
+### Manual Integration
+Integration package download link: [Go to Download](/jpush/resources), Integration package contents
 
-#### jpush-hmos-x.x.x-release.zip 集成压缩包内容
+#### jpush-hmos-x.x.x-release.zip Integration Package Contents
 
 - jpush-hmos-x.x.x-release.har
-  - 极光开发者服务的核心包。
+  - Core package of JiGuang developer service.
   
 - doc
-  - 文档
+  - Documentation
 - entry
-  - 是一个 hmos demo 项目代码，通过这个演示了 JPush SDK 的基本用法，可以用来做参考。
+  - Is a hmos demo project code, demonstrates basic usage of JPush SDK, can be used as reference.
 
-#### har 文件集成
+#### har File Integration
 
-- 解压缩 jpush-hmos-x.x.x-release.zip 集成压缩包。
-- 复制 jpush-hmos-x.x.x-release.har 到你的工程的 entry/hars/ 目录下。(hars这个目录可以自定义)
+- Unzip jpush-hmos-x.x.x-release.zip integration package.
+- Copy jpush-hmos-x.x.x-release.har to your project's entry/hars/ directory. (hars directory can be customized)
 
-**说明**：关联jpush-hmos-x.x.x-release.har，如，你复制 har 到 entry/hars/ 目录下，那么在 entry 模块下的 oh-package.json5 文件添加
+**Note**: Associate jpush-hmos-x.x.x-release.har, for example, if you copy har to entry/hars/ directory, then add in oh-package.json5 file under entry module
 ```
 "dependencies": {
-    "jg_harmony_har": "./hars/jpush-hmos-x.x.x-release.har" //这里的路径是你存放jpush-hmos-x.x.x-release.har的位置
+    "jg_harmony_har": "./hars/jpush-hmos-x.x.x-release.har" //Path here is where you store jpush-hmos-x.x.x-release.har
 }
 ```
-**说明2**：现在har为字节码，需升级ide到5.0.3.500以上，并在工程级（最外层）build-profile.json5，配置"useNormalizedOHMUrl": true
+**Note 2**: Now har is bytecode, need to upgrade ide to 5.0.3.500 or above, and configure "useNormalizedOHMUrl": true in project-level (outermost) build-profile.json5
 ```
     "products": [
       {
         "buildOption": {
           "strictMode": {
-            "useNormalizedOHMUrl": true//打开
+            "useNormalizedOHMUrl": true//Turn on
           }
         },
         "name": "default",
@@ -99,109 +99,109 @@
     ]
 ```
 
-### 配置 hmos平台信息
+### Configure hmos Platform Information
 
-想要推送功能，需要配置 HarmonyOS 平台信息
+To use push functionality, need to configure HarmonyOS platform information
 
-主要步骤为：
+Main steps are:
 
-- 在 hmos 平台获取到项目下所在应用对应的 client_id（注意不是项目的client_id）
+- Obtain client_id corresponding to application under project on hmos platform (note not project's client_id)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/clientid_app.png)
-  > 特别注意，鸿蒙应用创建完成后，您一定要记得配置应用「SHA256证书/公钥指纹」：点击“SHA256证书/公钥指纹”后的“添加公钥指纹（HarmonyOS API 9及以上）”，按照如下文描述[「配置签署」](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#集成方式)。<br>
+  > Special attention, after HarmonyOS application is created, you must remember to configure application "SHA256 Certificate/Public Key Fingerprint": click "Add Public Key Fingerprint (HarmonyOS API 9 and above)" after "SHA256 Certificate/Public Key Fingerprint", according to following description ["Configure Signing"](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#integration-method).<br>
 
-- 在hmos平台开通推送服务
-- 在本地工程配置应用 client_id
-  > 说明：
+- Enable push service on hmos platform
+- Configure application client_id in local project
+  > Note:
   >
-  > 本地工程配置应用 client_id，需在 entry 模块下的 module.json5 文件添加
+  > To configure application client_id in local project, add in module.json5 file under entry module
   ```
   "module": {
       "metadata": [
           {
               "name": "client_id",
-              "value": "你的id"
+              "value": "your id"
           }
       ]
   }
   ```
-- 配置签署
-  > 步骤1：准备签署文件
+- Configure Signing
+  > Step 1: Prepare signing file
   >
   > https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-publish-app-0000001053223745-V5#section793484619307
 
-  > 步骤2：申请发布证书
+  > Step 2: Apply for release certificate
   >
   > https://developer.huawei.com/consumer/cn/doc/app/agc-help-add-releasecert-0000001946273961
 
-  > 步骤3：申请发布Profile，Profile格式为.p7b
+  > Step 3: Apply for release Profile, Profile format is .p7b
   > 
   > https://developer.huawei.com/consumer/cn/doc/app/agc-help-add-releaseprofile-0000001914714796
 
-  > 步骤4：在本地工程配置签署,如图
+  > Step 4: Configure signing in local project, as shown in figure
   > 
   ![](https://img.jiguang.cn/docs/2024/jpush/quickstart/assets/quickstart_hmos.png)
 
 
-### 配置极光平台信息
+### Configure JiGuang Platform Information
 
-上述步骤完成后，还需要配置极光平台信息
+After completing above steps, also need to configure JiGuang platform information
 
-主要步骤为：
+Main steps are:
 
-- 在极光平台创建应用，并确保如下两个信息：包名和 appKey，与极光平台一致。
-> 说明1：
+- Create application on JiGuang platform, and ensure following two pieces of information: package name and appKey, consistent with JiGuang platform.
+> Note 1:
 >
-> 在本地工程配置包名，方式：在 AppScope 工程下的 app.json5 文件添加
+> To configure package name in local project, method: add in app.json5 file under AppScope project
 ```
 {
   "app": {
-    "bundleName": "你的包名",
+    "bundleName": "your package name",
   }
 }
 ```
-> 说明2：
+> Note 2:
 >
-> 在本地工程配置极光appKey（极光控制台创建应用后自动生成的应用标识），代码配置 如：
+> Configure JiGuang appKey in local project (application identifier automatically generated after creating application on JiGuang console), code configuration example:
 ```
 export default class MyAbilityStage extends AbilityStage {
   onCreate() {
-    JPushInterface.setAppKey("你的appKey")   //在init之前调用
+    JPushInterface.setAppKey("your appKey")   //Call before init
   }
 }
 ```
-> 说明3：
+> Note 3:
 >
-> 在本地工程配置接收回调信息， 代码配置 如：
+> Configure receiving callback information in local project, code configuration example:
 ```
 export default class MyAbilityStage extends AbilityStage {
   onCreate() {
-    JPushInterface.setCallBackMsg(继承CallBackMsg的实体类)  //接收回调信息，在init之前调用
+    JPushInterface.setCallBackMsg(entity class inheriting CallBackMsg)  //Receive callback information, call before init
   }
 }
 ```
 
 
-### 配置通知跳转页
+### Configure Notification Jump Page
 
-通知支持跳转到指定页面
+Notification supports jumping to specified page
 
-通过uris来匹配页面：
+Match page through uris:
 
-- uris，通过uri来匹配页面，推送时 url=你的scheme://你的host:你的port/你的path
-- 注意：uris方式，actions 一定要配置为空字符串
+- uris, match page through uri, when pushing url=your scheme://your host:your port/your path
+- Note: For uris method, actions must be configured as empty string
 
 ```
       {
         "exported": true,
         "skills": [
           {
-            "actions": [""], //actions一定要配置为空字符串
+            "actions": [""], //actions must be configured as empty string
             "uris": [
               {
-                "scheme": "你的scheme",
-                "host": "你的host",
-                "port": "你的port",
-                "path": "你的path"
+                "scheme": "your scheme",
+                "host": "your host",
+                "port": "your port",
+                "path": "your path"
               }
             ]
           }
@@ -209,27 +209,27 @@ export default class MyAbilityStage extends AbilityStage {
       }
 ```
 
-通过actions来匹配页面：
-- actions 通过actions来匹配页面，actions填入你的对应值，推送时actions=你的actions
+Match page through actions:
+- actions Match page through actions, fill in actions with your corresponding value, when pushing actions=your actions
 
 ```
       {
         "exported": true,
         "skills": [
           {
-            "actions": ["你的actions"], 
+            "actions": ["your actions"], 
           }
         ]
       }
 ```
 
-### 申请打开通知开关
+### Apply to Open Notification Switch
 
-如果没有打开通知开关，将收不到通知
+If notification switch is not opened, will not receive notifications
 
-主要步骤为：
+Main steps are:
 
-- 在首页申请
+- Apply on homepage
 
 ```
 export default class EntryAbility extends UIAbility {
@@ -243,13 +243,13 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-### 配置自定义信息
+### Configure Custom Information
 
-如果需要处理通过鸿蒙通道下发的自定义消息，需按以下步骤配置：
+If need to handle custom messages delivered through HarmonyOS channel, configure as follows:
 
-#### 步骤一
+#### Step 1
 
-- 在项目模块级目录的 src/main/resources/base/profile/ 下创建 PushMessage.json 文件，文件内容如下：
+- Create PushMessage.json file in src/main/resources/base/profile/ under project module-level directory, file content as follows:
 
 ```
 {
@@ -260,11 +260,11 @@ export default class EntryAbility extends UIAbility {
 
 ```
 
-- path：固定值为 pushmessage/t_push_message，表示数据库和表名称。
-- type：固定值为 rdb，表示关系型数据库。
-- scope：表示数据库的范围，可填 application（应用级）或module（hap模块级）。
+- path: Fixed value is pushmessage/t_push_message, represents database and table name.
+- type: Fixed value is rdb, represents relational database.
+- scope: Represents database range, can fill application (application-level) or module (hap module-level).
 
-- 并且，在项目模块级目录的 src/main/module.json5 文件添加 proxyData 如下配置：
+- And, add proxyData configuration in src/main/module.json5 file under project module-level directory as follows:
 
 ```
 {
@@ -281,14 +281,14 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-- uri：固定格式为 datashareproxy://{bundleName}/PushMessage，请将{bundleName}替换为您应用的bundleName，PushMessage为固定名称，请勿随意更改。
-- requiredWritePermission：固定值为 ohos.permission.WRITE_PRIVACY_PUSH_DATA，推送服务需要使用该权限往数据库里写入BACKGROUND消息数据。
-- metadata：扩展配置，name固定值为dataProperties，resource固定格式为$profile:文件名称，文件名称固定为PushMessage。
+- uri: Fixed format is datashareproxy://{bundleName}/PushMessage, please replace {bundleName} with your application's bundleName, PushMessage is fixed name, do not change arbitrarily.
+- requiredWritePermission: Fixed value is ohos.permission.WRITE_PRIVACY_PUSH_DATA, push service needs this permission to write BACKGROUND message data to database.
+- metadata: Extended configuration, name fixed value is dataProperties, resource fixed format is $profile:filename, filename fixed is PushMessage.
 
-#### 步骤二
+#### Step 2
 
-- 在您项目的ability（下以PushMessageAbility为例）内导入push模块，
-- 注意，您仅能使用UIAbility接收BACKGROUND消息。
+- Import push module in your project's ability (using PushMessageAbility as example below),
+- Note, you can only use UIAbility to receive BACKGROUND messages.
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -299,10 +299,10 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const TAG: string = 'JPUSH-JLog-PushMessageAbility'
 export default class PushMessageAbility extends UIAbility {
   onCreate(): void {
-    try { // receiveMessage中的参数固定为BACKGROUND-------后台自定义信息接收
+    try { // Parameter in receiveMessage fixed as BACKGROUND-------Background custom message reception
       pushService.receiveMessage('BACKGROUND', this, async (data: pushCommon.PushPayload) => {
         let jg = await JPushInterface.customMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true means already processed
           return
         }
       });
@@ -312,8 +312,7 @@ export default class PushMessageAbility extends UIAbility {
 }
 ```
 
-- 并且，在项目工程的
-  src/main/module.json5文件的abilities模块中配置skills中actions内容为action.ohos.push.listener（有且只能有一个ability定义该action，若同时添加uris参数，则uris内容需为空）。
+- And, configure actions content in skills in abilities module in src/main/module.json5 file of project as action.ohos.push.listener (only one ability can define this action, if uris parameter is added simultaneously, uris content needs to be empty).
 
 ```
 "abilities": [
@@ -335,18 +334,16 @@ export default class PushMessageAbility extends UIAbility {
 
 ```
 
-### 配置通知扩展消息
+### Configure Notification Extension Message
 
-如果有通知扩展消息需求，需以下配置
+If have notification extension message requirement, need following configuration
 
-主要步骤为：
+Main steps are:
 
-#### 步骤一
+#### Step 1
 
-- 进程不存在会走这个流程（通知扩展进程），您在该进程中自行完成语音播报业务处理，并返回特定的消息内容（例如title、body等）覆盖当前消息内容后，Push
-  Kit将弹出通知提醒。
-- 在您的工程内创建一个ExtensionAbility类型的组件并且继承RemoteNotificationExtensionAbility，完成onReceiveMessage()
-  方法的覆写，调用JPushInterface.receiveExtraDataMessage方法获取数据，代码示例如下：
+- When process does not exist will go through this flow (notification extension process), you complete voice broadcast business processing in this process, and return specific message content (such as title, body, etc.) to override current message content, then Push Kit will pop up notification reminder.
+- Create an ExtensionAbility type component in your project and inherit RemoteNotificationExtensionAbility, complete override of onReceiveMessage() method, call JPushInterface.receiveExtraDataMessage method to get data, code example as follows:
 
 ```
 import { pushCommon, RemoteNotificationExtensionAbility } from '@kit.PushKit';
@@ -361,7 +358,7 @@ export default class RemoteNotificationExtAbility extends RemoteNotificationExte
       JSON.stringify(remoteNotificationInfo));
     let jMessageExtra = await JPushInterface.receiveExtraDataMessage(this, remoteNotificationInfo);
     hilog.info(0x0000, TAG, 'onReceiveMessage jMessageExtra:' + JSON.stringify(jMessageExtra));
-    return {}//如果要修改通知可以反回有数据通知
+    return {}//If want to modify notification can return notification with data
   }
 
   onDestroy(): void {
@@ -373,7 +370,7 @@ export default class RemoteNotificationExtAbility extends RemoteNotificationExte
 
 -
 
-并且，在项目工程的src/main/module.json5文件的extensionAbilities模块中配置RemoteNotificationExtAbility的type和actions信息（有且仅有一个ExtensionAbility，配置如下，若同时添加uris参数，则uris内容需为空）：
+And, configure RemoteNotificationExtAbility's type and actions information in extensionAbilities module in src/main/module.json5 file of project (only one ExtensionAbility, configure as follows, if uris parameter is added simultaneously, uris content needs to be empty):
 
 ```
 "extensionAbilities": [
@@ -393,13 +390,13 @@ export default class RemoteNotificationExtAbility extends RemoteNotificationExte
 
 ```
 
-- type：固定值为remoteNotification，表示通知扩展的ExtensionAbility类型。
-- actions：固定值为action.hms.push.extension.remotenotification，用于接收通知扩展消息。
+- type: Fixed value is remoteNotification, represents ExtensionAbility type of notification extension.
+- actions: Fixed value is action.hms.push.extension.remotenotification, used to receive notification extension messages.
 
-#### 步骤二
+#### Step 2
 
-- 进程存在时会走这个流程，若您的应用进程存在，无论应用在前台或者在后台均不弹出通知提醒
-- 您可以通过receiveMessage()方法实时获取通知扩展消息数据，示例代码如下：
+- When process exists will go through this flow, if your application process exists, whether application is in foreground or background will not pop up notification reminder
+- You can get notification extension message data in real-time through receiveMessage() method, example code as follows:
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -410,10 +407,10 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const TAG: string = 'JPUSH-JLog-PushMessageAbility'
 export default class PushMessageAbility extends UIAbility {
   onCreate(): void {
-    try { // receiveMessage中的参数固定为IM-------拓展通知接收
+    try { // Parameter in receiveMessage fixed as IM-------Extension notification reception
       pushService.receiveMessage('IM', this, async (data) => {
         let jg = await JPushInterface.extraMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true means already processed
           return
         }
       });
@@ -424,8 +421,7 @@ export default class PushMessageAbility extends UIAbility {
 
 ```
 
-- 并且在项目模块的src/main/module.json5中的skills里配置actions内容为
-  action.ohos.push.listener（有且只能有一个ability定义该action，若同时添加uris参数，则uris内容需为空）：
+- And configure actions content in skills in src/main/module.json5 of project module as action.ohos.push.listener (only one ability can define this action, if uris parameter is added simultaneously, uris content needs to be empty):
 
 ```
 "abilities": [
@@ -447,15 +443,15 @@ export default class PushMessageAbility extends UIAbility {
 
 ```
 
-### 配置推送VoIP呼叫消息
+### Configure Push VoIP Call Message
 
-如果有推送VoIP呼叫消息需求，需以下配置
+If have push VoIP call message requirement, need following configuration
 
-主要步骤为：
+Main steps are:
 
-#### 步骤一
+#### Step 1
 
-- 在您的工程内创建一个UIAbility类型的组件，如PushMessageAbility.ets（在项目工程的src/main/ets/entryability目录下），负责处理VoIP呼叫消息接收，代码示例如下：
+- Create a UIAbility type component in your project, such as PushMessageAbility.ets (in src/main/ets/entryability directory of project), responsible for handling VoIP call message reception, code example as follows:
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -469,7 +465,7 @@ export default class PushMessageAbility extends UIAbility {
     try {
       pushService.receiveMessage('VoIP', this, async (data) => {
         let jg = await JPushInterface.voIPMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true means already processed
           return
         }
       });
@@ -482,7 +478,7 @@ export default class PushMessageAbility extends UIAbility {
 
 -
 
-并且，在项目工程的 src/main/module.json5 文件的 abilities 模块中配置PushMessageAbility的actions信息。
+And, configure PushMessageAbility's actions information in abilities module in src/main/module.json5 file of project.
 
 ```
 "abilities": [ 
@@ -503,19 +499,19 @@ export default class PushMessageAbility extends UIAbility {
 ]
 ```
 
-- actions：内容为action.ohos.push.listener，有且只能有一个ability定义该action，若同时添加uris参数，则uris内容需为空。
+- actions: Content is action.ohos.push.listener, only one ability can define this action, if uris parameter is added simultaneously, uris content needs to be empty.
 
 
 
-### 配置「前台不展示功能」
+### Configure "Foreground No Display Function"
 
-如果有「前台不展示」功能需求，需以下配置
+If have "Foreground No Display" function requirement, need following configuration
 
-主要步骤为：
+Main steps are:
 
-#### 步骤一
+#### Step 1
 
-- 在您的工程内创建一个UIAbility类型的组件，如PushMessageAbility.ets（在项目工程的src/main/ets/entryability目录下），负责处理VoIP呼叫消息接收，代码示例如下：
+- Create a UIAbility type component in your project, such as PushMessageAbility.ets (in src/main/ets/entryability directory of project), responsible for handling VoIP call message reception, code example as follows:
 
 ```
 import { UIAbility } from '@kit.AbilityKit';
@@ -529,7 +525,7 @@ export default class PushMessageAbility extends UIAbility {
     try {
       pushService.receiveMessage('DEFAULT', this, async (data: pushCommon.PushPayload) => {
         let jg = await JPushInterface.defaultMessageBackgroundData(data)
-        if (jg) { //如果是true为已经处理
+        if (jg) { //If true means already processed
           return
         }
       });
@@ -542,7 +538,7 @@ export default class PushMessageAbility extends UIAbility {
 
 -
 
-并且，在项目工程的 src/main/module.json5 文件的 abilities 模块中配置PushMessageAbility的actions信息。
+And, configure PushMessageAbility's actions information in abilities module in src/main/module.json5 file of project.
 
 ```
 "abilities": [ 
@@ -563,22 +559,22 @@ export default class PushMessageAbility extends UIAbility {
 ]
 ```
 
-- actions：内容为action.ohos.push.listener，有且只能有一个ability定义该action，若同时添加uris参数，则uris内容需为空。
+- actions: Content is action.ohos.push.listener, only one ability can define this action, if uris parameter is added simultaneously, uris content needs to be empty.
 
 
 
-### 启用推送业务功能
+### Enable Push Business Function
 
-主要步骤为：
+Main steps are:
 
-- 在 init 之前要先设置 appKey
-- 在 init 之前要先设置接收回调信息类
+- Must set appKey before init
+- Must set receiving callback information class before init
 
 ```
 export default class MyAbilityStage extends AbilityStage {
   onCreate() {
-    JPushInterface.setCallBackMsg(继承CallBackMsg的实体类)//接收回调信息//在init之前调用
-    JPushInterface.setAppKey("你的appKey")//在init之前调用
+    JPushInterface.setCallBackMsg(entity class inheriting CallBackMsg)//Receive callback information//Call before init
+    JPushInterface.setAppKey("your appKey")//Call before init
     JPushInterface.init(this.context.getApplicationContext())
   }
 }
@@ -586,18 +582,18 @@ export default class MyAbilityStage extends AbilityStage {
 
 
 
-### 配置权限
+### Configure Permissions
 
-- 必选权限，为了更精准推送，申请结束后再调用 init 启用推送业务功能接口。
-- 从 v1.1.1 版本开始，开发者不需要手动配置，SDK已经内置。
+- Required permissions, for more accurate push, call init enable push business function interface after application is complete.
+- Starting from v1.1.1 version, developers do not need to configure manually, SDK has built-in.
 
-主要步骤为：
+Main steps are:
 
-- 配置文件权限声明
-- 向用户申请授权，申请结束后再调用 init 启用推送业务功能接口
-> 说明1：
+- Configuration file permission declaration
+- Apply to user for authorization, call init enable push business function interface after application is complete
+> Note 1:
 >
-> 配置文件权限声明， 在 entry 模块下的 src/main/module.json5 文件添加
+> Configuration file permission declaration, add in src/main/module.json5 file under entry module
 ```
 {
   "module": {
@@ -607,7 +603,7 @@ export default class MyAbilityStage extends AbilityStage {
         "reason": "$string:reason",
         "usedScene": {
           "abilities": [
-            "EntryAbility" //一般要用首页
+            "EntryAbility" //Generally need to use homepage
           ],
           "when": "always"
         }
@@ -616,9 +612,9 @@ export default class MyAbilityStage extends AbilityStage {
   }
 }
 ```
-> 说明2：
+> Note 2:
 >
-> 向用户申请授权，在首页 EntryAbility 中申请，然后再启用推送业务功能，如：
+> Apply to user for authorization, apply in homepage EntryAbility, then enable push business function, example:
 ```
 const permissions: Array<Permissions> = ['ohos.permission.APP_TRACKING_CONSENT'];
 export default class EntryAbility extends UIAbility {
@@ -626,46 +622,46 @@ export default class EntryAbility extends UIAbility {
     let context:Context = this.context;
     let atManager:abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
     atManager.requestPermissionsFromUser(context, permissions).then((data: PermissionRequestResult) => {
-      // 授权成功 //然后启用推送业务功能
+      // Authorization successful //Then enable push business function
       JPushInterface.init(this.context.getApplicationContext())
     }).catch((err: BusinessError) => {
-      //然后启用推送业务功能
+      //Then enable push business function
       JPushInterface.init(this.context.getApplicationContext())
     })
 }
 ```
 
 
-## 进阶功能
+## Advanced Features
 
-### 获取 Registration ID 建议
+### Get Registration ID Suggestion
 
-由于极光推送所有形式的推送最后都会转化为对 Registration ID 推送，因此排查客户问题的时候需要提供 Registration ID。为了方便线上客户准确提供信息，减少沟通成本，我们建议您完成 SDK 集成后，在 App 的【关于】、【意见反馈】、【我的】等比较不常用的 UI 中展示客户的 Registration ID 。
+Since all forms of JiGuang Push will eventually be converted to push to Registration ID, Registration ID needs to be provided when troubleshooting customer issues. To facilitate online customers to provide information accurately and reduce communication costs, we suggest that after completing SDK integration, display customer's Registration ID in relatively less frequently used UI such as【About】,【Feedback】,【My】in App.
 
-示例代码：
+Example code:
 
 ```
 JPushInterface.getRegistrationID();
 ```
 
-### 其他功能
+### Other Features
 
-请参考：
+Please refer to:
 
-[API：HarmonyOS SDK](/jpush/client/HarmonyOS/hmos_api)
+[API: HarmonyOS SDK](/jpush/client/HarmonyOS/hmos_api)
 
 
-## 技术支持
+## Technical Support
 
-当出现问题时：
+When issues occur:
 
-- 你可以到极光社区搜索类似问题
-- 给我们的 support 发邮件 [support@jiguang.cn](mailto:support@jiguang.cn)
+- You can search similar issues on JiGuang community
+- Send email to our support [support@jiguang.cn](mailto:support@jiguang.cn)
 
-为了更快速的解决问题，在寻求帮助时，请提供下列信息：
+To resolve issues more quickly, please provide following information when seeking help:
 
-- 你需要咨询的产品是 JPush，是否同时使用了极光其他的产品
-- 你所调用的是什么 API，所传参数，完整的报错信息，出现异常的时间点
-- 如果收不到消息，提供应用的 Appkey，消息的 Message ID，设备的 registration ID 信息
-- 如果是 SDK 问题请提供对应的 SDK 版本和完整的日志记录，日志信息请使用 TXT 文件上传
-- 出现异常的设备是 HarmonyOS ，列出具体的机型和系统
+- Product you need to consult is JPush, whether also using other JiGuang products simultaneously
+- What API you are calling, parameters passed, complete error message, time point when exception occurred
+- If cannot receive messages, provide application's Appkey, message's Message ID, device's registration ID information
+- If SDK issue please provide corresponding SDK version and complete log records, log information please upload using TXT file
+- Device with exception is HarmonyOS, list specific model and system

@@ -1,78 +1,78 @@
-# 厂商通道参数申请指南
+# Vendor Channel Parameter Application Guide
 
-本文旨在指导用户获取厂商通道的推送参数，并完成极光控制台上的厂商参数配置。
+This document aims to guide users to obtain vendor channel push parameters and complete vendor parameter configuration on JiGuang Console.
 
 
-## 鸿蒙参数获取
-### 注册华为开发者账号
-进入 [华为开发者联盟](https://developer.huawei.com/consumer/cn/)，注册华为开发者账号，详情参考 [注册账号](https://developer.huawei.com/consumer/cn/doc/start/registration-and-verification-0000001053628148)。
+## HarmonyOS Parameter Acquisition
+### Register Huawei Developer Account
+Enter [Huawei Developer Alliance](https://developer.huawei.com/consumer/cn/), register Huawei developer account, details refer to [Register Account](https://developer.huawei.com/consumer/cn/doc/start/registration-and-verification-0000001053628148).
 
-### 创建项目
-> 是否新建项目，开发者需根据实际业务情况，酌情选择。如果不需要新建项目，则直接查看后续步骤。<br>
+### Create Project
+> Whether to create new project, developers need to choose according to actual business situation. If no need to create new project, directly view subsequent steps.<br>
 
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm1.png)
-> 如上图，如果您没有「PUSH」入口，也可以直接选择【上架及推广服务】-【AppGallery Connect】 进入华为AGC控制台，然后选择【我的项目】-【添加项目】。<br/>
+> As shown above, if you don't have "PUSH" entrance, you can also directly select【Launch and Promotion Services】-【AppGallery Connect】to enter Huawei AGC console, then select【My Projects】-【Add Project】.<br/>
 
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm2.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm3.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm4.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm5.png)
 
-### 启用推送API服务
-进入 [华为开发者联盟-管理中心首页](https://developer.huawei.com/consumer/cn/console/overview)，选择【API服务】-【我的API】-选择刚创建的项目-【申请新的 HMS API 服务】- 选择【推送服务】-【启用】服务
+### Enable Push API Service
+Enter [Huawei Developer Alliance - Management Center Homepage](https://developer.huawei.com/consumer/cn/console/overview), select【API Services】-【My API】- select just created project -【Apply for New HMS API Service】- select【Push Service】-【Enable】service
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm6.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm7.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm8.png)
 
-### 获取服务密钥
-进入 [华为开发者联盟-管理中心首页](https://developer.huawei.com/consumer/cn/console/overview)，选择【凭证】- 创建【服务账号密钥】- 【下载保存】服务账号密钥JSON文件
+### Get Service Key
+Enter [Huawei Developer Alliance - Management Center Homepage](https://developer.huawei.com/consumer/cn/console/overview), select【Credentials】- create【Service Account Key】-【Download and Save】service account key JSON file
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm9.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm010.png)
 
-### 项目下创建鸿蒙应用
-> 如果您在华为官网还未创建项目，请先创建项目，参考 [创建项目](#创建项目)。<br>
+### Create HarmonyOS Application Under Project
+> If you haven't created project on Huawei official website yet, please create project first, refer to [Create Project](#create-project).<br>
 
-进入 [华为开发者联盟-管理中心首页](https://developer.huawei.com/consumer/cn/console/overview)，选择【生态服务】-【应用服务】-【开发服务】-【Push】,然后【开通】推送服务。
+Enter [Huawei Developer Alliance - Management Center Homepage](https://developer.huawei.com/consumer/cn/console/overview), select【Ecosystem Services】-【Application Services】-【Development Services】-【Push】, then【Enable】push service.
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm00.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm04.jpg)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm05.png)
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm06.png)
 
-> 特别注意，鸿蒙应用创建完成后，您一定要记得配置应用「SHA256证书/公钥指纹」：点击“SHA256证书/公钥指纹”后的“添加公钥指纹（HarmonyOS API 9及以上）”，[选择您集成 SDK 时「配置签署」对应的证书文件](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#集成方式)。<br>
+> Special attention, after HarmonyOS application is created, you must remember to configure application "SHA256 Certificate/Public Key Fingerprint": click "Add Public Key Fingerprint (HarmonyOS API 9 and above)" after "SHA256 Certificate/Public Key Fingerprint", [select certificate file corresponding to "Configure Signing" when integrating SDK](https://docs.jiguang.cn/jpush/client/HarmonyOS/hmos_guide#integration-method).<br>
 
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hm11.png)
 
-## 极光平台鸿蒙配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，选择【HarmonyOS】平台，填写包名、上传 服务密钥JSON文件，保存配置即可。
+## JiGuang Platform HarmonyOS Configuration
+Enter【JiGuang Console】-【Message Push】-【Push Settings】-【Integration Settings】page, select【HarmonyOS】platform, fill in package name, upload service key JSON file, save configuration.
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hmos08.png)
 
-## 极光平台启用鸿蒙通道
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，选择【HarmonyOS】平台，「启用」鸿蒙通道。
+## JiGuang Platform Enable HarmonyOS Channel
+Enter【JiGuang Console】-【Message Push】-【Push Settings】-【Integration Settings】page, select【HarmonyOS】platform, "Enable" HarmonyOS channel.
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hmos09.png)
 
 
-## 鸿蒙通道回执配置指南
+## HarmonyOS Channel Receipt Configuration Guide
 
-完成鸿蒙厂商通道 SDK 集成后，需要开发者在华为开放平台开通并配置消息回执，方可把鸿蒙的送达统计等数据回调到极光平台，具体操作如下：
+After completing HarmonyOS vendor channel SDK integration, developers need to enable and configure message receipt on Huawei Open Platform, so that HarmonyOS's delivery statistics and other data can be called back to JiGuang platform. Specific operations are as follows:
 
-1.登录华为 [AppGallery Connect网站](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html)。
+1. Log in to Huawei [AppGallery Connect website](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html).
 
-2.点击“我的项目”，在项目列表中找到您的项目，通过**增长**-**推送服务**-**配置**导航到“配置”页签。
+2. Click "My Projects", find your project in project list, navigate to "Configuration" tab through **Growth**-**Push Service**-**Configuration**.
 
-3.在该页面可以选择配置项目级回执或者应用级回执，需要注意的是项目级回执消息接收 URL 地址，对该项目下所有应用生效。如果您同时配置了项目级回执和应用级回执地址，则优先获取应用级回执地址信息。
+3. On this page you can choose to configure project-level receipt or application-level receipt. Note that project-level receipt message receiving URL address takes effect for all applications under this project. If you configure both project-level receipt and application-level receipt addresses, application-level receipt address information will be obtained first.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16704812651554.jpg)<br/>
-4.这里以应用级回执举例，选择需要配置回执的应用，点击“开通”应用回执状态。<br/>
+4. Here take application-level receipt as example, select application that needs to configure receipt, click "Enable" application receipt status.<br/>
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16704812993634.jpg)<br/>
-5.进入回执参数配置，新建回执。<br/>
+5. Enter receipt parameter configuration, create new receipt.<br/>
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16704816216665.jpg)<br/>
   
-6.点击“新建回执”后，需要配置如下参数。<br/>
-- 回执名称：填写自定义名称。
-- 回调地址： `https://xpnscb.jpush.cn/v3/hmpnsreport`
-- **支持版本：请一定选择华为 V2 版本。**
+6. After clicking "Create New Receipt", need to configure following parameters.<br/>
+- Receipt Name: Fill in custom name.
+- Callback Address: `https://xpnscb.jpush.cn/v3/hmpnsreport`
+- **Supported Version: Must select Huawei V2 version.**
 
 ![](https://img.jiguang.cn/docs/2024/jpush/client/HarmonyOS/assets/hmhz.png)<br/>
 
-7.点击“测试回执”可以对回执地址进行功能测试，点击“提交”完成回执的创建。
+7. Click "Test Receipt" to perform function test on receipt address, click "Submit" to complete receipt creation.
   

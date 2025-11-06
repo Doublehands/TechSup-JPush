@@ -1,301 +1,300 @@
-# 厂商通道参数申请指南
+# Vendor Channel Parameter Application Guide
 
-本文旨在指导用户获取厂商通道的推送参数，并完成极光控制台上的厂商参数配置。
-## 上架说明
-部分厂商要求必须上架应用市场才可以正常使用推送服务，详情参考下表：
+This document aims to guide users to obtain vendor channel push parameters and complete vendor parameter configuration on the JiGuang Console.
+## Market Release Requirements
+Some vendors require applications to be released on the app market before push services can be used normally. For details, refer to the table below:
 
-| 厂商通道 | 是否需要上架 |说明  |
+| Vendor Channel | Market Release Required | Description |
 |:---|:---|:---|
-| 小米 | **是** |需要注册企业开发者账号，详见 [小米参数获取](/jpush/client/Android/android_3rd_param#小米参数获取)。|
-| 华为 | 否 | 个人开发者账号即可，详见 [华为参数获取](/jpush/client/Android/android_3rd_param#华为参数获取)。 |
-| 魅族 | 否 | 个人开发者账号即可，详见 [魅族参数获取](/jpush/client/Android/android_3rd_param#魅族参数获取)。 |
-| vivo | **是** | 需要注册企业开发者账号，详见 [vivo 参数获取](/jpush/client/Android/android_3rd_param#vivo-参数获取)。 |
-| OPPO | **是** | 需要注册企业开发者账号，详见 [OPPO 参数获取](/jpush/client/Android/android_3rd_param#oppo-参数获取)。 |
-| FCM | 否 | 个人开发者账号即可，详见 [FCM 参数获取](/jpush/client/Android/android_3rd_param#fcm-参数获取)。 |
-| 荣耀| 否 |  需要注册企业开发者账号，详见 [荣耀参数获取](/jpush/client/Android/android_3rd_param#荣耀参数获取)。|
+| Xiaomi | **Yes** | Need to register enterprise developer account, see [Xiaomi Parameter Acquisition](/jpush/client/Android/android_3rd_param#小米参数获取).|
+| Huawei | No | Individual developer account is sufficient, see [Huawei Parameter Acquisition](/jpush/client/Android/android_3rd_param#华为参数获取). |
+| Meizu | No | Individual developer account is sufficient, see [Meizu Parameter Acquisition](/jpush/client/Android/android_3rd_param#魅族参数获取). |
+| vivo | **Yes** | Need to register enterprise developer account, see [vivo Parameter Acquisition](/jpush/client/Android/android_3rd_param#vivo-参数获取). |
+| OPPO | **Yes** | Need to register enterprise developer account, see [OPPO Parameter Acquisition](/jpush/client/Android/android_3rd_param#oppo-参数获取). |
+| FCM | No | Individual developer account is sufficient, see [FCM Parameter Acquisition](/jpush/client/Android/android_3rd_param#fcm-参数获取). |
+| Honor| No | Need to register enterprise developer account, see [Honor Parameter Acquisition](/jpush/client/Android/android_3rd_param#荣耀参数获取).|
 
 
 
-## 小米参数获取
+## Xiaomi Parameter Acquisition
 
-### 注册小米开发者账号
+### Register Xiaomi Developer Account
 
-进入 [小米开放平台](https://dev.mi.com/console/)，注册小米开发者账号，详情参考 [开发者账号注册认证操作指南](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1145)。
+Go to [Xiaomi Open Platform](https://dev.mi.com/console/) to register a Xiaomi developer account. For details, refer to [Developer Account Registration and Authentication Operation Guide](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1145).
 
-### 创建应用
+### Create Application
 
-1.进入【管理控制台】，选择消息推送。
+1. Go to [Management Console] and select Message Push.
 
-> 若使用个人账号登录，会显示“抱歉，您当前没有推送/审核权限。”
+> If logged in with a personal account, it will display "Sorry, you currently do not have push/review permissions."
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424086180664.png)
-2.创建应用。<br />![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app01.png)
+2. Create application.<br />![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app01.png)
 
 
-3.填写应用信息，点击创建。
-> 应用包名需跟您在极光官网填写的包名保持一致。
+3. Fill in application information and click Create.
+> Application package name must match the package name you filled in on JiGuang's official website.
 
 ![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app02.png)
 
 
-4.在完善应用资料界面，直接点击保存。
-### 启用推送服务
+4. On the Complete Application Information page, directly click Save.
+### Enable Push Service
 
-1.进入【推送运营平台】-【应用列表】页面，在对应的应用名称点击“启用推送”。![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app03.png)
+1. Go to [Push Operation Platform] - [Application List] page, click "Enable Push" for the corresponding application name.![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app03.png)
 
-2.勾选小米推送的接入合作协议，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424087292248.jpg)
+2. Check the Xiaomi Push access cooperation agreement and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424087292248.jpg)
   
-### 获取应用信息
-进入【推送运营平台】-【应用信息】页面，即可查看应用信息。<br />![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app04.png)
+### Obtain Application Information
+Go to [Push Operation Platform] - [Application Information] page to view application information.<br />![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/xm_add_app04.png)
 <br />![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424098060082.jpg)
 
-## 小米通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## Xiaomi Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424098176810.jpg)
 <br />
 
-## 华为参数获取
-### 注册华为开发者账号
-进入 [华为开发者联盟](https://developer.huawei.com/consumer/cn/)，注册华为开发者账号，详情参考 [注册账号](https://developer.huawei.com/consumer/cn/doc/start/registration-and-verification-0000001053628148)。
-### 创建项目
-> 是否新建项目，开发者需根据实际业务情况，酌情选择。如果不需要新建项目，则直接查看下述步骤。<br/>
+## Huawei Parameter Acquisition
+### Register Huawei Developer Account
+Go to [Huawei Developer Alliance](https://developer.huawei.com/consumer/cn/) to register a Huawei developer account. For details, refer to [Register Account](https://developer.huawei.com/consumer/cn/doc/start/registration-and-verification-0000001053628148).
+### Create Project
+> Whether to create a new project, developers need to choose based on actual business situation. If you don't need to create a new project, directly refer to the following steps.<br/>
 
-1.点击“管理中心”，进入【管理中心】页面。
+1. Click "Management Center" to enter the [Management Center] page.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424098290165.jpg)
 
-2.选择【开发服务】-【PUSH】。
+2. Select [Development Services] - [PUSH].
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424098602852.jpg)
 
-> 如上图，如果您没有「PUSH」入口，也可以直接选择【上架及推广服务】-【AppGallery Connect】 进入华为AGC控制台，然后选择【我的项目】-【添加项目】。<br/>
+> As shown above, if you don't have a "PUSH" entry, you can also directly select [Release and Promotion Services] - [AppGallery Connect] to enter Huawei AGC console, then select [My Projects] - [Add Project].<br/>
 
-3.添加一个新的项目，填写项目名称。
+3. Add a new project and fill in the project name.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424098709140.jpg)
 
 
-### 开通推送服务
+### Enable Push Service
 
-1.【项目设置】-【推送服务】页面，点击立即开通。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424100356925.jpg)
+1. On [Project Settings] - [Push Service] page, click Enable Now.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424100356925.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424100451491.jpg)
 
-2.选择数据存储位置![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424110806480.jpg)
+2. Select data storage location![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424110806480.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111239847.jpg)
 
-3.进入【项目设置】-【API管理】页面，开启推送服务的权限。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111405233.jpg)
+3. Go to [Project Settings] - [API Management] page and enable push service permissions.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111405233.jpg)
 
-4.进入【项目设置】-【常规】页面，点击添加应用。
-> 设置应用包名需跟您在极光官网填写的包名保持一致。
+4. Go to [Project Settings] - [General] page and click Add Application.
+> Application package name must match the package name you filled in on JiGuang's official website.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111546117.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111643479.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424111800976.jpg)
 
-### 获取应用信息
-进入【项目设置】-【常规】页面，即可查看应用信息。
-- 常规页面包含项目和应用的 Client ID 和 Client Secret，两者对应的参数不一致，请下拉至页面底部，获取应用的 Client ID 和 Client Secret。
-- 需要添加打包的 [SHA256证书指纹](https://www.jianshu.com/p/81c6c7d3390a)，SHA256 证书指纹需与自己的打包证书一致。
-- 下载 agconnect-services.json 文件，SDK 集成时需要配置到 app 目录下。
-- 修改了项目、应用信息、开发服务设置，都需要重新下载配置 agconnect-services.json 文件。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424112197516.jpg)
+### Obtain Application Information
+Go to [Project Settings] - [General] page to view application information.
+- The General page contains project and application Client ID and Client Secret. The corresponding parameters are different, please scroll down to the bottom of the page to obtain the application's Client ID and Client Secret.
+- Need to add [SHA256 certificate fingerprint](https://www.jianshu.com/p/81c6c7d3390a) for packaging. SHA256 certificate fingerprint must be consistent with your own packaging certificate.
+- Download agconnect-services.json file, which needs to be configured in the app directory during SDK integration.
+- If you modify project, application information, or development service settings, you need to re-download and configure the agconnect-services.json file.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424112197516.jpg)
 
-## 华为通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppID、AppSecret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## Huawei Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppID, AppSecret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424113891462.jpg)
 
-## 魅族参数获取
-### 注册魅族开发者账号
-进入 [Flyme推送平台](https://open.flyme.cn/service?type=push)，注册魅族开发者账号，详情参考 [开发者注册](https://open.flyme.cn/docs?id=168)。
-### 创建应用
+## Meizu Parameter Acquisition
+### Register Meizu Developer Account
+Go to [Flyme Push Platform](https://open.flyme.cn/service?type=push) to register a Meizu developer account. For details, refer to [Developer Registration](https://open.flyme.cn/docs?id=168).
+### Create Application
 
-1.进入【控制台】-【 Flyme 推送】页面。
+1. Go to [Console] - [Flyme Push] page.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114050720.jpg)
 
-2.新建应用。
+2. Create new application.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114169641.jpg)
 
-3.填写应用信息后点击创建。
-> 应用包名需跟您在极光官网填写的包名保持一致。
+3. Fill in application information and click Create.
+> Application package name must match the package name you filled in on JiGuang's official website.
 
 ​![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114426013.jpg)
 
-### 获取应用信息
+### Obtain Application Information
 
-1.在应用列表中选择“打开应用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114553385.jpg)
+1. Select "Open Application" in the application list.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114553385.jpg)
 
-2.进入【配置管理】页面，即可查看应用信息。
-> 魅族的 AppID 是6位数字组成，请正确获取参数。
+2. Go to [Configuration Management] page to view application information.
+> Meizu's AppID consists of 6 digits, please obtain parameters correctly.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114645491.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114733790.jpg)
 
-## 魅族通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## Meizu Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114842075.jpg)
 <br />
 
-## vivo 参数获取
-### 注册 vivo 开发者账号
-进入 [vivo 开发者平台](https://dev.vivo.com.cn/openAbility/pushNews)，注册 vivo 开发者账号，详情参考 [企业开发者注册](https://dev.vivo.com.cn/documentCenter/doc/2)。
-### 创建应用
+## vivo Parameter Acquisition
+### Register vivo Developer Account
+Go to [vivo Developer Platform](https://dev.vivo.com.cn/openAbility/pushNews) to register a vivo developer account. For details, refer to [Enterprise Developer Registration](https://dev.vivo.com.cn/documentCenter/doc/2).
+### Create Application
 
-1.进入【管理中心】-【应用与游戏】页面，点击【创建应用】。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114949204.jpg)
+1. Go to [Management Center] - [Apps & Games] page and click [Create Application].![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114949204.jpg)
 
-2.填写应用信息后，点击创建。
-> 若应用没有上架应用市场，推送权限受限，不可在 vivo 官网的 Web 界面和 API 后台发送正式消息，可在 API 后台向设置的测试设备发送测试消息进行测试。
+2. Fill in application information and click Create.
+> If the application is not released on the app market, push permissions are restricted. You cannot send official messages on vivo's official Web interface and API backend, but you can send test messages to configured test devices on the API backend for testing.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115049961.jpg)
 
-### 申请推送服务
+### Apply for Push Service
 
-1.进入【管理中心】-【消息推送】页面。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115157846.jpg)
+1. Go to [Management Center] - [Message Push] page.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115157846.jpg)
 
-2.点击推送申请，选择需要申请的应用名称后提交申请。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115235263.jpg)
+2. Click Push Application, select the application name you need to apply for, and submit the application.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115235263.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115319772.jpg)
 
 
-### 获取应用信息
-进入【推送运营平台】-【应用信息】页面，即可查看应用信息。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115441079.jpg)
+### Obtain Application Information
+Go to [Push Operation Platform] - [Application Information] page to view application information.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115441079.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424115545323.jpg)
 
-## vivo 通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## vivo Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122223374.jpg)
 
-## OPPO 参数获取
-### 注册 OPPO 开发者账号
-进入 [OPPO 开放平台](https://open.oppomobile.com/home/index/management)，注册 OPPO 开发者账号，详情参考 [OPPO 企业开发者账号注册](https://open.oppomobile.com/new/developmentDoc/info?id=10446)。
-### 创建应用
+## OPPO Parameter Acquisition
+### Register OPPO Developer Account
+Go to [OPPO Open Platform](https://open.oppomobile.com/home/index/management) to register an OPPO developer account. For details, refer to [OPPO Enterprise Developer Account Registration](https://open.oppomobile.com/new/developmentDoc/info?id=10446).
+### Create Application
 
-1.进入【管理中心】-【应用服务平台】页面。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122331586.jpg)
+1. Go to [Management Center] - [Application Service Platform] page.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122331586.jpg)
 
-2.点击创建应用，详情请参考[应用接入流程](https://open.oppomobile.com/wiki/doc#id=10035)。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122439449.jpg)
+2. Click Create Application. For details, please refer to [Application Access Process](https://open.oppomobile.com/wiki/doc#id=10035).![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122439449.jpg)
 
-### 开启推送服务
+### Enable Push Service
 
-1.进入【管理中心】-【应用服务】-【移动服务】-【推送服务】页面。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122532967.jpg)
+1. Go to [Management Center] - [Application Services] - [Mobile Services] - [Push Service] page.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122532967.jpg)
 
-2.点击“申请接入”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122613451.jpg)
+2. Click "Apply for Access".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122613451.jpg)
 
-3.在消息推送页面，选择需要开启推送服务的应用并选择“申请开通”。
-> - 推送测试权限只能用于测试，每个应用每天有1000条。
-> - 推送正式权限需要重新申请“通知栏推送”权限（资源上架后方可申请）。
+3. On the Message Push page, select the application that needs to enable push service and select "Apply to Enable".
+> - Push testing permission can only be used for testing, each application has 1000 messages per day.
+> - Push official permission requires re-applying for "Notification Bar Push" permission (can only apply after resources are released).
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122707896.jpg)
 
-4.申请通过后状态显示“已开通”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122900974.jpg)
+4. After approval, the status displays "Enabled".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122900974.jpg)
 
-### 获取应用信息
-在移动应用列表页面，选择需要查看的应用，即可查看应用详情。
-> appserversecret 为极光控制台必填参数 Master Secret。
+### Obtain Application Information
+On the mobile application list page, select the application you want to view to see application details.
+> appserversecret is the required Master Secret parameter for JiGuang Console.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122980925.jpg)
 
-## OPPO 通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、MasterSecret/AppServerSecret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## OPPO Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, MasterSecret/AppServerSecret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123064073.jpg)
 
-## FCM 参数获取
+## FCM Parameter Acquisition
 
-> 【重要】：2024年6月20开始，FCM 旧版 API 已停止使用，请您按照如下配置，尽快切换到 FCM 新 API 服务。
+> [Important]: Starting from June 20, 2024, FCM legacy API has been discontinued. Please switch to FCM new API service as soon as possible according to the following configuration.
 
-### 创建项目
+### Create Project
 
-1.进入 [Firebase](https://firebase.google.com/?hl=zh-cn)，登录谷歌账号。<br/>
-2.点击“添加项目”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123149820.jpg)
+1. Go to [Firebase](https://firebase.google.com/?hl=zh-cn) and log in to your Google account.<br/>
+2. Click "Add Project".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123149820.jpg)
 
-3.创建项目后，点击该项目进入项目详情。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123221585.jpg)
+3. After creating the project, click the project to enter project details.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123221585.jpg)
 
-### 创建应用
+### Create Application
 
-1.点击 Android 应用图标创建应用。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123309699.jpg)
+1. Click the Android application icon to create application.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123309699.jpg)
 
-2.填写应用信息。
-> 应用包名需跟您在极光官网填写的包名保持一致。
+2. Fill in application information.
+> Application package name must match the package name you filled in on JiGuang's official website.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123399709.jpg)
-3.下载 google-services.json 文件，SDK 集成时需要配置至 app 目录下。<br />![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123510420.jpg)
+3. Download google-services.json file, which needs to be configured in the app directory during SDK integration.<br />![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123510420.jpg)
 
-### 获取应用信息
-点击进入【项目设置】页面，选择“云消息传递”，启用新版消息发送 API 权益。
+### Obtain Application Information
+Click to enter [Project Settings] page, select "Cloud Messaging", and enable the new version messaging API rights.
 ![](https://img.jiguang.cn/docs/2024/jpush/client/Android/assets/fcm.jpeg)
 <br />
-获取含 FCM 服务帐号密钥的 JSON 文件。
+Obtain the JSON file containing FCM service account key.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/fcm_setting02.png)
 
-## FCM 通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，上传包含FCM服务帐号密钥的 JSON 文件，并点击“启用”。
+## FCM Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, upload the JSON file containing FCM service account key, and click "Enable".
 <br />![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/fcm_setting01.png)
 
-> 含FCM服务帐号密钥的 JSON 文件的获取方式参考：[FCM服务帐号生成私钥文件](https://firebase.google.com/docs/cloud-messaging/migrate-v1?hl=zh&authuser=0#provide-credentials-manually)
+> For how to obtain JSON file containing FCM service account key, refer to: [FCM Service Account Generate Private Key File](https://firebase.google.com/docs/cloud-messaging/migrate-v1?hl=zh&authuser=0#provide-credentials-manually)
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/fcm_setting02.png)
 
 
-## 荣耀参数获取
-### 注册荣耀开发者账号
+## Honor Parameter Acquisition
+### Register Honor Developer Account
 
-- 进入 [荣耀开发者服务台](https://developer.hihonor.com/cn)，注册荣耀开发者账号，详情参考 [帐号注册流程](https://developer.hihonor.com/cn/doc/guides/100272)。
-- 完成 [企业开发者认证](https://developer.hihonor.com/cn/doc/guides/100713) 。
+- Go to [Honor Developer Service Platform](https://developer.hihonor.com/cn) to register an Honor developer account. For details, refer to [Account Registration Process](https://developer.hihonor.com/cn/doc/guides/100272).
+- Complete [Enterprise Developer Certification](https://developer.hihonor.com/cn/doc/guides/100713).
 
-### 创建应用
-1.进入【管理中心】页面。
+### Create Application
+1. Go to [Management Center] page.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545926816771.jpg)
 
-2.点击【推送服务】进入推送服务列表页面。
+2. Click [Push Service] to enter push service list page.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545928695074.jpg)
 
-3.选择“申请推送服务”进入应用申请页面。
+3. Select "Apply for Push Service" to enter application application page.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545929186459.jpg)
 
-4.选择应用类型“移动应用”和“服务器应用”，填写或选择已创建的产品、填写应用包名和证书指纹、同意推送服务协议和数据处理附录，点击“提交”按钮。
-> 需要添加打包的 [SHA256 证书指纹](https://www.jianshu.com/p/81c6c7d3390a)，SHA256 证书指纹需与自己的打包证书一致。
+4. Select application type "Mobile Application" and "Server Application", fill in or select created product, fill in application package name and certificate fingerprint, agree to push service agreement and data processing addendum, and click "Submit" button.
+> Need to add [SHA256 certificate fingerprint](https://www.jianshu.com/p/81c6c7d3390a) for packaging. SHA256 certificate fingerprint must be consistent with your own packaging certificate.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545932910063.jpg)
 
-5.提交后即可在推送列表中看到应用名称。
-### 获取应用信息
-1.点击“查看”，进入查看推送服务详情页面即可获取应用信息。
+5. After submission, you can see the application name in the push list.
+### Obtain Application Information
+1. Click "View" to enter view push service details page to obtain application information.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545941076428.jpg)
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16545940620250.jpg)
 
 
-## 荣耀通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：App ID、Client ID、Client Secrect、App Secret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## Honor Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: App ID, Client ID, Client Secrect, App Secret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16546583507370.jpg)
 
 
 
 
-## 蔚来通道参数获取
-### 线下邮件方式申请权限
-⽬前，NIO Push尚未推出开放平台，开通推送服务，仅能通过邮件的⽅式进⾏申请。<br/>
-权限申请邮件发送地址：[zheng.lin@nio.com](mailto:zheng.lin@nio.com)<br/>
-**申请者需要提供如下信息：**<br/>
-• 应⽤名称：<br/>
-• 应⽤包名：<br/>
-• AppSign：<br/>
-• 回执地址：https://xpnscb.jpush.cn/v3/niopnsreport （**请一定填写此地址**）<br/>
-**审核通过后，蔚来会以邮件的⽅式反馈给申请者如下信息：**<br/>
+## NIO Channel Parameter Acquisition
+### Offline Email Application for Permissions
+Currently, NIO Push has not launched an open platform. To enable push service, you can only apply via email.<br/>
+Permission application email address: [zheng.lin@nio.com](mailto:zheng.lin@nio.com)<br/>
+**Applicants need to provide the following information:**<br/>
+• Application Name:<br/>
+• Application Package Name:<br/>
+• AppSign:<br/>
+• Receipt Address: https://xpnscb.jpush.cn/v3/niopnsreport (**Please make sure to fill in this address**)<br/>
+**After approval, NIO will provide the applicant with the following information via email:**<br/>
 • AppId<br/>
 • AppSecret<br/>
 
 
-## 蔚来通道参数配置
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：App ID、App Secret、DefaultTitle，并点击“启用”。
-> DefaultTitle 默认标题自定义，建议使用应用名称。
+## NIO Channel Parameter Configuration
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: App ID, App Secret, DefaultTitle, and click "Enable".
+> DefaultTitle default title is customizable, it is recommended to use the application name.
 
 ![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/nio_setting.png)
-
 
 

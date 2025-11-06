@@ -1,71 +1,71 @@
-# iOS 新特性更新汇总
+# iOS New Features Update Summary
 
 ## iOS 16 New Features
-### 通知样式
+### Notification Style
 
-锁定屏幕的通知视图:你可以选择在锁定屏幕上以展开的列表、叠放或数量的视图方式来查看通知。手指轻轻捏合，可更改通知显示时的布局。
+Notification view on lock screen: You can choose to view notifications on lock screen in expanded list, stack or count view. Pinch with fingers to change layout when notifications display.
 
-通知动画:通知及通知摘要会从锁定屏幕底部滚动出现，查看起来一目了然。
+Notification animation: Notifications and notification summaries scroll out from bottom of lock screen, easy to view at a glance.
 
-通知的新面貌: 通知采用粗体文字和图片，视觉呈现直观又醒目。
+New look of notifications: Notifications use bold text and images, visual presentation is intuitive and eye-catching.
 
 
-### 专注模式过滤条件
+### Focus Mode Filter Criteria
 
-设置专注模式时，你可以添加 App 通知的过滤条件，符合过滤条件的通知才可以被显示出来。
-开发者使用 AppIntents 框架让 App 支持专注模式过滤条件。
+When setting Focus mode, you can add filter criteria for App notifications, only notifications that meet filter criteria can be displayed.
+Developers use AppIntents framework to let App support Focus mode filter criteria.
 
-UNMutableNotificationContent 类新增了以下属性用以设置专注模式的过滤条件。
-在专注模式时，过滤条件字段匹配上的通知才会被显示。
+UNMutableNotificationContent class adds following property to set Focus mode filter criteria.
+In Focus mode, only notifications matching filter criteria field will be displayed.
 
 ```
 @property (NS_NONATOMIC_IOSONLY, readwrite, copy, nullable) NSString *filterCriteria API_AVAILABLE(macos(13.0), ios(16.0), watchos(9.0)); // default nil
 ```
 
-远程推送通知也支持了这一字段：
+Remote push notifications also support this field:
 
 ![](https://docs.jiguang.cn/jpush/client/iOS/assets/4.png)
 
 
-### LiveActivity(实时活动)
+### LiveActivity
 
-LiveActivity是iOS16.1推出的功能。
+LiveActivity is a function launched in iOS16.1.
 
-借助 ActivityKit 框架，您可以启动实时活动以在灵动岛和锁定屏幕上看到来自您的应用程序的实时更新内容。例如，体育应用程序允许用户启动实时活动，在比赛期间通过实时活动可以一目了然地看到信息的更新。
+With ActivityKit framework, you can start Live Activity to see real-time updated content from your application on Dynamic Island and lock screen. For example, sports application allows users to start Live Activity, during game can see information updates at a glance through Live Activity.
 
-在锁定屏幕上，您的实时活动显示在屏幕底部。在支持 Dynamic Island 的设备上，Live Activity 也会出现在 Dynamic Island 中。
+On lock screen, your Live Activity displays at bottom of screen. On devices supporting Dynamic Island, Live Activity also appears in Dynamic Island.
 
-在您的应用程序中，使用 ActivityKit 来配置、启动、更新和结束 Live Activity，并使用使用SwiftUI和WidgetKit的小部件扩展创建您的 Live Activity 的用户界面。这使得 Live Activity 的演示代码类似于小部件代码，并支持您的小部件和 Live Activity 之间的代码共享。
+In your application, use ActivityKit to configure, start, update and end Live Activity, and use SwiftUI and WidgetKit widget extensions to create user interface for your Live Activity. This makes Live Activity presentation code similar to widget code and supports code sharing between your widgets and Live Activity.
 
-但是，与小部件相比，不同于小部件使用时间轴机制更新，Live Activity 使用 ActivityKit 从您的应用程序接收更新的数据，或者通过远程推送通知接收更新。
+However, compared to widgets, unlike widgets using timeline mechanism for updates, Live Activity receives updated data from your application using ActivityKit, or receives updates through remote push notifications.
 
 ![](https://docs.jiguang.cn/jpush/client/iOS/assets/5.png)
 
-此外，还需要注意的是：
-苹果对每小时发送的 LiveActivity 推送通知会有数量上的限制。若您有频繁更新 LiveActivity 推送通知的需求，需要在 info.plist 文件里面添加 NSSupportsLiveActivitiesFrequentUpdates 条目，并将其布尔值设置为 YES（更多信息请参考 [ iOS LiveActivity](https://developer.apple.com/documentation/activitykit/updating-and-ending-your-live-activity-with-activitykit-push-notifications) ）。
+In addition, note that:
+Apple has quantity limits on LiveActivity push notifications sent per hour. If you have frequent updates to LiveActivity push notifications needs, need to add NSSupportsLiveActivitiesFrequentUpdates entry in info.plist file and set its boolean value to YES (for more information, please refer to [iOS LiveActivity](https://developer.apple.com/documentation/activitykit/updating-and-ending-your-live-activity-with-activitykit-push-notifications)).
 
 
 ## iOS 15 New Features
 
-iOS 15 的新特性包含：主要就是对通知进行了分级，也就是参数 interruptionLevel，通过给通知设定不同的级别来达到不同的响应效果。
+iOS 15 new features include: mainly classified notifications, that is parameter interruptionLevel, achieving different response effects by setting different levels for notifications.
 
-参考API字段：[interruption-level](https://docs.jiguang.cn/jpush/server/push/rest_api_v3_push#ios)
+Reference API field: [interruption-level](https://docs.jiguang.cn/jpush/server/push/rest_api_v3_push#ios)
 
 ## iOS 14 New Features
-iOS 14 的新特性主要包含 APP Clip、剪切板以及隐私保护等新特性，并无通知相关的新特性。
+iOS 14 new features mainly include APP Clip, clipboard and privacy protection new features, no notification related new features.
 ## iOS 13 New Features
-iOS 13 的新特性主要包含 Drak Mode、Swift UI 等新特性，并无通知相关的新特性。
+iOS 13 new features mainly include Dark Mode, Swift UI new features, no notification related new features.
 ## iOS 12 New Features
-### 推送分组
-iOS 12 中同一类型的通知会被合成一个通知组，用户可以通过点击通知组展开组里的所有通知    
+### Push Grouping
+In iOS 12, same type of notifications will be combined into one notification group, users can expand group by clicking notification group to see all notifications in group    
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications1.png)
 
-通知分组使用两种分组方式：自动分组（Automatic grouping）和线程标识（Thread identifier）。开发者不需要对自动分组做额外的操作，系统会根据 App 的 bundleId 对推送进行分组。如果需要对通知做更细致的分组就需要用上 线程标识了。    
+Notification grouping uses two grouping methods: Automatic grouping and Thread identifier. Developers don't need to do extra operations for automatic grouping, system will group push according to App's bundleId. If need more detailed grouping of notifications, need to use Thread identifier.    
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications2.png)     
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications3.png) 
-用户可以对分组进行设置(自动、按应用、关闭)
+Users can set grouping (automatic, by app, off)
 
-线程标识（Thread identifier)这个属性在 iOS10 就已经存在，但是在 iOS12 才真正实现分组功能。
+Thread identifier property already existed in iOS10, but grouping function was truly implemented in iOS12.
 
 ```
 // The unique identifier for the thread or conversation related to this notification request. It will be used to visually group notifications together.
@@ -73,9 +73,9 @@ iOS 12 中同一类型的通知会被合成一个通知组，用户可以通过�
 
 ```
 
-### 摘要格式设置
-通知自动分组后，在最下边会有一个消息摘要。默认格式是: 还有 n 个通知。这个格式是可以定制的。
-第一种: 通过 UNNotificationCategory 进行格式定制
+### Summary Format Setting
+After notifications are automatically grouped, there will be a message summary at bottom. Default format is: There are n more notifications. This format can be customized.
+First method: Format customization through UNNotificationCategory
 
 ```
 + (instancetype)categoryWithIdentifier:(NSString *)identifier
@@ -87,7 +87,7 @@ iOS 12 中同一类型的通知会被合成一个通知组，用户可以通过�
 
 ```
 
-第二种: 通过 UNNotificationContent 进行定制
+Second method: Customization through UNNotificationContent
 
 ```
 /// The argument to be inserted in the summary for this notification.
@@ -101,83 +101,83 @@ iOS 12 中同一类型的通知会被合成一个通知组，用户可以通过�
 
 ```
 
-### 通知管理
-苹果针对消息增加了一个 "管理" 的按钮，消息左滑即可出现。    
+### Notification Management
+Apple added a "Manage" button for messages, swipe message left to appear.    
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications4.png) 
 
-### 临时授权
-临时授权主要体现就是推送消息过来会有两个按钮，会主动让用户自己选择    
+### Provisional Authorization
+Provisional authorization mainly manifests as two buttons when push message comes, actively letting users choose themselves    
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications5.png) 
 
-### 警告通知
-比如家庭安全、健康、公共安全等因素的时候。此消息需要用户必须采取行动。最简单的一个场景是家里安装了一个摄像头，我们去上班了，此时如果家中有人，则摄像头会推送消息给我们。这类通知需要申请特别的证书。
+### Critical Alerts
+For situations like home security, health, public safety. This message requires user must take action. Simplest scenario is having camera installed at home, when we go to work, if someone is at home, camera will push message to us. This type of notification needs to apply for special certificate.
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios12_groupednotifications6.png) 
 
 
 ## iOS 10 New Features
 
-### 说明
-iOS 10 新增了大量关于通知的新特性，详情参照极光官方的 Blog。  
-请跳转至：[iOS 10 新特性](https://community.jiguang.cn/article/464837)
+### Description
+iOS 10 added a large number of notification related new features, details refer to JiGuang official Blog.  
+Please jump to: [iOS 10 New Features](https://community.jiguang.cn/article/464837)
 
 ## iOS 10 Service Extension
 
-### 说明
-iOS 10 新增了 Service Extension  
-官方给出的说明图如下  
+### Description
+iOS 10 added Service Extension  
+Official description diagram as follows  
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/ios10_service_extension.png)  
-这意味着在 APNs 到达我们的设备之前，还会经过一层允许用户自主设置的 Extension 服务进行处理，为 APNs 增加了多样性。
+This means before APNs reaches our device, will go through another layer of Extension service that users can set independently for processing, adding diversity to APNs.
 
-### 使用方法
-Service Extension 使用起来很容易上手，首先我们需要创建一个 Service Extension 服务, 如下图  
+### Usage Method
+Service Extension is easy to get started with, first we need to create a Service Extension service, as shown in figure  
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/create_service_extension.png)  
 
-然后这里需要注意几个点
+Then need to note several points here
 
-+ Service Extension 的 Bundle Identifier 不能和 Main Target（也就是你自己的 App Target）的 Bundle Identifier 相同，否则会报 BundeID 重复的错误。
-+ Service Extension 的 Bundle Identifier 需要在 Main Target 的命名空间下，比如说 Main Target 的 BundleID 为 io.jpush.xxx，那么 Service Extension 的 BundleID 应该类似与 io.jpush.xxx.yyy 这样的格式。如果不这么做，你可能会遇到一个错误。
++ Service Extension's Bundle Identifier cannot be same as Main Target's (that is your own App Target) Bundle Identifier, otherwise will report BundleID duplication error.
++ Service Extension's Bundle Identifier needs to be in Main Target's namespace, for example if Main Target's BundleID is io.jpush.xxx, then Service Extension's BundleID should be in format like io.jpush.xxx.yyy. If don't do this, you may encounter an error.
 
-那么现在你的 Service Extension 服务已经创建成功了，此时你已经成功的使用了 Service Extension，但是好像我们还没有对它做什么操作，看看你的项目，你得到了一个类，这个类中包含两个方法。
+So now your Service Extension service has been successfully created, at this time you have successfully used Service Extension, but seems we haven't done any operations on it yet, look at your project, you got a class, this class contains two methods.
 
 + didReceiveNotificationRequest:(UNNotificationRequest \*)request withContentHandler:(void (^)(UNNotificationContent *contentToDeliver))contentHandler
 + serviceExtensionTimeWillExpire
 
-我们来看一下第一个方法的官方解释：Call contentHandler with the modified notification content to deliver. If the handler is not called before the service's time expires then the unmodified notification will be delivered。
-简单解释一下，APNs 到来的时候会调用这个方法，此时你可以对推送过来的内容进行处理，然后使用 contentHandler 完成这次处理。但是如果时间太长了，APNs 就会原样显示出来。
-也就是说，我们可以在这个方法中处理我们的通知，个性化展示给用户。
-而第二个方法，是对第一个方法的补救。第二个方法会在过期之前进行回调，此时你可以对你的 APNs 消息进行一下紧急处理。
+Let's look at official explanation of first method: Call contentHandler with the modified notification content to deliver. If the handler is not called before the service's time expires then the unmodified notification will be delivered.
+Simple explanation, when APNs comes, this method will be called, at this time you can process pushed content, then use contentHandler to complete this processing. But if time is too long, APNs will be displayed as is.
+That is to say, we can process our notifications in this method, personalized display to users.
+Second method is remedy for first method. Second method will callback before expiration, at this time you can do some emergency processing on your APNs message.
 
 
-## iOS 9 集成
+## iOS 9 Integration
 
-### iOS 9 变动影响 SDK 部分:
+### iOS 9 Changes Affecting SDK:
 
-+ 增加了 bitCode 编码格式, 当 SDK 不支持 bitCode 时，用户集成时无法开启 bitCode 选项.
-	+ 现象: 用户集成 SDK 后无法编译通过，错误日志里包含了 bitCode 的相关错误信息
-+ 默认使用 https 连接, 如果请求为 http, 需要手动配置 plist 来支持 http 服务，当前我们的服务器请求都走 http 服务。
-	+ 现象: 用户集成 SDK 后，所有 JPush 相关的 http 服务都提示连接错误或者连接超时, 可能是此问题。
++ Added bitCode encoding format, when SDK does not support bitCode, users cannot enable bitCode option during integration.
+	+ Phenomenon: User cannot compile after integrating SDK, error log contains bitCode related error information
++ Uses https connection by default, if request is http, need to manually configure plist to support http service, currently all our server requests use http service.
+	+ Phenomenon: After user integrates SDK, all JPush related http services show connection error or connection timeout, may be this problem.
 
-### bitCode 解决方式
+### bitCode Solution
 
-+ JPush iOS SDK v1.8.7 及以上版本的 SDK, 已经增加对 iOS 9 新特性 bitCode 的支持.JMessage iOS SDK v2.0.0 及以上版本支持 bitCode。
++ JPush iOS SDK v1.8.7 and above versions already support iOS 9 new feature bitCode. JMessage iOS SDK v2.0.0 and above versions support bitCode.
 
-### Https 解决方式
+### Https Solution
 
-JPush 2.1.9 及以上的版本则不需要配置此步骤 
+JPush 2.1.9 and above versions do not need to configure this step 
 
-+ 需要用户主动在当前项目的 Info.plist 中添加 NSAppTransportSecurity 类型 Dictionary。
-+ 在 NSAppTransportSecurity 下添加 NSAllowsArbitraryLoads 类型 Boolean, 值设为 YES
++ User needs to actively add NSAppTransportSecurity type Dictionary in current project's Info.plist.
++ Add NSAllowsArbitraryLoads type Boolean under NSAppTransportSecurity, set value to YES
 
 
 ## iOS 9 UIUserNotificationActionBehaviorTextInput
 
-### 支持版本
-v1.8.0 版本开始
+### Supported Versions
+Starting from v1.8.0 version
 
-1. 本次 iOS 9 在推送方面最大的变化就是修改了推送 Category 的类型，在原本的推送 categories 的基础上，增加了一个 text Action 类型，这个参数的目的是用来注册通过通知快捷文字输入的事项。
-2. 这个 categories 由一系列的 UIUserNotificationCategory 组成。每个 UIUserNotificationCategory 对象允许添加一组 UIMutableUserNotificationAction 类型的参数来增加通知栏上的项目。如今 iOS9 在原有的 UIMutableUserNotificationAction 类型增加了 Text 输入类型(UIUserNotificationActionBehaviorTextInput), 通过 behavior 来设置(只有 iOS9 才拥有的属性)。
-3. 回调的方法 iOS9 使用了两个新的回调方法来处理点击按钮的事件:
+1. Biggest change in iOS 9 push aspect is modification of push Category type, on basis of original push categories, added text Action type, purpose of this parameter is to register matters for quick text input through notifications.
+2. These categories are composed of a series of UIUserNotificationCategory. Each UIUserNotificationCategory object allows adding a group of UIMutableUserNotificationAction type parameters to add items on notification bar. Now iOS9 added Text input type (UIUserNotificationActionBehaviorTextInput) to original UIMutableUserNotificationAction type, set through behavior (iOS9 only property).
+3. iOS9 uses two new callback methods to handle button click events:
 
 ```
 - (void)application:(UIApplication *)application handleActionWithIdentifier:(nullableNSString *)identifier forLocalNotification:(UILocalNotification *)notification withResponseInfo:(NSDictionary *)responseInfo completionHandler:(void(^)())completionHandler NS_AVAILABLE_IOS(9_0)
@@ -186,14 +186,14 @@ v1.8.0 版本开始
 
 ```
 
-**说明**:
+**Description**:
 
-+ 当 Action 为 UIUserNotificationActionBehaviorTextInput 时, 需要通过 responseInfo 的 UIUserNotificationActionResponseTypedTextKey 来获取输入的文字内容,UIUserNotificationTextInputActionButtonTitleKey 获取点击的按钮类型.
++ When Action is UIUserNotificationActionBehaviorTextInput, need to get input text content through UIUserNotificationActionResponseTypedTextKey of responseInfo, UIUserNotificationTextInputActionButtonTitleKey gets clicked button type.
 
-+ 当 Action 为 UIUserNotificationActionBehaviorDefault 时,responseInfo 为 nil, 通过 identifier 来区分点击按钮分别是什么来做处理. 
++ When Action is UIUserNotificationActionBehaviorDefault, responseInfo is nil, distinguish clicked buttons through identifier to do processing. 
 
-### 客户端设置
-**设置带有快速回复内容的通知**
+### Client Settings
+**Set notifications with quick reply content**
 
 ```
 # ifdef __IPHONE_9_0 
@@ -209,18 +209,18 @@ v1.8.0 版本开始
 # endif
 ```
 
-**使用回调函数**
+**Use callback function**
 
 ```
 - (void)application:(UIApplication *)application handleActionWithIdentifier:(nullable NSString *)identifier forRemoteNotification:(NSDictionary *)userInfo withResponseInfo:(NSDictionary *)responseInfo completionHandler:(void(^)())completionHandler NS_AVAILABLE_IOS(9_0) {if ([identifier isEqualToString:@"comment-reply"]) {NSString *response = responseInfo[UIUserNotificationActionResponseTypedTextKey];
- // 对输入的文字作处理
+ // Process input text
  }
  completionHandler();}
 ```
 
-### 服务端设置
+### Server Settings
 
-服务端 payload 格式:aps 增加 category 字段，当该字段与客户端 UIMutableUserNotificationCategory 的 identifier 匹配时，触发设定的 action 和 button 显示。
+Server side payload format: aps adds category field, when this field matches client UIMutableUserNotificationCategory's identifier, triggers set actions and button display.
 
 ```
 payload example:
@@ -230,15 +230,15 @@ payload example:
 ## iOS 8 UILocalNotification
 
 
-本次 iOS 8 UILocalNotification 增加了三个参数: region、regionTriggersOnce、category。
+iOS 8 UILocalNotification added three parameters: region, regionTriggersOnce, category.
 
-+ region: 用于控制当用户进入或者离开某一个地理位置时候，触发通知。使用此功能，用户需要拥有 CoreLocation 的 "when-in-use" 权限。
-+ regionTriggersOnce(BOOL)：当为 YES 时，通知只会触发一次，当为 NO 时，通知将会在每一次进入或者离开时都触发。
-+ category: 如果 localNotification 通过 +[UIUserNotificationSettings settingsForUserNotificationTypes:userNotificationActionSettings:]注册了，通过该 category 可以获取该通知的注册 category.
++ region: Used to control trigger notification when user enters or leaves a geographic location. To use this function, user needs to have CoreLocation "when-in-use" permission.
++ regionTriggersOnce(BOOL): When YES, notification will only trigger once, when NO, notification will trigger every time when entering or leaving.
++ category: If localNotification is registered through +[UIUserNotificationSettings settingsForUserNotificationTypes:userNotificationActionSettings:], can get registered category of this notification through this category.
 
-### 客户端设置
+### Client Settings
 
-#### 使用 UILocalNotification
+#### Using UILocalNotification
 
 ```
 // set localNotification
@@ -253,7 +253,7 @@ payload example:
   [APService setLocalNotification:[NSDate dateWithTimeIntervalSinceNow:120]
                         alertBody:@"test ios8 notification"
                             badge:0
-                      alertAction:@"取消"
+                      alertAction:@"Cancel"
                     identifierKey:@"1"
                          userInfo:nil
                         soundName:nil
@@ -266,15 +266,15 @@ payload example:
 
 ## iOS 8 UIUserNotificationSettings
 
-### 支持版本
-v1.8.0 版本开始。
+### Supported Versions
+Starting from v1.8.0 version.
 
-+ 本次 iOS 8 在推送方面最大的变化就是修改了推送的注册接口，在原本的推送 type 的基础上，增加了一个 categories 参数，这个参数的目的是用来注册一组和通知关联起来的 button 的事件。
-+ 这个 categories 由一系列的 UIUserNotificationCategory 组成。每个 UIUserNotificationCategory 对象包含你的 app 用来响应本地或者远程通知的信息。每一个对象的 title 作为通知上每一个 button 的 title 展示给用户。当用户点击了某一个 button，系统将会调用应用内的回调函数 [application:handleActionWithIdentifier:forRemoteNotification:completionHandler:](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:handleActionWithIdentifier:forRemoteNotification:completionHandler:) 或者[application:handleActionWithIdentifier:forLocalNotification:completionHandler:](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:handleActionWithIdentifier:forLocalNotification:completionHandler:)。
++ Biggest change in iOS 8 push aspect is modification of push registration interface, on basis of original push type, added categories parameter, purpose of this parameter is to register a group of button events associated with notifications.
++ These categories are composed of a series of UIUserNotificationCategory. Each UIUserNotificationCategory object contains information your app uses to respond to local or remote notifications. Each object's title is displayed as each button's title on notification to users. When user clicks某个button, system will call application's callback function [application:handleActionWithIdentifier:forRemoteNotification:completionHandler:](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:handleActionWithIdentifier:forRemoteNotification:completionHandler:) or [application:handleActionWithIdentifier:forLocalNotification:completionHandler:](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:handleActionWithIdentifier:forLocalNotification:completionHandler:).
 
-### 客户端设置
+### Client Settings
 
-#### 使用 UIUserNotificationCategory
+#### Using UIUserNotificationCategory
 
 ```
 if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {NSMutableSet *categories = [NSMutableSet set];
@@ -293,7 +293,7 @@ if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {NSMutableSet *c
  
  action.authenticationRequired = YES;
  
- //YES 显示为红色，NO 显示为蓝色
+ //YES displays red, NO displays blue
  action.destructive = NO;
  
  NSArray *actions = @[action];
@@ -304,7 +304,7 @@ if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {NSMutableSet *c
 }
 ```
 
-#### 使用 UIUserNotificationType
+#### Using UIUserNotificationType
 
 ```
 if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {[APService registerForRemoteNotificationTypes:(UIUserNotificationTypeBadge | UIUserNotificationTypeSound | UIUserNotificationTypeAlert)                      categories:categories];
@@ -312,7 +312,7 @@ if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {[APService regi
 }
 ```
 
-#### 使用回调函数
+#### Using Callback Function
 
 ```
 // Called when your app has been activated by the user selecting an action from
@@ -324,9 +324,9 @@ if ([[UIDevice currentDevice].systemVersion floatValue] >= 8.0) {[APService regi
   completionHandler:(void (^)())completionHandler {}
 ```
 
-### 服务端设置
+### Server Settings
 
-服务端 payload 格式:aps 增加 category 字段，当该字段与客户端 UIMutableUserNotificationCategory 的 identifier 匹配时，触发设定的 action 和 button 显示。
+Server side payload format: aps adds category field, when this field matches client UIMutableUserNotificationCategory's identifier, triggers set actions and button display.
 
 ```
 payload example:
@@ -337,53 +337,53 @@ payload example:
 ## iOS 7 Background Remote Notification
 
 
-本次 iOS 7 在推送方面最大的变化就是允许，应用收到通知后在后台（background）状态下运行一段代码，可用于从服务器获取内容更新。功能使用场景：（多媒体）聊天，Email 更新，基于通知的订阅内容同步等功能，提升了终端用户的体验。
+Biggest change in iOS 7 push aspect is allowing application to run a piece of code in background state after receiving notification, can be used to get content updates from server. Function usage scenarios: (multimedia) chat, Email updates, notification-based subscription content synchronization functions, improving end-user experience.
 
-Remote Notifications 与之前版本的对比可以参考下面两张 Apple 官方的图片便可一目了然。
+Comparison of Remote Notifications with previous versions can be seen at a glance by referring to following two Apple official images.
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/iOS6_push.jpg)
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/iOS7.png)
 
-如果只携带 content-available: 1 不携带任何 badge，sound 和消息内容等参数，则可以不打扰用户的情况下进行内容更新等操作即为“Silent Remote Notifications”。
+If only carrying content-available: 1 without carrying any badge, sound and message content parameters, can perform content updates without disturbing users, which is "Silent Remote Notifications".
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/silent.png)
 
 
-### 客户端设置
+### Client Settings
 
-#### 开启 Remote notifications
+#### Enable Remote notifications
 
-需要在 Xcode 中修改应用的 Capabilities 开启 Remote notifications，请参考下图：
+Need to modify application's Capabilities in Xcode to enable Remote notifications, please refer to figure:
 
 ![](https://img.jiguang.cn/docs/2021/jpush/client/image/Snip20131119_1.png)
 
-#### 修改通知处理函数
+#### Modify Notification Handler Function
 
-当注册了 Backgroud Modes -> Remote notifications 后，notification 处理函数一律切换到下面函数，后台推送代码也在此函数中调用。
+After registering Background Modes -> Remote notifications, notification handler function all switch to following function, background push code is also called in this function.
 
-	- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler；
+	- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler;
 
-### 服务端推送设置
+### Server Push Settings
 
-推送消息携带 content-available: 1 是 Background 运行的必须参数，如果不携带此字段则与 iOS7 之前版本的普通推送一样。
+Pushing message carrying content-available: 1 is necessary parameter for Background running, if not carrying this field then same as normal push before iOS7 version.
 
-#### 使用 Web Portal 推送
+#### Using Web Portal Push
 
-在“可选设置内”选择对应的参数。
+Select corresponding parameters in "Optional Settings".
 
 ![](https://img.jiguang.cn/docs/2021/jpush/client/image/push.png)
 
-#### 使用 API 推送
+#### Using API Push
 
-只需在 [Push API v3](/jpush/server/push/rest_api_v3_push#ios) 的 ios 内附加 content-available":true 字段即可
+Just need to attach content-available":true field in ios of [Push API v3](/jpush/server/push/rest_api_v3_push#ios)
 
-### 限制与注意
+### Limitations and Notes
 
-+ “Silent Remote Notifications”是在 Apple 的限制下有一定的频率控制，但具体频率不详。所以并不是所有的 “Silent Remote Notifications” 都能按照预期到达客户端触发函数。
-+ “Background”下提供给应用的运行时间窗是有限制的，如果需要下载较大的文件请参考 Apple 的 NSURLSession 的介绍。
-+ “Background  Remote Notification”  的前提是要求客户端处于 Background 或 Suspended 状态，如果用户通过 App Switcher 将应用从后台 Kill 掉应用将不会唤醒应用处理 background 代码。
++ "Silent Remote Notifications" has certain frequency control under Apple's limitations, but specific frequency not detailed. So not all "Silent Remote Notifications" can reach client to trigger function as expected.
++ Runtime window provided to application under "Background" is limited, if need to download larger files please refer to Apple's NSURLSession introduction.
++ Premise of "Background Remote Notification" is that client needs to be in Background or Suspended state, if user kills application from background through App Switcher, application will not wake up to process background code.
 
-更详细的说明资料请查阅 Apple 官方的 iOS 开发文档。
+For more detailed information please refer to Apple's official iOS development documentation.
 
 

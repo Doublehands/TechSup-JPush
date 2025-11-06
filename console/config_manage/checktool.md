@@ -1,29 +1,29 @@
-# 排查工具
-排查工具包括消息查询和配额查询功能，通过查看消息的生命周期和厂商额度来判断消息是否正常下发，旨在帮助客户快速排查问题。
+# Troubleshooting Tools
+Troubleshooting tools include message query and quota query functions. By viewing message lifecycle and vendor quotas to determine whether messages are delivered normally. Aims to help customers quickly troubleshoot problems.
 
-## 消息查询
+## Message Query
 
-推送收不到时，可以进入【极光控制台】-【极光推送】-【管理工具】-【排查工具】-【消息查询】页面进行生命周期排查。<br />
+When push cannot be received, can enter【JiGuang Console】-【JiGuang Push】-【Management Tools】-【Troubleshooting Tools】-【Message Query】page for lifecycle troubleshooting.<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799891981372.jpg)
 
-输入 Message ID 和 Registration ID，点击查询即可查看消息的生命周期，查询结果如下图：<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799893880407.jpg)
+Input Message ID and Registration ID, click query to view message lifecycle. Query result as shown below:<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799893880407.jpg)
 
 
-> 消息生命周期：如果发送失败，会在相应的失败环节展示错误码+错误提示信息。<br />
-> 特殊消息生命周期：如果消息类型为通知消息+自定义消息，则消息生命周期会产生两条分叉路径。<br />
-> 消息基本信息：展示消息类型、发送策略和消息体，点击消息体可以查看消息体 json。<br />
-> 设备基本信息：展示通知权限开关状态、厂商注册情况、最近在线时间等设备基本信息。<br />
+> Message Lifecycle: If sending fails, will display error code + error prompt information at corresponding failure stage.<br />
+> Special Message Lifecycle: If message type is notification message + custom message, message lifecycle will produce two branch paths.<br />
+> Message Basic Information: Display message type, sending strategy and message body. Click message body to view message body json.<br />
+> Device Basic Information: Display notification permission switch status, vendor registration status, recent online time and other device basic information.<br />
 
-### Message ID 获取方法
+### Message ID Acquisition Method
 
-#### 控制台获取
+#### Acquire Through Console
 
-进入【极光控制台】-【消息推送】-【推送管理】-【推送记录】页面，即可获取 Message ID。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799895562196.jpg)
+Enter【JiGuang Console】-【Message Push】-【Push Management】-【Push Records】page, can acquire Message ID.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799895562196.jpg)
 
 
-#### API 获取
+#### Acquire Through API
 
-API 调用后在应答参数中获取：
+Acquire in response parameters after API call:
 
 ```
 {
@@ -32,32 +32,32 @@ API 调用后在应答参数中获取：
 }
 ```
 
-### Registration ID 获取方法
+### Registration ID Acquisition Method
 
-客户端初始化 JPush 成功后，JPush 服务端会分配一个 Registration ID，作为此设备的标识（同一个手机不同 App 的 Registration ID 是不同的），因此排查时需要获取 Registration ID 定位问题，获取方法：[Android](/jpush/client/Android/android_api#获取-registrationid-api)、[iOS](/jpush/client/iOS/ios_api#获取-registrationid)。<br />
+After client successfully initializes JPush, JPush server will assign a Registration ID as identifier for this device (Registration ID is different for different Apps on same phone). Therefore need to obtain Registration ID to locate problems when troubleshooting. Acquisition methods: [Android](/jpush/client/Android/android_api#get-registrationid-api), [iOS](/jpush/client/iOS/ios_api#get-registrationid).<br />
 
-## 配额查询
+## Quota Query
 
-如果已经成功集成了厂商通道但推送没有走厂商通道时（VIP 默认推送策略为厂商通道优先），可以进入【极光控制台】-【消息推送】-【配置管理】-【排查工具】-【配额查询】页面，查看当前的厂商通道配额是否有剩余，若配额已全部消耗，当天的通知都将通过极光通道进行下发。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799894993075.jpg)
+If vendor channel已经successfully integrated but push does not go through vendor channel (VIP default push strategy is vendor channel priority), can enter【JiGuang Console】-【Message Push】-【Configuration Management】-【Troubleshooting Tools】-【Quota Query】page to view whether current vendor channel quota has remaining. If quota is fully consumed, notifications for that day will all be delivered through JiGuang channel.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16799894993075.jpg)
 
 
-### 查询频率说明
+### Query Frequency Description
 
-| 厂商品牌 | 当日配额查询                | 最新余量（厂商）查询       | 实时余量（极光）计算逻辑             |
+| Vendor Brand | Daily Quota Query                | Latest Balance (Vendor) Query       | Real-time Balance (JiGuang) Calculation Logic             |
 | -------- | --------------------------- | -------------------------- | ------------------------------------ |
-| 小米     | 支持，间隔 10min 查询并记录 | 支持，间隔 300s 查询并记录 | 最新余量-提交成功数量，30s 计算 1 次 |
-| OPPO     | 支持，间隔 10min 查询并记录 | 支持，间隔 300s 查询并记录 | 最新余量-提交成功数量，30s 计算 1 次 |
-| vivo     | 支持，间隔 10min 查询并记录 | 支持，间隔 300s 查询并记录 | 最新余量-提交成功数量，30s 计算 1 次 |
-| 华为     | 不支持，当前未查询          | 不支持，当前未查询         | 不计算配额直接下发                   |
-| 魅族     | 不支持，当前未查询          | 不支持，当前未查询         | 不计算配额直接下发                   |
-| 华硕     | 不支持，当前未查询          | 不支持，当前未查询         | 不计算配额直接下发                   |
-| FCM      | 不支持，当前未查询          | 不支持，当前未查询         | 不计算配额直接下发                   |
+| Xiaomi     | Support, query and record every 10min | Support, query and record every 300s | Latest balance - successfully submitted quantity, calculated once every 30s |
+| OPPO     | Support, query and record every 10min | Support, query and record every 300s | Latest balance - successfully submitted quantity, calculated once every 30s |
+| vivo     | Support, query and record every 10min | Support, query and record every 300s | Latest balance - successfully submitted quantity, calculated once every 30s |
+| Huawei     | Not supported, currently not queried          | Not supported, currently not queried         | Deliver directly without calculating quota                   |
+| Meizu     | Not supported, currently not queried          | Not supported, currently not queried         | Deliver directly without calculating quota                   |
+| Asus     | Not supported, currently not queried          | Not supported, currently not queried         | Deliver directly without calculating quota                   |
+| FCM      | Not supported, currently not queried          | Not supported, currently not queried         | Deliver directly without calculating quota                   |
 
 
 
-## 设备查询
+## Device Query
 
-支持查询设备在线状态、注册到极光服务器的时间、通知开关状态、是否支持走厂商下发，以及厂商Token信息；可以进入【极光控制台】-【极光推送】-【管理工具】-【排查工具】-【设备查询】页面进行查询。<br />
+Supports querying device online status, time registered to JiGuang server, notification switch status, whether supports vendor delivery, and vendor Token information. Can enter【JiGuang Console】-【JiGuang Push】-【Management Tools】-【Troubleshooting Tools】-【Device Query】page for query.<br />
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/deviceinfo00.png)
 
-输入 Registration ID，点击查询即可查看设备信息，查询结果如下图：<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/deviceinfo01.png)
+Input Registration ID, click query to view device information. Query result as shown below:<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/deviceinfo01.png)

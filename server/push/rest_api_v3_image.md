@@ -1,127 +1,127 @@
-# 图片 API
+# Image API
 
 
-## 概述
+## Overview
 
-### 功能说明
-需要结合Push Android SDK v3.9.0及其以上版本配套使用。开发者提交图片或者网络资源 URL 至极光服务器，极光会根据开发者需求对接适配各个厂商，同时开发者将从极光得到对应资源的MediaID，该MediaID可于 [Push API v3](rest_api_v3_push/) 中使用，达到统一推送大图片、大图标和小图标的需求。
+### Feature Description
+Needs to be used in conjunction with Push Android SDK v3.9.0 and above. Developers submit images or network resource URLs to JPush server, JPush will adapt to various vendors according to developer needs, and at the same time developers will get the corresponding resource's MediaID from JPush. This MediaID can be used in [Push API v3](rest_api_v3_push/) to achieve unified push of large images, large icons and small icons.
 
 
 
-### 调用地址
+### API Domain
 https://api.jpush.cn/v3/images
 
-### 调用验证
-详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
-### 调用限制
-- 上传图片大小不超过 2M
-- 图片默认最多保存30天（从 2023-08-31 号开始实施，请开发者关注）
-    - 特别说明：一个图片对应一个图片资源media_id
-- API 请求频率限制与 [Push API v3](rest_api_v3_push/) 接口共享
+### Call Restrictions
+- Uploaded image size should not exceed 2M
+- Images are saved for up to 30 days by default (implemented from August 31, 2023, please pay attention developers)
+    - Special note: One image corresponds to one image resource media_id
+- API request frequency limit is shared with [Push API v3](rest_api_v3_push/) interface
 
-### 各通道支持及要求情况
-1. 该接口可适配的厂商通道有：极光、OPPO、华为、荣耀以及FCM；
-2. 小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能；
-3. 目前该接口暂不提供存储文件服务，故请确保提交的图片资源可被访问且符合要求；
-4. 不同通道对不同类型的图片支持情况不同，具体如下表格所示：
+### Channel Support and Requirements
+1. Vendor channels that this interface can adapt to: JPush, OPPO, Huawei, Honor and FCM;
+2. Starting from August 2023, Xiaomi officially no longer supports dynamically setting small icons, right icons, and large images during push on new devices/systems, and is gradually covering historical devices and applications, which means it no longer supports dynamically setting small icons, right icons, and large images during push;
+3. Currently, this interface does not provide file storage services, so please ensure that the submitted image resources can be accessed and meet the requirements;
+4. Different channels have different support for different types of images, as shown in the following table:
 <div class="table-d" align="center">
     <table border="1" width="100%">
         <tr bgcolor="#D3D3D3">
             <th style="width:10%">&nbsp;</th>
-            <th>极光通道</th>
-            <th style="width:15%">小米</th>
+            <th>JPush Channel</th>
+            <th style="width:15%">Xiaomi</th>
             <th style="width:15%">OPPO</th>
-            <th>华为</th>
-            <th>荣耀</th>
+            <th>Huawei</th>
+            <th>Honor</th>
             <th>FCM</th>
         </tr>
         <tr>
-            <td>大图片</td>
+            <td>Large Image</td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
-                3. 支持本地资源路径,且必须是sdcard的相对路径,需要指定文件后缀<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
+                3. Supports local resource path, must be relative path of sdcard, need to specify file extension<br/>
             </td>
             <td> - </td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
             </td>
             <td> - </td>
             <td> - </td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
-                3. 支持本地资源路径,且必须是sdcard的相对路径,需要指定文件后缀<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
+                3. Supports local resource path, must be relative path of sdcard, need to specify file extension<br/>
             </td>
         </tr>
         <tr>
-            <td>大图标</td>
+            <td>Large Icon</td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
-                3. 支持位于drawable资源文件夹的图标路径,无需指定文件后缀<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
+                3. Supports icon path in drawable resource folder, no need to specify file extension<br/>
             </td>
             <td> - </td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
             </td>
             <td>
-                1. 支持https<br/>
+                1. Supports https<br/>
             </td>
             <td>
-                1. 支持https<br/>
+                1. Supports https<br/>
             </td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
-                3. 支持位于drawable资源文件夹的图标路径,无需指定文件后缀<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
+                3. Supports icon path in drawable resource folder, no need to specify file extension<br/>
             </td>
         </tr>
         <tr>
-            <td>小图标</td>
+            <td>Small Icon</td>
             <td>
-                1. 支持http<br/>
-                2. 支持https<br/>
-                3. 支持位于drawable资源文件夹的图标路径,无需指定文件后缀<br/>
+                1. Supports http<br/>
+                2. Supports https<br/>
+                3. Supports icon path in drawable resource folder, no need to specify file extension<br/>
             </td>
             <td> - </td>
             <td> - </td>
             <td>
-                1. 支持本地资源路径,且必须提交以 /raw/ 开头的路径,无需指定文件后缀
+                1. Supports local resource path, must submit path starting with /raw/, no need to specify file extension
             </td>
             <td>
-                1. 支持本地资源路径,且必须提交以 /raw/ 开头的路径,无需指定文件后缀
+                1. Supports local resource path, must submit path starting with /raw/, no need to specify file extension
             </td>
             <td> - </td>
         </tr>
     </table>
 </div>
 
-**备注：以上都仅支持 jpg 、 jpeg 以及 png 格式的资源。**
+**Note: All above only support jpg, jpeg and png format resources.**
 
 
 
 
 
-## 新增图片（URL方式）
+## Add Image (URL Method)
 
-### 调用地址
+### API Address
 POST https://api.jpush.cn/v3/images/byurls
 
-### 功能说明
-通过指定网络图片资源的URL形式来新增一个适配
+### Feature Description
+Add an adaptation by specifying the URL of network image resources
 
-### 调用示例
-**请求报头**
+### Request Example
+**Request Header**
 ```
 > POST /v3/images/byurls HTTP/1.1
 > Content-Type: application/json
 > Authorization: Basic MjhhMTBjMDkwNGI1Y2Q2MjJhYWRhZWIxOmU5ZmFhMmM5NzYzZGViZDIwZTdkZTFlYg==
 ```
-**请求数据**
+**Request Data**
 ```
 {
     "image_type": 2,
@@ -132,114 +132,114 @@ POST https://api.jpush.cn/v3/images/byurls
     "honor_image_url": "",
     "fcm_image_url": "",
     "jiguang_image_url": "https://xx.com/jiguang.jpg",
-    "hmos_image_url": "https://xx.com/hmos.jpg"     // 20240813新增，适配鸿蒙上传图片
+    "hmos_image_url": "https://xx.com/hmos.jpg"     // Added on August 13, 2024, adapt HarmonyOS upload image
 }
 ```
-完整的参数说明如下：
+Complete parameter description:
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
-            <th>关键字</th>
-            <th >选项</th>
-            <th >含义</th>
+            <th>Key</th>
+            <th >Option</th>
+            <th >Meaning</th>
         </tr>
         <tr >
             <td>image_type</td>
-            <td>必填</td>
-            <td>指定适配的图片类型：1大图片-2大图标-3小图标</td>
+            <td>Required</td>
+            <td>Specify adapted image type: 1-Large Image, 2-Large Icon, 3-Small Icon</td>
         </tr>
         <tr >
             <td>image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                公共的图片地址；<br/>
-                如果设置了该字段，则当其他字段不设置值时，将该字段的内容作为其他字段的默认值；<br/>
-                例如：仅该字段以及极光字段有值，而小米、OPPO字段无值，则小米、OPPO字段值将被设置成与该字段值相同，但不会改变极光字段值。<br/>
+                Common image address;<br/>
+                If this field is set, when other fields are not set, the content of this field will be used as the default value for other fields;<br/>
+                For example: Only this field and JPush field have values, while Xiaomi and OPPO fields have no values, then Xiaomi and OPPO field values will be set to the same as this field value, but will not change JPush field value.<br/>
             </td>
         </tr>
         <tr >
             <td>jiguang_image_url</td>
-            <td>可选</td>
-            <td>配置极光通道的图片地址</td>
+            <td>Optional</td>
+            <td>Configure image address for JPush channel</td>
         </tr>
         <tr >
             <td>xiaomi_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置小米通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通小米厂商通道，则不对该字段做处理；<br/>
-                本接口将会对该地址的图片资源自动进行尺寸的调整和压缩，以适配小米对该图片的要求，其要求具体见参考；<br/>
-                若提交的图片资源尺寸不符，则进行等比例缩放且以留白的形式进行调整，而不会对图片进行剪裁；若适配调整失败，将返回错误；建议提交与要求相符的图片资源，小米厂商对该图片要求请参考 <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">小米-图片上传</a>。<br/>小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+                Configure image address for Xiaomi channel;<br/>
+                If your application has not opened Xiaomi vendor channel through JPush platform, this field will not be processed;<br/>
+                This interface will automatically adjust the size and compression of the image resource at this address to adapt to Xiaomi's requirements for the image, see reference for specific requirements;<br/>
+                If the submitted image resource size does not match, it will be scaled proportionally and adjusted with blank space, without cropping the image; if adaptation adjustment fails, an error will be returned; it is recommended to submit image resources that meet the requirements, please refer to <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">Xiaomi-Image Upload</a> for Xiaomi vendor's image requirements.<br/>Starting from August 2023, Xiaomi officially no longer supports dynamically setting small icons, right icons, and large images during push on new devices/systems, and is gradually covering historical devices and applications, which means it no longer supports dynamically setting small icons, right icons, and large images during push.
             </td>
         </tr>
         <tr>
             <td>oppo_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置适配OPPO通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通OPPO厂商通道，则不对该字段做处理；<br/>
-                本接口将会对该地址的图片资源自动进行尺寸的调整和压缩，以适配 OPPO 对该图片的要求，其要求具体见参考；<br/>
-                若提交的图片资源尺寸不符，则进行等比例缩放且以留白的形式进行调整，而不会对图片进行剪裁；若适配调整失败，将返回错误；建议提交与要求相符的图片资源，OPPO 厂商对该图片要求请参考 <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-图片上传</a>。
+                Configure image address for OPPO channel;<br/>
+                If your application has not opened OPPO vendor channel through JPush platform, this field will not be processed;<br/>
+                This interface will automatically adjust the size and compression of the image resource at this address to adapt to OPPO's requirements for the image, see reference for specific requirements;<br/>
+                If the submitted image resource size does not match, it will be scaled proportionally and adjusted with blank space, without cropping the image; if adaptation adjustment fails, an error will be returned; it is recommended to submit image resources that meet the requirements, please refer to <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-Image Upload</a> for OPPO vendor's image requirements.
             </td>
         </tr>
         <tr >
             <td>huawei_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置华为通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通华为厂商通道，则不对该字段做处理。<br/>
+                Configure image address for Huawei channel;<br/>
+                If your application has not opened Huawei vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>honor_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置荣耀通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通荣耀厂商通道，则不对该字段做处理。<br/>
+                Configure image address for Honor channel;<br/>
+                If your application has not opened Honor vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>fcm_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置 FCM 通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通 FCM 厂商通道，则不对该字段做处理。<br/>
+                Configure image address for FCM channel;<br/>
+                If your application has not opened FCM vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>hmos_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置鸿蒙厂商的图片地址；<br/>
-                如果您的应用没有通过极光平台开通鸿蒙厂商，则不对该字段做处理。<br/>
+                Configure image address for HarmonyOS vendor;<br/>
+                If your application has not opened HarmonyOS vendor through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
     </table>
 </div>
 
-**备注：**  
-1. `image_url`以及各通道的字段值不能同时为空；  
-2. 指定的厂商图片字段，仅在厂商支持相应图片类型的情况下被处理；如配置了华为厂商的大图片地址，由于华为厂商不支持大图片类型，则结果中华为字段将为空值。  
+**Note:**  
+1. `image_url` and each channel's field values cannot all be empty;  
+2. The specified vendor image field will only be processed when the vendor supports the corresponding image type; if configuring Huawei vendor's large image address, since Huawei vendor does not support large image type, the Huawei field in the result will be empty.  
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 Success Response Data
 {
-    "media_id": "jgmedia-2-14b23451-0001-41ce-89d9-987b465122da",   // 得到的结果 media_id ，推送时可将该id作为参数传递给 Push 推送接口，具体见参考
-    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // 适配 OPPO 要求后 OPPO 响应得到的 id
-    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // 适配小米要求后小米响应得到的图标地址，小2023.08 开始不再支持
-    "huawei_image_url": "https://xx.com/xx.jpg",    // 配置的华为图标地址
-    "honor_image_url": "https://xx.com/xx.jpg",    // 配置的荣耀图标地址
-    "fcm_image_url": "https://xx.com/xx.jpg",   // 配置的FCM图标地址
-    "jiguang_image_url": "https://xx.com/jiguang.jpg",   // 配置的极光通道的图标地址
-    "hmos_image_url": "https://xx.com/xx.jpg"    // 配置的鸿蒙图标地址，20240813新增
+    "media_id": "jgmedia-2-14b23451-0001-41ce-89d9-987b465122da",   // The resulting media_id, which can be passed as a parameter to the Push API when pushing, see reference for details
+    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // OPPO's id obtained after adapting to OPPO requirements
+    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // Icon address obtained from Xiaomi after adapting to Xiaomi requirements, Xiaomi no longer supports after August 2023
+    "huawei_image_url": "https://xx.com/xx.jpg",    // Configured Huawei icon address
+    "honor_image_url": "https://xx.com/xx.jpg",    // Configured Honor icon address
+    "fcm_image_url": "https://xx.com/xx.jpg",   // Configured FCM icon address
+    "jiguang_image_url": "https://xx.com/jiguang.jpg",   // Configured JPush channel icon address
+    "hmos_image_url": "https://xx.com/xx.jpg"    // Configured HarmonyOS icon address, added August 13, 2024
 }
 ```
-**失败返回**
+**Failure Response**
 ```
 HTTP/1.1 400 OK
 Content-Type: application/json; charset=utf-8
@@ -253,71 +253,71 @@ Failed Response Data
 }
 ```
 
-## 新增图片（文件方式）
+## Add Image (File Method)
 
-### 调用地址
+### API Address
 POST https://api.jpush.cn/v3/images/byfiles
 
-### 功能说明
-通过上传图片文件形式来新增一个适配，该接口目前仅支持小米和 OPPO 。
-> **注意：**小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+### Feature Description
+Add an adaptation by uploading image files, this interface currently only supports Xiaomi and OPPO.
+> **Note:** Starting from August 2023, Xiaomi officially no longer supports dynamically setting small icons, right icons, and large images during push on new devices/systems, and is gradually covering historical devices and applications, which means it no longer supports dynamically setting small icons, right icons, and large images during push.
 
-### 调用示例
+### Request Example
 ```
 curl  --request POST 'https://api.jpush.cn/v3/images/byfiles' --header 'Content-Type: multipart/form-data' --header 'Authorization: Basic MjhhMTBjMDkwNGI1Y2Q2MjJhYWRhZWIxOmU5ZmFhMmM5NzYzZGViZDIwZTdkZTFlYg=='  --form 'xiaomi_file=@/home/user/pictures/test_file1.jpg'  --form 'oppo_file=@/home/user/pictures/test_file2.jpg' --form 'image_type=1'
 ```
-完整的参数说明如下：
+Complete parameter description:
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
-            <th>关键字</th>
-            <th >选项</th>
-            <th >含义</th>
+            <th>Key</th>
+            <th >Option</th>
+            <th >Meaning</th>
         </tr>
         <tr >
             <td>image_type</td>
-            <td>必填</td>
-            <td>指定适配的图片类型：1大图片-2大图标-3小图标</td>
+            <td>Required</td>
+            <td>Specify adapted image type: 1-Large Image, 2-Large Icon, 3-Small Icon</td>
         </tr>
         <tr >
             <td>oppo_file</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                上传配置OPPO通道的图片文件；<br/>
-                本接口将会对该图片文件大小进行校验，若不适配 OPPO 对该图片的要求，则返回错误，OPPO 对该图片对要求参考 <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-图片上传</a>。
+                Upload image file configured for OPPO channel;<br/>
+                This interface will verify the image file size, if it does not meet OPPO's requirements for the image, an error will be returned, refer to <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-Image Upload</a> for OPPO's image requirements.
             </td>
         </tr>
         <tr >
             <td>xiaomi_file</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                上传配置小米通道的图片文件<br/>
-                本接口将会对该图片文件大小进行校验，若不适配小米对该图片的要求，则返回错误，小米对该图片对要求参考 <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">小米-图片上传</a>。<br/>小米从 2023.08 开始不再支持推送时动态设置小图标、右侧图标、大图片功能，开发者可不在设置此字段值。
+                Upload image file configured for Xiaomi channel<br/>
+                This interface will verify the image file size, if it does not meet Xiaomi's requirements for the image, an error will be returned, refer to <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">Xiaomi-Image Upload</a> for Xiaomi's image requirements.<br/>Starting from August 2023, Xiaomi no longer supports dynamically setting small icons, right icons, and large images during push, developers may not set this field value.
             </td>
         </tr>
     </table>
 </div>
 
-**备注：`oppo_file`和`xiaomi_file`不能同时为空。**
+**Note: `oppo_file` and `xiaomi_file` cannot both be empty.**
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 Success Response Data
 {
-    "media_id": "jgmedia-1-6d98e85f-d3a5-412a-bdec-de1b75bd3ad3",   // 得到的结果 media_id ，推送时可将该id作为参数传递给 Push 推送接口，具体见参考
-    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // 适配 OPPO 要求后 OPPO 响应得到的 id
-    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // 适配小米要求后小米响应得到的图标地址
+    "media_id": "jgmedia-1-6d98e85f-d3a5-412a-bdec-de1b75bd3ad3",   // The resulting media_id, which can be passed as a parameter to the Push API when pushing, see reference for details
+    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // OPPO's id obtained after adapting to OPPO requirements
+    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // Icon address obtained from Xiaomi after adapting to Xiaomi requirements
     "huawei_image_url": "",
     "honor_image_url": "",
     "fcm_image_url": "",
     "jiguang_image_url": ""
 }
 ```
-**失败返回**
+**Failure Response**
 ```
 HTTP/1.1 400 OK
 Content-Type: application/json; charset=utf-8
@@ -331,22 +331,22 @@ Failed Response Data
 }
 ```
 
-## 更新图片（URL方式）
+## Update Image (URL Method)
 
-### 调用地址
+### API Address
 PUT https://api.jpush.cn/v3/images/byurls/{mediaId}
 
-### 功能说明
-通过指定网络图片资源的URL形式来修改/更新适配结果
+### Feature Description
+Modify/update adaptation results by specifying the URL of network image resources
 
-### 调用示例
-**请求报头**
+### Request Example
+**Request Header**
 ```
 > PUT /v3/images/byurls/jgmedia-2-14b23451-0001-41ce-89d9-987b465122da HTTP/1.1
 > Content-Type: application/json
 > Authorization: Basic MjhhMTBjMDkwNGI1Y2Q2MjJhYWRhZWIxOmU5ZmFhMmM5NzYzZGViZDIwZTdkZTFlYg==
 ```
-**请求数据**
+**Request Data**
 ```
 {
     "oppo_image_url": "",
@@ -355,101 +355,101 @@ PUT https://api.jpush.cn/v3/images/byurls/{mediaId}
     "honor_image_url": "https://xx.com/new_honor.jpg",
     "fcm_image_url": "",
     "jiguang_image_url": "http://xx.com/new_jiguang.jpg",
-    "hmos_image_url": "https://xx.com/hmos.jpg"     // 适配鸿蒙更新图片，20240813新增
+    "hmos_image_url": "https://xx.com/hmos.jpg"     // Adapt HarmonyOS update image, added August 13, 2024
 }
 ```
-完整的参数说明如下：
+Complete parameter description:
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
-            <th>关键字</th>
-            <th >选项</th>
-            <th >含义</th>
+            <th>Key</th>
+            <th >Option</th>
+            <th >Meaning</th>
         </tr>
         <tr >
             <td>jiguang_image_url</td>
-            <td>可选</td>
-            <td>更新配置极光通道的图片地址</td>
+            <td>Optional</td>
+            <td>Update configured image address for JPush channel</td>
         </tr>
         <tr >
             <td>xiaomi_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置小米通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通小米厂商通道，则不对该字段做处理；<br/>
-                本接口将会对该地址的图片资源自动进行尺寸的调整和压缩，以适配小米对该图片的要求，其要求具体见参考；<br/>
-                若提交的图片资源尺寸不符，则进行等比例缩放且以留白的形式进行调整，而不会对图片进行剪裁；若适配调整失败，将返回错误；建议提交与要求相符的图片资源，小米厂商对该图片要求请参考 <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">小米-图片上传</a>。<br/>小米从 2023.08 开始不再支持推送时动态设置小图标、右侧图标、大图片功能，开发者可不在设置此字段值
+                Configure image address for Xiaomi channel;<br/>
+                If your application has not opened Xiaomi vendor channel through JPush platform, this field will not be processed;<br/>
+                This interface will automatically adjust the size and compression of the image resource at this address to adapt to Xiaomi's requirements for the image, see reference for specific requirements;<br/>
+                If the submitted image resource size does not match, it will be scaled proportionally and adjusted with blank space, without cropping the image; if adaptation adjustment fails, an error will be returned; it is recommended to submit image resources that meet the requirements, please refer to <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">Xiaomi-Image Upload</a> for Xiaomi vendor's image requirements.<br/>Starting from August 2023, Xiaomi no longer supports dynamically setting small icons, right icons, and large images during push, developers may not set this field value
             </td>
         </tr>
         <tr>
             <td>oppo_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置适配OPPO通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通OPPO厂商通道，则不对该字段做处理；<br/>
-                本接口将会对该地址的图片资源自动进行尺寸的调整和压缩，以适配 OPPO 对该图片的要求，其要求具体见参考；<br/>
-                若提交的图片资源尺寸不符，则进行等比例缩放且以留白的形式进行调整，而不会对图片进行剪裁；若适配调整失败，将返回错误；建议提交与要求相符的图片资源，OPPO 厂商对该图片要求请参考 <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-图片上传</a>。
+                Configure image address for OPPO channel;<br/>
+                If your application has not opened OPPO vendor channel through JPush platform, this field will not be processed;<br/>
+                This interface will automatically adjust the size and compression of the image resource at this address to adapt to OPPO's requirements for the image, see reference for specific requirements;<br/>
+                If the submitted image resource size does not match, it will be scaled proportionally and adjusted with blank space, without cropping the image; if adaptation adjustment fails, an error will be returned; it is recommended to submit image resources that meet the requirements, please refer to <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-Image Upload</a> for OPPO vendor's image requirements.
             </td>
         </tr>
         <tr >
             <td>huawei_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置华为通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通华为厂商通道，则不对该字段做处理。<br/>
+                Configure image address for Huawei channel;<br/>
+                If your application has not opened Huawei vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>honor_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置荣耀通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通荣耀厂商通道，则不对该字段做处理。<br/>
+                Configure image address for Honor channel;<br/>
+                If your application has not opened Honor vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>fcm_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置 FCM 通道的图片地址；<br/>
-                如果您的应用没有通过极光平台开通 FCM 厂商通道，则不对该字段做处理。<br/>
+                Configure image address for FCM channel;<br/>
+                If your application has not opened FCM vendor channel through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
         <tr >
             <td>hmos_image_url</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                配置鸿蒙厂商的图片地址；<br/>
-                如果您的应用没有通过极光平台开通鸿蒙厂商，则不对该字段做处理。<br/>
+                Configure image address for HarmonyOS vendor;<br/>
+                If your application has not opened HarmonyOS vendor through JPush platform, this field will not be processed.<br/>
             </td>
         </tr>
     </table>
 </div>
 
-**备注：**  
-1. 各通道的字段值不能同时为空；  
-2. 若未指定更新配置的厂商地址，则该厂商的配置结果保留更新前的值而不会被置空；  
-3. 若指定更新配置的厂商不支持对应类型，则该厂商的配置结果将保留更新前的值而不会被覆盖。  
+**Note:**  
+1. Each channel's field values cannot all be empty;  
+2. If the vendor address to be updated is not specified, the vendor's configuration result will retain the value before the update and will not be cleared;  
+3. If the vendor specified for update does not support the corresponding type, the vendor's configuration result will retain the value before the update and will not be overwritten.  
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 Success Response Data
 {
-    "media_id": "jgmedia-2-14b23451-0001-41ce-89d9-987b465122da",   // 更新的 media_id ，推送时可将该id作为参数传递给 Push 推送接口，具体见参考
-    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // 适配 OPPO 要求后 OPPO 响应得到的 id
-    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // 适配小米要求后小米响应得到的图标地址
-    "huawei_image_url": "https://xx.com/new_huawei.jpg",    // 配置的华为图标地址
-    "honor_image_url": "https://xx.com/new_honor.jpg",    // 配置的荣耀图标地址
-    "fcm_image_url": "https://xx.com/xx.jpg",   // 配置的FCM图标地址
-    "jiguang_image_url": "http://xx.com/new_jiguang.jpg",   // 配置的极光通道的图标地址
-    "hmos_image_url": "http://xx.com/new_hmos.jpg"   // 配置的鸿蒙通道的图标地址，20240813新增
+    "media_id": "jgmedia-2-14b23451-0001-41ce-89d9-987b465122da",   // Updated media_id, which can be passed as a parameter to the Push API when pushing, see reference for details
+    "oppo_image_url": "3653918_5f92b5739ae676f5745bcbf4",   // OPPO's id obtained after adapting to OPPO requirements
+    "xiaomi_image_url": "http://f6.market.xiaomi.com/download/MiPass/01fff50f50ba193f94074ec/d1671936d468383f.png",     // Icon address obtained from Xiaomi after adapting to Xiaomi requirements
+    "huawei_image_url": "https://xx.com/new_huawei.jpg",    // Configured Huawei icon address
+    "honor_image_url": "https://xx.com/new_honor.jpg",    // Configured Honor icon address
+    "fcm_image_url": "https://xx.com/xx.jpg",   // Configured FCM icon address
+    "jiguang_image_url": "http://xx.com/new_jiguang.jpg",   // Configured JPush channel icon address
+    "hmos_image_url": "http://xx.com/new_hmos.jpg"   // Configured HarmonyOS channel icon address, added August 13, 2024
 }
 ```
-**失败返回**
+**Failure Response**
 ```
 HTTP/1.1 400 OK
 Content-Type: application/json; charset=utf-8
@@ -464,66 +464,66 @@ Failed Response Data
 ```
 
 
-## 更新图片（文件方式）
+## Update Image (File Method)
 
-### 调用地址
+### API Address
 PUT https://api.jpush.cn/v3/images/byfiles/{mediaId}
 
-### 功能说明
-通过上传图片文件形式来修改/更新适配结果，该接口目前仅支持OPPO
-> **注意：**小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+### Feature Description
+Modify/update adaptation results by uploading image files, this interface currently only supports OPPO
+> **Note:** Starting from August 2023, Xiaomi officially no longer supports dynamically setting small icons, right icons, and large images during push on new devices/systems, and is gradually covering historical devices and applications, which means it no longer supports dynamically setting small icons, right icons, and large images during push.
 
-### 调用示例
+### Request Example
 ```
 curl  --request PUT 'https://api.jpush.cn/v3/images/byfiles/jgmedia-1-6d98e85f-d3a5-412a-bdec-de1b75bd3ad3' --header 'Content-Type: multipart/form-data' --header 'Authorization: Basic MjhhMTBjMDkwNGI1Y2Q2MjJhYWRhZWIxOmU5ZmFhMmM5NzYzZGViZDIwZTdkZTFlYg=='  --form 'xiaomi_file=@/home/user/pictures/test_file1.jpg'  --form 'oppo_file=@/home/user/pictures/test_file2.jpg'
 ```
-完整的参数说明如下：
+Complete parameter description:
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
-            <th>关键字</th>
-            <th >选项</th>
-            <th >含义</th>
+            <th>Key</th>
+            <th >Option</th>
+            <th >Meaning</th>
         </tr>
         <tr >
             <td>oppo_file</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                上传配置OPPO通道的图片文件；<br/>
-                本接口将会对该图片文件大小进行校验，若不适配 OPPO 对该图片的要求，则返回错误，OPPO 对该图片对要求参考 <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-图片上传</a>。
+                Upload image file configured for OPPO channel;<br/>
+                This interface will verify the image file size, if it does not meet OPPO's requirements for the image, an error will be returned, refer to <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11241">OPPO-Image Upload</a> for OPPO's image requirements.
             </td>
         </tr>
         <tr >
             <td>xiaomi_file</td>
-            <td>可选</td>
+            <td>Optional</td>
             <td>
-                上传配置小米通道的图片文件<br/>
-                本接口将会对该图片文件大小进行校验，若不适配小米对该图片的要求，则返回错误，小米对该图片对要求参考 <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">小米-图片上传</a>。<br/>小米从 2023.08 开始不再支持推送时动态设置小图标、右侧图标、大图片功能，开发者可不在设置此字段值。
+                Upload image file configured for Xiaomi channel<br/>
+                This interface will verify the image file size, if it does not meet Xiaomi's requirements for the image, an error will be returned, refer to <a href="https://dev.mi.com/console/doc/detail?pId=1278#4_4_2">Xiaomi-Image Upload</a> for Xiaomi's image requirements.<br/>Starting from August 2023, Xiaomi no longer supports dynamically setting small icons, right icons, and large images during push, developers may not set this field value.
             </td>
         </tr>
     </table>
 </div>
 
-**备注：`oppo_file`和`xiaomi_file`不能同时为空**
+**Note: `oppo_file` and `xiaomi_file` cannot both be empty**
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 Success Response Data
 {
-    "media_id": "jgmedia-1-6d98e85f-d3a5-412a-bdec-de1b75bd3ad3",   // 更新的 media_id ，推送时可将该id作为参数传递给 Push 推送接口，具体见参考
-    "oppo_image_url": "3653918_3_5f9a5f7cb3c87bf699b332a5",   // 适配 OPPO 要求后 OPPO 响应得到的 id
-    "xiaomi_image_url": "http://f8.market.xiaomi.com/download/MiPass/0dfdb5eba1bbb8d1671983fdb2be94074ec/8a350da36d46835768f17f48a6b12b2765cec115.png",     // 适配小米要求后小米响应得到的图标地址
+    "media_id": "jgmedia-1-6d98e85f-d3a5-412a-bdec-de1b75bd3ad3",   // Updated media_id, which can be passed as a parameter to the Push API when pushing, see reference for details
+    "oppo_image_url": "3653918_3_5f9a5f7cb3c87bf699b332a5",   // OPPO's id obtained after adapting to OPPO requirements
+    "xiaomi_image_url": "http://f8.market.xiaomi.com/download/MiPass/0dfdb5eba1bbb8d1671983fdb2be94074ec/8a350da36d46835768f17f48a6b12b2765cec115.png",     // Icon address obtained from Xiaomi after adapting to Xiaomi requirements
     "huawei_image_url": "",
     "honor_image_url": "",
     "fcm_image_url": "",
     "jiguang_image_url": ""
 }
 ```
-**失败返回**
+**Failure Response**
 ```
 HTTP/1.1 400 OK
 Content-Type: application/json; charset=utf-8
@@ -538,62 +538,62 @@ Failed Response Data
 ```
 
 
-## 状态码说明
+## Status Code Description
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr bgcolor="#D3D3D3">
             <th >Code</th>
-            <th >描述</th>
-            <th >详细解释</th>
+            <th >Description</th>
+            <th >Detailed Explanation</th>
             <th >HTTP Status Code</th>
         </tr>
         <tr >
             <td>1000</td>
-            <td>系统内部错误</td>
-            <td>服务器端内部逻辑错误，请稍后重试</td>
+            <td>System internal error</td>
+            <td>Server-side internal logic error, please retry later</td>
             <td>500</td>
         </tr>
         <tr >
             <td>1002</td>
-            <td>验证失败</td>
-            <td>缺少Authorization信息</td>
+            <td>Authentication failed</td>
+            <td>Missing Authorization information</td>
             <td>400</td>
         </tr>
         <tr >
             <td>1004</td>
-            <td>验证失败</td>
+            <td>Authentication failed</td>
             <td>
-                1. Authorization中的token格式错误<br/>
-                2. appkey无效<br/>
-                3. appkey与masterSecret不匹配<br/>
+                1. Token format in Authorization is incorrect<br/>
+                2. Invalid appkey<br/>
+                3. Appkey and masterSecret do not match<br/>
             </td>
             <td>401</td>
         </tr>
         <tr >
             <td>1102</td>
-            <td>缺少必要参数</td>
-            <td>缺少必要参数</td>
+            <td>Missing required parameter</td>
+            <td>Missing required parameter</td>
             <td>400</td>
         </tr>
         <tr >
             <td>1103</td>
-            <td>参数值不合法</td>
+            <td>Invalid parameter value</td>
             <td>
-               1. 上传文件太大<br/>
-               2. 文件格式不正确<br/>
-               3. 提交的 mediaId 无效<br/>
-               4. OPPO 上传图片数量超过了每天限制，限制数量为：大图每天最多上传 100 张，大图标每天最多上传 500 张，详情参考 <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11257">OPPO 官网说明</a>。<br/>
-               5. “the result is all of invalid”请检查是否开通配置了对应的厂商通道及图片类型是否支持<br/>
-               6. 其他错误</td>
+               1. Uploaded file is too large<br/>
+               2. File format is incorrect<br/>
+               3. Submitted mediaId is invalid<br/>
+               4. OPPO uploaded images exceed daily limit, limit is: up to 100 large images per day, up to 500 large icons per day, refer to <a href="https://open.oppomobile.com/new/developmentDoc/info?id=11257">OPPO Official Description</a> for details.<br/>
+               5. "the result is all of invalid" please check if the corresponding vendor channel is configured and if the image type is supported<br/>
+               6. Other errors</td>
             </td>
             <td>400</td>
         </tr>
         <tr >
             <td>1030</td>
-            <td>服务超时</td>
+            <td>Service timeout</td>
             <td>
-                1. 服务内部调用超时<br/>
-                2. 图片适配厂商响应超时<br/>
+                1. Service internal call timeout<br/>
+                2. Image adaptation vendor response timeout<br/>
             </td>
             <td>503</td>
         </tr>
@@ -604,11 +604,10 @@ Failed Response Data
 
 
 
-## 参考
-- HTTP 返回码：[HTTP-Status-Code](http_status_code/)
-- HTTP 规范参考：[HTTP 基本认证](http://zh.wikipedia.org/zh/HTTP基本认证)
-- 推送Push API：[Push API v3](rest_api_v3_push/)
-- OPPO图片要求说明：[OPPO-图片上传](https://open.oppomobile.com/new/developmentDoc/info?id=11241)
-- 华为下行消息图片说明：[华为-下行消息](https://developer.huawei.com/consumer/cn/doc/development/HMSCore-References-V5/https-send-api-0000001050986197-V5#ZH-CN_TOPIC_0000001050986197__section13271045101216)
-- 荣耀消息图片说明：[荣耀 API 接入文档](https://developer.hihonor.com/cn/doc/guides/100372)
-  
+## Reference
+- HTTP Status Code: [HTTP-Status-Code](http_status_code/)
+- HTTP Specification Reference: [HTTP Basic Authentication](http://zh.wikipedia.org/zh/HTTP基本认证)
+- Push API: [Push API v3](rest_api_v3_push/)
+- OPPO Image Requirements: [OPPO-Image Upload](https://open.oppomobile.com/new/developmentDoc/info?id=11241)
+- Huawei Downlink Message Image Description: [Huawei-Downlink Message](https://developer.huawei.com/consumer/cn/doc/development/HMSCore-References-V5/https-send-api-0000001050986197-V5#ZH-CN_TOPIC_0000001050986197__section13271045101216)
+- Honor Message Image Description: [Honor API Access Documentation](https://developer.hihonor.com/cn/doc/guides/100372)

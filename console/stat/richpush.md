@@ -1,13 +1,14 @@
-# 富媒体推送统计
-## 富媒体说明
-为了更好的传达信息，带来更丰富的用户互动，JPush 支持开发者发送图文并茂的通知。目前提供了模板和 URL 的方式发送富媒体消息，使用详情参考富媒体消息推送。
-## 统计说明
-进入【消息推送】-【统计分析】-【富媒体推送统计】页面，可以查看富媒体推送的趋势图数据和详细数据。
-> - 富媒体推送数量：Android 用户实际收到富媒体推送的数量合计。
-> - 富媒体用户点击数：用户通过点击通知栏消息进入应用的次数。
+# Rich Media Push Statistics
+## Rich Media Description
+To better convey information and bring richer user interaction, JPush supports developers sending notifications with images and text. Currently provides template and URL methods to send rich media messages, usage details refer to rich media message push.
+## Statistics Description
+Enter【Message Push】-【Statistical Analysis】-【Rich Media Push Statistics】page, can view trend chart data and detailed data of rich media push.
+> - Rich media push quantity: Total number of rich media pushes actually received by Android users.
+> - Rich media user clicks: Number of times users enter application by clicking notification bar messages.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426507074541.jpg)
 
-## 导出数据
-可以点击右侧“导出”下载详细数据。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426507253896.jpg)
+## Export Data
+Can click "Export" on right side to download detailed data.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/stat/assets/16426507253896.jpg)
+
 

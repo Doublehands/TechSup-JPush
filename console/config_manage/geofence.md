@@ -1,35 +1,35 @@
-# 地理围栏
-本文旨在指导用户如何在极光控制台上使用地理围栏功能。
-## 地理围栏说明
-地理围栏就是用一个虚拟的栅栏围出一个虚拟地理边界，当用户进入、离开或者在圈内这个区域时，手机可以接收自动通知；实现准确的消息推送，把有用的信息，在合适的地方，推送给合适的人。目前地理围栏只支持通过极光控制台进行推送。
-## 创建地理围栏
-1.进入【消息推送】-【配置管理】-【地理围栏】页面，点击“创建地理围栏”。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432674591709.jpg)
-<br />2.在搜索框输入需要定位的地址，在地图上点击地址即可创建地理围栏。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432674682936.jpg)
-<br />3.填写围栏名称和围栏半径。
-### 围栏设置
+# Geofence
+This document aims to guide users on how to use geofence function on JiGuang console.
+## Geofence Description
+Geofence is using a virtual fence to enclose a virtual geographic boundary. When users enter, leave or are inside this area, phones can receive automatic notifications. Achieves accurate message push, pushing useful information to right people in right places. Currently geofence only supports pushing through JiGuang console.
+## Create Geofence
+1. Enter【Message Push】-【Configuration Management】-【Geofence】page, click "Create Geofence".<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432674591709.jpg)
+<br />2. Input address that needs to be located in search box, click address on map to create geofence.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432674682936.jpg)
+<br />3. Fill in fence name and fence radius.
+### Fence Settings
 
-- 重复提醒：可以设置每周、每日、每条推送的频率，如果创建时未设置频率，则默认触发频率为：60 分钟，每条展示频率最小为 3 分钟，每 3 分钟进行递增。如：设置每条频率为 100 秒，则触发频率为 3 分钟；设置每条频率为 300 秒，则触发频率为 6 分钟。
-- 状态设置：代表触发条件为进入、离开、圈内。
-- 结束时间：地理围栏失效的时间。
-- 围栏类型：
-    - 触发展示：SDK 客户端触发地理围栏条件后，推送消息直接展示。<br /> 
-    - 触发回调（仅对 VIP 应用提供）：SDK 客户端触发地理围栏条件后，会将满足条件的客户端 registration_id 等信息和地理围栏 ID 值回调给用户，用以满足个性化推送场景。
+- Repeat Reminder: Can set frequency for weekly, daily, per push. If frequency not set during creation, default trigger frequency is: 60 minutes. Display frequency minimum per message is 3 minutes, increments every 3 minutes. For example: setting per message frequency to 100 seconds, trigger frequency is 3 minutes; setting per message frequency to 300 seconds, trigger frequency is 6 minutes.
+- Status Setting: Represents trigger condition is enter, leave, inside circle.
+- End Time: Time when geofence expires.
+- Fence Type:
+    - Trigger Display: After SDK client triggers geofence condition, push message displays directly.<br /> 
+    - Trigger Callback (only provided for VIP applications): After SDK client triggers geofence condition, will callback information such as client registration_id that meets conditions and geofence ID value to user, to meet personalized push scenarios.
   
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675164829.jpg)
 
-## 编辑地理围栏
-在【地理围栏】页面，点击“编辑”即可对已经创建的“地理围栏”进行修改。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675242905.jpg)
+## Edit Geofence
+On【Geofence】page, click "Edit" to modify already created "Geofence".<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675242905.jpg)
 
-## 删除地理围栏
-在【地理围栏】页面，点击“删除”，经过二次确认后即可删除该地理围栏。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675329130.jpg)
+## Delete Geofence
+On【Geofence】page, click "Delete", after secondary confirmation can delete this geofence.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675329130.jpg)
 
-## 使用地理围栏
-在【创建推送】页面，在【高级设置】模块选择需要推送的地理围栏，即可对触发条件的用户进行消息下发。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675417478.jpg)
+## Use Geofence
+On【Create Push】page, in【Advanced Settings】module select geofence that needs to be pushed, can deliver messages to users who trigger conditions.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675417478.jpg)
 
-## iOS 注意事项
-iOS 创建通知消息进行地理围栏下发时，实际是通过静默通知下发地理围栏信息。由于 iOS 14 及之后版本，静默通知有推送次数限制，直接下发通知消息会出现经常收不到推送的情况。因此建议创建自定义消息进行地理围栏推送：<br />1.创建自定义消息，客户端触发地理围栏回调后， APP 处理并展示自定义消息。<br />2.付费用户可以使用触发回调服务完成个性化推送。
+## iOS Precautions
+When iOS creates notification messages for geofence delivery, actually delivers geofence information through silent notifications. Due to iOS 14 and later versions, silent notifications have push quantity limits, directly delivering notification messages will often result in not receiving pushes. Therefore recommend creating custom messages for geofence push:<br />1. Create custom message, after client triggers geofence callback, APP processes and displays custom message.<br />2. Paid users can use trigger callback service to complete personalized push.
 
-- 创建地理围栏时，选择“触发回调”。
-- 创建自定义消息，当触发地理围栏回调后，SDK 将满足条件的 registration_id 等信息和地理围栏 ID 值回调给用服务器，用户可以根据回执信息完成个性化推送。详情[联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
+- When creating geofence, select "Trigger Callback".
+- Create custom message. When geofence callback is triggered, SDK will callback information such as registration_id that meets conditions and geofence ID value to user server. Users can complete personalized push based on receipt information. Details [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/config_manage/assets/16432675514049.jpg)

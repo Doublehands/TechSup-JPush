@@ -1,18 +1,18 @@
-# 厂商通道 SDK 集成指南
+# Vendor Channel SDK Integration Guide
 
-本文旨在指导客户使用自动集成的方式集成各个厂商通道的 SDK，实现离线推送。
->- SDK 下载详见 [资源下载](https://docs.jiguang.cn/jpush/resources)。
->- SDK 最新版本号参见 [更新日志](/jpush/jpush_changelog/updates_Android)。
+This document aims to guide customers to integrate various vendor channel SDKs using automatic integration to implement offline push.
+>- For SDK downloads, please see [Resource Downloads](https://docs.jiguang.cn/jpush/resources).
+>- For the latest SDK version, see [Change Log](/jpush/jpush_changelog/updates_Android).
 
-## 前提条件
+## Prerequisites
 
-集成厂商通道 SDK 需要先申请厂商通道相关参数，详情参考 [厂商通道参数申请指南](/jpush/client/Android/android_3rd_param) 。
+Integrating vendor channel SDKs requires first applying for vendor channel related parameters. For details, refer to [Vendor Channel Parameter Application Guide](/jpush/client/Android/android_3rd_param).
 
-## 小米通道集成指南
+## Xiaomi Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {  
@@ -28,45 +28,45 @@ allprojects {
 }
 ```
 
-### 配置依赖
+### Configure Dependencies
 
-在应用 module 的 gradle 中 dependencies 节点添加如下代码:
+Add the following code to the dependencies node in the application module's gradle:
 
 ```
 dependencies {
-    //厂商版本和 JPush SDK 版本保持一致
+    //Vendor version should match JPush SDK version
     implementation 'cn.jiguang.sdk.plugin:xiaomi:5.x.x'
 
-    //说明：JPush SDK v5.2.4 由于特殊原因，引用方式如下
+    //Note: For JPush SDK v5.2.4, due to special reasons, use the following reference method
     //implementation 'cn.jiguang.sdk.plugin:xiaomi:5.2.4.a'
 }
 ```
 
-### 配置参数
+### Configure Parameters
 
-在应用 module 的 gradle 中 defaultConfig 节点添加如下代码:
-> xiaomi-v5.5.3版本开始，小米的参数支持不添加前缀 “MI-”。
+Add the following code to the defaultConfig node in the application module's gradle:
+> Starting from xiaomi-v5.5.3, Xiaomi parameters support not adding the "MI-" prefix.
 
 ```
 manifestPlaceholders = [
-    // 设置manifest.xml中的变量
-    XIAOMI_APPKEY : "您的应用对应的小米的APPKEY",// 小米平台注册的appkey，xiaomi-v5.5.3版本开始，不需要添加前缀 “MI-”
-    XIAOMI_APPID : "您的应用对应的小米的APPID", // 小米平台注册的appid，xiaomi-v5.5.3版本开始，不需要添加前缀 “MI-”
+    // Set variables in manifest.xml
+    XIAOMI_APPKEY : "Your application's corresponding Xiaomi APPKEY",// Xiaomi platform registered appkey, starting from xiaomi-v5.5.3, no need to add "MI-" prefix
+    XIAOMI_APPID : "Your application's corresponding Xiaomi APPID", // Xiaomi platform registered appid, starting from xiaomi-v5.5.3, no need to add "MI-" prefix
 ]
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 -dontwarn com.xiaomi.push.**
 -keep class com.xiaomi.push.** { *; }
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 D/JIGUANG-JPush: [XMPlatformsReceiver] xiao mi push register success
@@ -74,24 +74,24 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:Tv3KBknVcnEaXnLe89MGEH3SWVgUYdLDYzJaST30IoIGATl2tv5eu6iuT/PTO0Mj
 ```
 
-### 小米通道测试方法
+### Xiaomi Channel Testing Method
 
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16481903561841.jpg)
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16481903561841.jpg)
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
-### 小米 Android 13 及其以上系统特殊说明
-- 根据小米官方说明，其 Android 13 及其以上版本，要求应用启动方式按照谷歌要求：显示调用必须精确匹配 Intent 过滤器，以确保应用在小米设备上的正常使用体验。<br/>
-    > 具体请查阅谷歌官方文档以了解更多关于 Android 13 及以上版本的 Intent 过滤器要求：[Google 官方文档 - Intent 过滤器](https://developer.android.google.cn/guide/components/intents-filters?hl=zh-cn#match-intent-filter)
+### Special Note for Xiaomi Android 13 and Above
+- According to Xiaomi official instructions, for Android 13 and above versions, applications are required to start in accordance with Google requirements: explicit calls must precisely match Intent filters to ensure normal application experience on Xiaomi devices.<br/>
+    > Please refer to Google's official documentation for more information about Intent filter requirements for Android 13 and above: [Google Official Documentation - Intent Filters](https://developer.android.google.cn/guide/components/intents-filters?hl=zh-cn#match-intent-filter)
 
-- 开发者调测建议：<br/>
-开发者可以在小米设备，开发者选项中，查找“应用兼容性变更”下的 ENFORCE_INTENTS_TO_MATCH_INTENT_FILTERS 开关，并在测试期间，考虑开启该选项，以确保应用在各种情况下都能正常运行。
+- Developer debugging suggestion:<br/>
+On Xiaomi devices, developers can find the ENFORCE_INTENTS_TO_MATCH_INTENT_FILTERS switch under "App Compatibility Changes" in Developer Options, and consider enabling this option during testing to ensure the application runs normally in all situations.
 
 
-## 华为通道集成指南
+## Huawei Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持和 agconnect 依赖。
+Configure mavenCentral support and agconnect dependency in the main gradle at the Project root directory.
 
 ```
 buildscript {
@@ -115,58 +115,58 @@ allprojects {
 }
 ```
 
-（可选）如果使用gradle 8.0版本，需要在项目级“gradle.properties”文件添加如下命令：
-> **说明**: 
-> 集成低于1.9.1.300版本的AGC插件，不支持兼容gradle 8.0版本，则需要执行此步骤。
+(Optional) If using gradle 8.0 version, add the following command to the project-level "gradle.properties" file:
+> **Note**: 
+> If integrating AGC plugin versions lower than 1.9.1.300, which do not support gradle 8.0 version compatibility, this step is required.
 
 ``` 
 apmsInstrumentationEnabled=false
 ``` 
 
 
-### 添加华为插件
+### Add Huawei Plugin
 
-在应用 module 的 build.gradle 文件底部添加 apply plugin 代码行，以启用 gradle 插件：
+Add the apply plugin code line at the bottom of the application module's build.gradle file to enable the gradle plugin:
 
 ```
 apply plugin: 'com.huawei.agconnect'
 ```
 
-### 配置依赖
+### Configure Dependencies
 
-在应用 module 的 gradle 中 dependencies 节点添加如下代码，可根据华为发布的版本更新选择最新版本:
+Add the following code to the dependencies node in the application module's gradle. You can select the latest version according to Huawei's version updates:
 
 ```
 dependencies {
-    //JPush Android SDK 4.6.0 以上版本更新华为 HMS SDK 版本为:6.3.0.304 及以上版本,接入要求：Android Studio 3.6.1 或更高版本、Android Gradle 插件 3.5.4 或更高版本。
-    //implementation 'com.huawei.hms:push:6.12.0.300'//5.9.0版本，不再需要配置，会自动拉取依赖包
+    //For JPush Android SDK 4.6.0 and above, update Huawei HMS SDK version to: 6.3.0.304 and above, integration requirements: Android Studio 3.6.1 or higher, Android Gradle plugin 3.5.4 or higher.
+    //implementation 'com.huawei.hms:push:6.12.0.300'//Starting from version 5.9.0, no need to configure, it will automatically pull dependencies
     
-    //厂商版本和 JPush SDK 版本保持一致
-    implementation 'cn.jiguang.sdk.plugin:huawei:5.x.x' //5.9.0版本开始会自动拉取华为依赖包
+    //Vendor version should match JPush SDK version
+    implementation 'cn.jiguang.sdk.plugin:huawei:5.x.x' //Starting from version 5.9.0, it will automatically pull Huawei dependency package
 }
 ```
 
-- 如果需要使用指定版本的 huawei sdk，可以使用如下命令，不再使用自动拉取匹配的huawei sdk
+- If you need to use a specific version of huawei sdk, you can use the following command, no longer using automatic pulling of matching huawei sdk
 ```
     implementation ('cn.jiguang.sdk.plugin:huawei:5.x.x') {
-       exclude group: 'cn.jiguang.sdk.plugin', module: 'huawei_th_push'   //不再使用自动拉取匹配的huawei sdk
+       exclude group: 'cn.jiguang.sdk.plugin', module: 'huawei_th_push'   //No longer use automatic pulling of matching huawei sdk
     }
-    implementation 'com.huawei.hms:push:6.12.0.300'               //使用指定的 huawei sdk 版本
+    implementation 'com.huawei.hms:push:6.12.0.300'               //Use specified huawei sdk version
 ```
 
-### 配置 agconnect-services.json 文件
+### Configure agconnect-services.json File
 
-参考 [厂商通道参数申请指南](/jpush/client/Android/android_3rd_param#华为参数获取) 获取 agconnect-services.json 文件，并配置到 app 目录下。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424126511793.jpg)
+Refer to [Vendor Channel Parameter Application Guide](/jpush/client/Android/android_3rd_param#华为参数获取) to obtain the agconnect-services.json file and configure it in the app directory.![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424126511793.jpg)
 
-### 配置签名证书
+### Configure Signing Certificate
 
-在 build.gradle 中配置在华为后台添加的指纹证书对应的签名。
-> HMS 服务必须要求 app 签名才能注册成功，可以在终端采用keytool -list -v -keystore keystorefileName 获取对应的指纹证书。
+Configure the signature corresponding to the fingerprint certificate added in Huawei backend in build.gradle.
+> HMS service requires app signature for successful registration. You can use keytool -list -v -keystore keystorefileName in terminal to obtain the corresponding fingerprint certificate.
 
 ```
 signingConfigs {
         release {
-            storeFile file("release.keystore")//签名文件的path
+            storeFile file("release.keystore")//Path of signing file
             storePassword "123456"
             keyAlias "android.keystore"
             keyPassword "123456"
@@ -186,9 +186,9 @@ buildTypes {
  }
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 -ignorewarnings
@@ -202,7 +202,7 @@ buildTypes {
 -keep class com.huawei.hms.**{*;}
 ```
 
-如果开发者使用了 AndResGuard，需要在混淆配置文件中加入 AndResGuard 白名单。
+If developers use AndResGuard, add AndResGuard whitelist to the obfuscation configuration file.
 
 ```
 "R.string.hms*",
@@ -220,9 +220,9 @@ buildTypes {
 "R.string.agc*"
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 I/JIGUANG-JPush: [HWPushHelper] get huawei token:IQAAAACy0aL1AABEZ3l2C7jluCGX5XriooCvoOwK9TrjG1MTpH0CD47WPXFcAbtt3DdOeOPvX6d7xfAVctoyaOCGKRllRa-0RBP7WQrYI6SxnOp1GA
@@ -232,16 +232,16 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:IQAAAACy0aL1AABEZ3l2C7jluCGX5XriooCvoOwK9TrjG1MTpH0CD47WPXFcAbtt3DdOeOPvX6d7xfAVctoyaOCGKRllRa-0RBP7WQrYI6SxnOp1GA
 ```
 
-### 华为通道测试方法
+### Huawei Channel Testing Method
 
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppID、AppSecret、DefaultTitle，并点击“启用”![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424113891462.jpg)
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppID, AppSecret, DefaultTitle, and click "Enable"![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424113891462.jpg)
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
-## 魅族通道集成指南
+## Meizu Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {  
@@ -257,54 +257,54 @@ allprojects {
 }
 ```
 
-### 配置依赖
+### Configure Dependencies
 
-在应用 module 的 gradle 中 dependencies 节点添加如下代码:
+Add the following code to the dependencies node in the application module's gradle:
 
 ```
 dependencies {
-  //厂商版本和JPush SDK版本保持一致
+  //Vendor version should match JPush SDK version
   implementation 'cn.jiguang.sdk.plugin:meizu:5.x.x'
 
-  //说明：JPush SDK v5.2.4 由于特殊原因，引用方式如下
+  //Note: For JPush SDK v5.2.4, due to special reasons, use the following reference method
   //implementation 'cn.jiguang.sdk.plugin:meizu:5.2.4.a'
 }
 ```
-### 添加 aar（5.9.0版本开始，不再需要此步骤）
-<text style="color: red;">JPush Android SDK v5.9.0 开始，此步骤请忽略，不再需要单独引入 魅族 厂商的 aar 。</text>
+### Add aar (Starting from version 5.9.0, this step is no longer required)
+<text style="color: red;">Starting from JPush Android SDK v5.9.0, please ignore this step, no need to separately import Meizu vendor aar.</text>
 
-JPush Android SDK v5.2.2 开始，需要单独引入 魅族 厂商的 aar，步骤如下：<br/>
+Starting from JPush Android SDK v5.2.2, you need to separately import Meizu vendor aar, steps are as follows:<br/>
 
-- 下载 [极光官网 SDK](https://www.jiguang.cn/downloads/sdk/android) 。
-- 把 `jpush-android-xxx-release/third-push/meizu/libs`  下的 aar 文件拷贝到应用 `module/libs` 下。
+- Download [JiGuang Official SDK](https://www.jiguang.cn/downloads/sdk/android).
+- Copy the aar file from `jpush-android-xxx-release/third-push/meizu/libs` to the application `module/libs`.
 
     ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/meizu_guide.png)
 
-### 配置参数
+### Configure Parameters
 
-在应用 module 的 gradle 中 defaultConfig 节点添加如下代码:
-> 魅族的参数需要添加前缀 “MZ-”。
+Add the following code to the defaultConfig node in the application module's gradle:
+> Meizu parameters need to add the "MZ-" prefix.
 
 ```
 manifestPlaceholders = [
-     // 设置manifest.xml中的变量
-     MEIZU_APPKEY : "MZ-您的应用对应的魅族的APPKEY", // 魅族平台注册的appkey
-     MEIZU_APPID : "MZ-您的应用对应的魅族的APPID", // 魅族平台注册的appid
+     // Set variables in manifest.xml
+     MEIZU_APPKEY : "MZ-Your application's corresponding Meizu APPKEY", // Meizu platform registered appkey
+     MEIZU_APPID : "MZ-Your application's corresponding Meizu APPID", // Meizu platform registered appid
 ]
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 -dontwarn com.meizu.cloud.**
 -keep class com.meizu.cloud.** { *; }
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 D/JIGUANG-JPush: [ActionHelper] doAction:third_action
@@ -312,16 +312,16 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:DDI5c060475064d447b40670206756d73605705037205
 ```
 
-### 魅族厂商测试方法
+### Meizu Vendor Testing Method
 
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114842075.jpg)
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424114842075.jpg)
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
-## vivo 通道集成指南
+## vivo Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {  
@@ -337,36 +337,36 @@ allprojects {
 }
 ```
 
-### 配置依赖
+### Configure Dependencies
 
-在应用 module 的 gradle 中 dependencies 节点添加如下代码:
+Add the following code to the dependencies node in the application module's gradle:
 
 ```
 dependencies{  
-    //厂商版本和 JPush SDK 版本保持一致
+    //Vendor version should match JPush SDK version
     implementation 'cn.jiguang.sdk.plugin:vivo:5.x.x'
 } 
 
-//特别说明：如果您使用的是 JPush Android SDK v5.2.0 版本，你需要按照如下写法进行
+//Special note: If you are using JPush Android SDK v5.2.0 version, you need to write as follows
 dependencies{
     implementation 'cn.jiguang.sdk.plugin:vivo:5.2.0.a'
 } 
 ```
 
-### 配置参数
+### Configure Parameters
 
-在应用 module 的 gradle 中 defaultConfig 节点添加如下代码:
+Add the following code to the defaultConfig node in the application module's gradle:
 
 ```
 manifestPlaceholders=[  
-    VIVO_APPKEY : "您的应用对应的VIVO的APPKEY", // VIVO平台注册的appkey
-    VIVO_APPID : "您的应用对应的VIVO的APPID", // VIVO平台注册的appid
+    VIVO_APPKEY : "Your application's corresponding VIVO APPKEY", // VIVO platform registered appkey
+    VIVO_APPID : "Your application's corresponding VIVO APPID", // VIVO platform registered appid
 ] 
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 D/JIGUANG-JPush: [PushMessageReceiver] Vivo regId:15723354120401574713525
@@ -375,9 +375,9 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:15723354120401574713525
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 -dontwarn com.vivo.push.**
@@ -385,28 +385,28 @@ I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:15723354120401574713525
 -keep class com.vivo.vms.**{*; }
 ```
 
-### vivo 通道测试方法
+### vivo Channel Testing Method
 
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、DefaultTitle，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122223374.jpg)
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, DefaultTitle, and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424122223374.jpg)
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
-> 若 vivo 未上架，推送测试时需要在 vivo 推送平台添加测试设备，并且只能通过 API 指定推送参数 push_mode 进行下发。
+> If vivo is not released to market, you need to add test devices on the vivo push platform during push testing, and can only deliver via API by specifying the push parameter push_mode.
 
 ```
 "third_party_channel": {
     "vivo": {
         "distribution": "ospush",
         "classification": 1,
-        "push_mode": 1//可选，2020/09/21 新增，对应 vivo 的 pushMode 字段,值为int 类型，值分别是：“0”表示正式推送；“1”表示测试推送，不填默认为0
+        "push_mode": 1//Optional, newly added on 2020/09/21, corresponds to vivo's pushMode field, value is int type, values are: "0" means official push; "1" means test push, default is 0 if not filled
     }
 }
 ```
 
-## OPPO 通道集成指南
+## OPPO Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {  
@@ -422,13 +422,13 @@ allprojects {
 }
 ```
 
-### 添加 aar （5.9.0版本开始，不再需要此步骤）
-JPush Android SDK v5.9.0 开始，此步骤请忽略，不再需要单独引入 OPPO 厂商的 aar 。
-JPush Android SDK v4.6.0 开始，需要单独引入 OPPO 厂商的 aar 。
-> 注意：3.1.0 需使用 JPush SDK 4.8.1 及以上的版本。
+### Add aar (Starting from version 5.9.0, this step is no longer required)
+Starting from JPush Android SDK v5.9.0, please ignore this step, no need to separately import OPPO vendor aar.
+Starting from JPush Android SDK v4.6.0, you need to separately import OPPO vendor aar.
+> Note: Version 3.1.0 requires JPush SDK 4.8.1 and above.
 
-- 下载 [极光官网 SDK](https://www.jiguang.cn/downloads/sdk/android) 。
-- 把 `jpush-android-xxx-release/third-push/oppo/libs`  下的 aar 文件拷贝到应用 `module/libs` 下。
+- Download [JiGuang Official SDK](https://www.jiguang.cn/downloads/sdk/android).
+- Copy the aar file from `jpush-android-xxx-release/third-push/oppo/libs` to the application `module/libs`.
 
 
 
@@ -436,41 +436,41 @@ JPush Android SDK v4.6.0 开始，需要单独引入 OPPO 厂商的 aar 。
 
 
 
-### 配置依赖
+### Configure Dependencies
 
-在应用 module 的 gradle 中 dependencies 节点添加如下代码:
+Add the following code to the dependencies node in the application module's gradle:
 
 ```
 dependencies{  
-    //厂商版本和 JPush SDK 版本保持一致
+    //Vendor version should match JPush SDK version
     implementation 'cn.jiguang.sdk.plugin:oppo:5.x.x'
 
-    //引入 libs 中的 aar，如果项目中有此依赖不需要重复引用
+    //Import aar from libs, no need to repeat if project already has this dependency
     implementation fileTree(include: ['*.jar','*.aar'], dir: 'libs')
 
-    //OPPO 3.1.0 aar 及其以上版本需要添加以下依赖
+    //OPPO 3.1.0 aar and above versions need to add the following dependencies
     implementation 'com.google.code.gson:gson:2.6.2'
-    //implementation 'commons-codec:commons-codec:1.6' //5.9.0版本开始，不再需要此配置
+    //implementation 'commons-codec:commons-codec:1.6' //Starting from version 5.9.0, no need for this configuration
     implementation 'androidx.annotation:annotation:1.1.0'
 } 
 ```
 
-### 配置参数
+### Configure Parameters
 
-在应用 module 的 gradle 中 defaultConfig 节点添加如下代码:
-> OPPO 的参数需要添加前缀 “OP-”。
+Add the following code to the defaultConfig node in the application module's gradle:
+> OPPO parameters need to add the "OP-" prefix.
 
 ```
 manifestPlaceholders=[  
-    OPPO_APPKEY : "OP-您的应用对应的OPPO的APPKEY", // OPPO平台注册的appkey
-    OPPO_APPID : "OP-您的应用对应的OPPO的APPID", // OPPO平台注册的appid
-    OPPO_APPSECRET: "OP-您的应用对应的OPPO的APPSECRET"//OPPO平台注册的appsecret
+    OPPO_APPKEY : "OP-Your application's corresponding OPPO APPKEY", // OPPO platform registered appkey
+    OPPO_APPID : "OP-Your application's corresponding OPPO APPID", // OPPO platform registered appid
+    OPPO_APPSECRET: "OP-Your application's corresponding OPPO APPSECRET"//OPPO platform registered appsecret
 ] 
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 -dontwarn com.coloros.mcsdk.**
@@ -483,9 +483,9 @@ manifestPlaceholders=[
 -keep class com.mcs.** { *; }
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 D/JIGUANG-JPush: [OPushCallback] OPush registerID is OnePlus_CN_0e3c2f966c9d01d4e2423cbc9e7598b6
@@ -494,18 +494,18 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:OnePlus_CN_0e3c2f966c9d01d4e2423cbc9e7598b6
 ```
 
-### OPPO 通道测试方法
+### OPPO Channel Testing Method
 
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：AppKey、AppID、AppSecret、MasterSecret/AppServerSecret、DefaultTitle，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123064073.jpg)
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: AppKey, AppID, AppSecret, MasterSecret/AppServerSecret, DefaultTitle, and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123064073.jpg)
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
-> 若应用未上架，需要在 OPPO 开放平台申请推送测试权限，每个应用每天可以推送1000条公信通道消息。
+> If the application is not released to market, you need to apply for push testing permission on OPPO Open Platform. Each application can push 1000 public channel messages per day.
 
-## FCM 通道集成指南
+## FCM Channel Integration Guide
 
-### 配置 mavenCentral 支持
+### Configure mavenCentral Support
 
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持和 google-services 依赖。
+Configure mavenCentral support and google-services dependency in the main gradle at the Project root directory.
 
 ```
 buildscript {
@@ -525,53 +525,53 @@ allprojects {
 }
 ```
 
-### 添加 FCM 插件
+### Add FCM Plugin
 
-在应用 module 的 build.gradle 文件底部添加 apply plugin 代码行，以启用 gradle 插件：
+Add the apply plugin code line at the bottom of the application module's build.gradle file to enable the gradle plugin:
 
 ```
 apply plugin: 'com.google.gms.google-services'
 ```
 
-### 配置依赖
+### Configure Dependencies
 
-- 方式一（在线依赖）：在应用 module 的 gradle 中 dependencies 节点添加如下代码:
+- Method 1 (Online dependency): Add the following code to the dependencies node in the application module's gradle:
 
 ```
 dependencies {
-    //厂商版本和 JPush SDK 版本保持一致
-    implementation 'cn.jiguang.sdk.plugin:fcm:5.x.x' //5.9.0版本开始会自动拉取FCM依赖包    
-    //implementation 'com.google.firebase:firebase-messaging:23.0.5'//5.9.0版本，不再需要配置，会自动拉取依赖包
+    //Vendor version should match JPush SDK version
+    implementation 'cn.jiguang.sdk.plugin:fcm:5.x.x' //Starting from version 5.9.0, it will automatically pull FCM dependency package    
+    //implementation 'com.google.firebase:firebase-messaging:23.0.5'//Starting from version 5.9.0, no need to configure, it will automatically pull dependencies
 }
 ```
-- 如果需要使用指定版本的 FCM sdk，可以使用如下命令，不再使用自动拉取匹配的FCM sdk
+- If you need to use a specific version of FCM sdk, you can use the following command, no longer using automatic pulling of matching FCM sdk
 ```
     implementation ('cn.jiguang.sdk.plugin:fcm:5.x.x') {
-       exclude group: 'cn.jiguang.sdk.plugin', module: 'fcm_th_push'   //不再使用自动拉取匹配的fcm sdk
+       exclude group: 'cn.jiguang.sdk.plugin', module: 'fcm_th_push'   //No longer use automatic pulling of matching fcm sdk
     }
-    implementation 'com.google.firebase:firebase-messaging:23.0.5'               //使用指定的 fcm sdk 版本
+    implementation 'com.google.firebase:firebase-messaging:23.0.5'               //Use specified fcm sdk version
 ```
 
-- 方式二（本地依赖）：下载本地包集成
+- Method 2 (Local dependency): Download local package integration
 
-本地包下载地址：[FCM本地依赖包](https://jverification-1307281694.cos.ap-guangzhou.myqcloud.com/scripts/fcm-23.2.0.zip) 
+Local package download address: [FCM Local Dependency Package](https://jverification-1307281694.cos.ap-guangzhou.myqcloud.com/scripts/fcm-23.2.0.zip) 
 
-### 配置 google-services.json文件
+### Configure google-services.json File
 
-参考 [厂商通道参数申请指南](/jpush/client/Android/android_3rd_param#创建应用-4) 获取 google-services.json 文件，并配置到 app 目录下。
+Refer to [Vendor Channel Parameter Application Guide](/jpush/client/Android/android_3rd_param#创建应用-4) to obtain the google-services.json file and configure it in the app directory.
 
-### 配置 FCM 通知图标
+### Configure FCM Notification Icon
 
-在 AndroidManifest.xml 中增加如下配置来设置 FCM 通知图标。
+Add the following configuration in AndroidManifest.xml to set the FCM notification icon.
 
 ```
 <meta-data android:name="com.google.firebase.messaging.default_notification_icon"  
-     android:resource="@drawable/您要配置的通知图标" />  
+     android:resource="@drawable/Your notification icon to configure" />  
 ```
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 D/JIGUANG-JPush: [FCMPushHelper] fcm token is success dj793yH_RO6FqNyKImQJYV:APA91bExj3PSVv50pwtl83LXVeB_HKOCSkyB6qCE12TIwIRl-RKiqCfXjvCshcqVrqn_8htlNBa8_A_8ixq7YIxfrloxig2BryZPCkunyx_z2drz0L-C2K8R7J8Yrojs61WCsF-BZj8h
@@ -580,18 +580,18 @@ D/JIGUANG-JPush: [ThirdPushManager] doAction,action:action_register_token,bundle
 I/JIGUANG-JPush: [ThirdPushManager] uploadRegID regid:dj793yH_RO6FqNyKImQJYV:APA91bExj3PSVv50pwtl83LXVeB_HKOCSkyB6qCE12TIwIRl-RKiqCfXjvCshcqVrqn_8htlNBa8_A_8ixq7YIxfrloxig2BryZPCkunyx_z2drz0L-C2K8R7J8Yrojs61WCsF-BZj8h
 ```
 
-### FCM 通道测试方法
+### FCM Channel Testing Method
 
-1.测试前置条件
+1. Testing Prerequisites
 
-- 手机系统有 GooglePlay 服务且版本不低于17.3.4。
-- 测试需要挂海外节点的VPN，手机网络可以正常访问谷歌。
-- 若使用国内手机测试，只能退到后台测试，不能关闭后台，国内厂商对系统做了调整，关后台会杀进程。
-- 删除 pushservice 多进程配置。
+- Mobile phone system has GooglePlay service and the version is not lower than 17.3.4.
+- Testing requires connecting to an overseas VPN node, and the phone network can normally access Google.
+- If testing with domestic phones, can only test in the background, cannot close the background. Domestic vendors have adjusted the system, closing the background will kill the process.
+- Remove pushservice multi-process configuration.
   ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16484361349433.jpg)
 
-2.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：App Secret，并点击“启用”。![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123793213.jpg)
-3.若在国内测试，需要在初始化之后设置国家码。
+2. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameter: App Secret, and click "Enable".![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424123793213.jpg)
+3. If testing in China, you need to set the country code after initialization.
 
 
 ```java
@@ -601,81 +601,81 @@ public class ExampleApplication extends Application {
         super.onCreate();
         JPushInterface.setDebugMode(true);
         
-      // 调整点一：调用启用推送业务功能代码前增加setAuth调用
-      boolean isPrivacyReady; // app根据是否已弹窗获取隐私授权来赋值
+      // Adjustment point 1: Add setAuth call before calling code to enable push business functionality
+      boolean isPrivacyReady; // app assigns value based on whether privacy authorization has been obtained through popup
       if(!isPrivacyReady){
-        // JCore 5.0.4之前版本需要显式设置false
-        if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // 5.0.4版本号对应504
+        // For versions before JCore 5.0.4, explicitly set false
+        if (JCoreInterface.getJCoreSDKVersionInt() < 504) { // version 5.0.4 corresponds to 504
           JCollectionAuth.setAuth(context, false);
         }
-        // 所有版本在未授权时都不应初始化SDK
+        // All versions should not initialize SDK when unauthorized
         return;
       }
       JPushInterface.init();
       JCoreInterface.testCountryCode("us");
 
-      // 调整点二：App用户同意了隐私政策授权，并且开发者确定要开启推送服务后调用
-      // JCore 5.0.4+会自动处理授权状态，可不需要显式设置true
+      // Adjustment point 2: Call after app user agrees to privacy policy authorization and developer confirms to enable push service
+      // JCore 5.0.4+ will automatically handle authorization status, no need to explicitly set true
       JCollectionAuth.setAuth(context, true);
     }
 }
 ```
 
-4.在极光后台查看推送的记录是 FCM 通道还是极光通道。
+4. Check in JiGuang backend whether the push record is FCM channel or JiGuang channel.
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16424128074026.jpg)
 
-## 华硕厂商通道
-### 功能描述
+## ASUS Vendor Channel
+### Function Description
 
-+ 集成厂商通道前请确保正确集成了极光 JPush 服务。
++ Before integrating vendor channel, please ensure JPush service is correctly integrated.
 
-+ 华硕系统通道功能已经深度嵌入到极光现有JPush SDK。
-  + 如果使用自动集成，开发者无需额外集成工作，只要使用的是 Android JPush SDK v3.5.6 及其以上版本，都自动支持。
-  + 如果使用手动集成，需要在配置清单中添加 AsusPushMessageReceiver：
++ ASUS system channel function is deeply embedded into existing JPush SDK.
+  + If using automatic integration, developers do not need additional integration work. As long as using Android JPush SDK v3.5.6 and above, all automatically support.
+  + If using manual integration, need to add AsusPushMessageReceiver in configuration manifest:
   `<receiver android:name="cn.jpush.android.asus.AsusPushMessageReceiver"></receiver>`
 
 
-+ 在华硕设备上 JPush 通道和华硕通道共存。
++ On ASUS devices, JPush channel and ASUS channel coexist.
 
-+ 华硕通道初始化后，JPush 平台已经支持的功能全部支持，推送和对接都通过极光平台进行，使用方式按照极光集成步骤来即可，开发者不需要额外对接其它平台。
++ After ASUS channel initialization, all functions supported by JPush platform are supported. Push and integration are all through JiGuang platform, just follow JiGuang integration steps. Developers do not need to integrate with other platforms additionally.
 
-### 华硕通道开启方法
+### ASUS Channel Enabling Method
 
-进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，点击“启用”。
+Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, click "Enable".
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16481899008371.jpg)
 
-***注：***  极光根据华硕系统版本间差异，现采取的方案是支持使用华硕服务系统，通知走华硕通道；对于不支持的机型或系统还是走极光通道。
+***Note:***  Based on differences between ASUS system versions, JiGuang adopts the solution of supporting ASUS service system, notifications go through ASUS channel; for unsupported models or systems, still use JiGuang channel.
 
-### 华硕支持机型和系统说明方式
+### ASUS Supported Models and System Description
 
-| 手机机型| 安卓版本| 系统版本|
+| Phone Model| Android Version| System Version|
 | ----------- | ---------- | --------------- |
 | ROG2 | Android 9 | 16.0640.1910.8 |
 | ROG3 | android 10 | 17.0823.2007.23 |
 | ROG5 | android 11 | 18.0810.2011.30 |
 | ROG5s| android 11 | 18.1220.2105.29 |
 | ROG6	| android 12| 32.2810.2209.195|
-| ROG6天玑版| android 12| 31.0840.0840.42|
+| ROG6 Dimensity Edition| android 12| 31.0840.0840.42|
 
-## 荣耀通道集成指南
+## Honor Channel Integration Guide
 
-### 使用限制
-+ 设备要求：荣耀设备 Magic UI 4.0+ ，不符合系统版本要求的设备将会注册华为通道。
+### Usage Restrictions
++ Device requirements: Honor devices Magic UI 4.0+, devices that do not meet system version requirements will register to Huawei channel.
 
-### 添加 Honor SDK 到项目中  
- + 在 third-push 目录下找到 honor 目录，从 libs 中拷贝其中的 aar 包至工程的 libs 目录下。
- + aar 包说明：
- 	* HiPushSdk-vxxx.aar  : honor 推送包
+### Add Honor SDK to Project  
+| + Find the honor directory under the third-push directory, copy the aar package from libs to the project's libs directory.
+| + aar package description:
+| 	* HiPushSdk-vxxx.aar  : honor push package
 
-### 配置 mavenCentral 支持
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+### Configure mavenCentral Support
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {
     repositories {
       ...
       mavenCentral()
-      maven { url 'https://developer.hihonor.com/repo' }//v5.9.0 开始需要添加
+      maven { url 'https://developer.hihonor.com/repo' }//Need to add starting from v5.9.0
       ...
     }
 }
@@ -684,73 +684,73 @@ allprojets {
     repositories {
         ...
         mavenCentral()
-        maven { url 'https://developer.hihonor.com/repo' }//v5.9.0 开始需要添加
+        maven { url 'https://developer.hihonor.com/repo' }//Need to add starting from v5.9.0
         ...
     }
 }
 ```
 
-### 添加 aar （5.9.0版本开始，不再需要此步骤）
-JPush Android SDK v5.9.0 开始，此步骤请忽略，不再需要单独引入 荣耀 厂商的 aar 。
-JPush Android SDK v4.7.0 开始，需要引入荣耀厂商 aar 。
-- 下载 [极光官网 SDK](https://www.jiguang.cn/downloads/sdk/android) 。
-- 把 `jpush-android-xxx-release/third-push/honor/libs` 下的 aar 文件拷贝到应用 `module/libs` 下。
+### Add aar (Starting from version 5.9.0, this step is no longer required)
+Starting from JPush Android SDK v5.9.0, please ignore this step, no need to separately import Honor vendor aar.
+Starting from JPush Android SDK v4.7.0, need to import Honor vendor aar.
+- Download [JiGuang Official SDK](https://www.jiguang.cn/downloads/sdk/android).
+- Copy the aar file from `jpush-android-xxx-release/third-push/honor/libs` to the application `module/libs`.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16939712968520.jpg)
 
 
-### 配置参数和依赖
-在项目 module 的 build.gradle 中添加如下代码:
+### Configure Parameters and Dependencies
+Add the following code to the project module's build.gradle:
 
 ```
   defaultConfig {
         ...
         manifestPlaceholders = [
                ...
-               HONOR_APPID : "您的应用对应的Honor的APP ID", // Honor平台注册的APP ID
+               HONOR_APPID : "Your application's corresponding Honor APP ID", // Honor platform registered APP ID
                ...
         ]
         ...
     }
   dependencies {
         ...
-        //厂商版本和 JPush SDK 版本保持一致
+        //Vendor version should match JPush SDK version
         implementation 'cn.jiguang.sdk.plugin:honor:5.x.x' 
-        //引入 libs 中的 aar，如果项目中有此依赖不需要重复引用
+        //Import aar from libs, no need to repeat if project already has this dependency
         implementation fileTree(include: ['*.jar','*.aar'], dir: 'libs')
         ...
   }
 
 ```
 
-***注1***：极光集成荣耀通道在 JPush Android SDK 4.7.0 添加，对应测试的荣耀 SDK 版本为：HiPushSdk-v6.0.4.101-release.aar、HiPushSdkCommon-v6.0.4.101-release.aar。
+***Note 1***: JiGuang integrated Honor channel added in JPush Android SDK 4.7.0, corresponding tested Honor SDK version: HiPushSdk-v6.0.4.101-release.aar, HiPushSdkCommon-v6.0.4.101-release.aar.
 
-***注2***：JPush Android SDK 4.8.1 升级荣耀 SDK 版本，对应版本为：HiPushSdk-6.0.4.200.aar、HiPushSdkCommon-6.0.4.200.aar。
+***Note 2***: JPush Android SDK 4.8.1 upgraded Honor SDK version, corresponding version: HiPushSdk-6.0.4.200.aar, HiPushSdkCommon-6.0.4.200.aar.
 
-***注3***：极光集成荣耀通道在 JPush Android SDK 4.8.3 添加，对应测试的荣耀 SDK 版本为：HiPushSdk-v7.0.1.103.aar(注意荣耀 SDK 只保留：HiPushSdk，原来的 HiPushSdkCommon 需要删掉)。
+***Note 3***: JiGuang integrated Honor channel added in JPush Android SDK 4.8.3, corresponding tested Honor SDK version: HiPushSdk-v7.0.1.103.aar (Note: Honor SDK only keeps HiPushSdk, the original HiPushSdkCommon needs to be deleted).
 
-***注4***： [荣耀 Push SDK 的官方文档](https://developer.hihonor.com/cn/kitdoc?category=%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1&kitId=11002&navigation=guides&docId=intergrate.md&token=)。
+***Note 4***: [Honor Push SDK Official Documentation](https://developer.hihonor.com/cn/kitdoc?category=%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1&kitId=11002&navigation=guides&docId=intergrate.md&token=).
 
-### 配置签名证书
+### Configure Signing Certificate
 
-在 build.gradle 中配置在荣耀后台添加的指纹证书对应的签名。
->- 荣耀服务必须要求 app 签名才能注册成功。
->- 可以在终端采用 keytool -list -v -keystore <签名文件的绝对路径> 获取对应的指纹证书。
->- 如果没有签名文件或密钥口令，也可以在终端采用 keytool -list -printcert -jarfile < Apk 文件的绝对路径> 获取对应的指纹证书。
+Configure the signature corresponding to the fingerprint certificate added in Honor backend in build.gradle.
+>- Honor service requires app signature for successful registration.
+>- You can use keytool -list -v -keystore <absolute path of signing file> in terminal to obtain the corresponding fingerprint certificate.
+>- If you don't have signing file or key password, you can also use keytool -list -printcert -jarfile <absolute path of Apk file> in terminal to obtain the corresponding fingerprint certificate.
   
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 [HonorPushHelper] get honor token:s18069ps301291893q1ssro2o40s1630-n262n542r9669q62o83s390306179rro-775875632-654-6105326555582-PA-0052993947080949113-5
 
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 
@@ -764,26 +764,26 @@ JPush Android SDK v4.7.0 开始，需要引入荣耀厂商 aar 。
   
 ```
 
-### 荣耀通道测试方法
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：App ID、Client ID、Client Secrect、App Secret，并点击“启用”。
+### Honor Channel Testing Method
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: App ID, Client ID, Client Secrect, App Secret, and click "Enable".
 
 ![](https://img.jiguang.cn/docs/2023/jpush/client/Android/assets/16546583507370.jpg)
 
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.
 
 
-## 蔚来通道集成指南
+## NIO Channel Integration Guide
 
-### 使用限制
-+ 设备要求：蔚来设备。
+### Usage Restrictions
++ Device requirements: NIO devices.
 
-### 添加 Nio SDK 到项目中   
- + 在 third-push 目录下找到 nio 目录，从 libs 中拷贝其中的 aar 包至工程的 libs 目录下。
- + aar 包说明：
- 	* niopush-sdk-vXX.aar  : nio 推送包
+### Add Nio SDK to Project   
+| + Find the nio directory under the third-push directory, copy the aar package from libs to the project's libs directory.
+| + aar package description:
+| 	* niopush-sdk-vXX.aar  : nio push package
 
-### 配置 mavenCentral 支持
-在 Project 根目录的主 gradle 中配置 mavenCentral 支持。（新建 project 默认配置就支持）
+### Configure mavenCentral Support
+Configure mavenCentral support in the main gradle at the Project root directory. (Newly created projects support it by default)
 
 ```
 buildscript {
@@ -803,62 +803,62 @@ allprojets {
 }
 ```
 
-### 添加 aar （5.9.0版本开始，不再需要此步骤）
-JPush Android SDK v5.9.0 开始，此步骤请忽略，不再需要单独引入 蔚来 厂商的 aar 。
-JPush Android SDK v5.6.0 开始，需要引入蔚来厂商 aar 。
-- 下载 [极光官网 SDK](https://www.jiguang.cn/downloads/sdk/android) 。
-- 把 `jpush-android-xxx-release/third-push/nio/libs` 下的 aar 文件拷贝到应用 `module/libs` 下。
+### Add aar (Starting from version 5.9.0, this step is no longer required)
+Starting from JPush Android SDK v5.9.0, please ignore this step, no need to separately import NIO vendor aar.
+Starting from JPush Android SDK v5.6.0, need to import NIO vendor aar.
+- Download [JiGuang Official SDK](https://www.jiguang.cn/downloads/sdk/android).
+- Copy the aar file from `jpush-android-xxx-release/third-push/nio/libs` to the application `module/libs`.
 
 ![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/nio01.png)
 
 
-### 配置参数和依赖
-在项目 module 的 build.gradle 中添加如下代码:
+### Configure Parameters and Dependencies
+Add the following code to the project module's build.gradle:
 
 ```
   defaultConfig {
         ...
         manifestPlaceholders = [
                ...
-               NIO_APPID : "您的应用对应的蔚来的APP ID", // NIO平台注册的APP ID
+               NIO_APPID : "Your application's corresponding NIO APP ID", // NIO platform registered APP ID
                ...
         ]
         ...
     }
   dependencies {
         ...
-        //厂商版本和 JPush SDK 版本保持一致
-        implementation 'cn.jiguang.sdk.plugin:nio:5.x.x' //5.9.0版本开始会自动拉取蔚来依赖包
-        //引入 libs 中的 aar，如果项目中有此依赖不需要重复引用
+        //Vendor version should match JPush SDK version
+        implementation 'cn.jiguang.sdk.plugin:nio:5.x.x' //Starting from version 5.9.0, it will automatically pull NIO dependency package
+        //Import aar from libs, no need to repeat if project already has this dependency
         implementation fileTree(include: ['*.jar','*.aar'], dir: 'libs')
         ...
   }
 
 ```
 
-***注1***：极光集成蔚来通道在 JPush Android SDK 5.6.0 添加，对应测试的蔚来 SDK 版本为：niopush-sdk-v1.0.aar。
+***Note 1***: JiGuang integrated NIO channel added in JPush Android SDK 5.6.0, corresponding tested NIO SDK version: niopush-sdk-v1.0.aar.
 
 
-### 配置签名证书
+### Configure Signing Certificate
 
-在 build.gradle 中配置在蔚来后台添加的指纹证书对应的签名。
->- 蔚来服务必须要求 app 签名才能注册成功。
->- 可以在终端采用 keytool -list -v -keystore <签名文件的绝对路径> 获取对应的指纹证书。
->- 如果没有签名文件或密钥口令，也可以在终端采用 keytool -list -printcert -jarfile < Apk 文件的绝对路径> 获取对应的指纹证书。
+Configure the signature corresponding to the fingerprint certificate added in NIO backend in build.gradle.
+>- NIO service requires app signature for successful registration.
+>- You can use keytool -list -v -keystore <absolute path of signing file> in terminal to obtain the corresponding fingerprint certificate.
+>- If you don't have signing file or key password, you can also use keytool -list -printcert -jarfile <absolute path of Apk file> in terminal to obtain the corresponding fingerprint certificate.
 
 
-### 集成结果判断
+### Integration Result Verification
 
-若集成成功，日志显示如下：
+If integration is successful, the log displays as follows:
 
 ```
 [NioPushHelper]onRegister rid=ChDAF4t2zkZzHW73lI-FopjvEAEYr7cEII-XQw==
 
 ```
 
-### 配置代码混淆
+### Configure Code Obfuscation
 
-如果使用了 proguard，为了防止误报的 warning 导致无法成功编译，需要在配置文件中加入以下内容：
+If using proguard, to prevent false positive warnings from causing compilation failure, add the following content to the configuration file:
 
 ```
 
@@ -872,9 +872,9 @@ JPush Android SDK v5.6.0 开始，需要引入蔚来厂商 aar 。
   
 ```
 
-### 蔚来通道测试方法
-1.进入【极光控制台】-【消息推送】-【推送设置】-【集成设置】页面，填写参数：App ID、Client ID、Client Secrect、App Secret，并点击“启用”。
+### NIO Channel Testing Method
+1. Go to [JiGuang Console] - [Push Notification] - [Push Settings] - [Integration Settings] page, fill in parameters: App ID, Client ID, Client Secrect, App Secret, and click "Enable".
 
 ![](https://img.jiguang.cn/docs/2025/jpush/client/Android/assets/nio_setting.png)
 
-2.杀死 App 进程后进行推送，如果能够收到推送，则表明厂商通道集成成功。
+2. Kill the App process and then push. If you can receive the push, it indicates that the vendor channel integration is successful.

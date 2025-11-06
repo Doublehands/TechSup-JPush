@@ -1,63 +1,63 @@
-# 告警设置
-## 概述
-开通推送服务告警功能，可以对推送业务的异常场景提前预警，让企业开发和运营人员在服务可能发生异常前提前感知并及时进行业务调整，避免影响自身业务。
->- 监控告警功能属于 VIP 客户功能，免费用户无法使用。
->- VIP 客户需要单独申请进行功能权限开通，不默认开通。
+# Alert Settings
+## Overview
+Enabling push service alert function can provide early warning for abnormal scenarios in push business. Allows enterprise development and operation personnel to perceive in advance before service may experience anomalies and timely make business adjustments to avoid affecting own business.
+>- Monitoring and alerting function is VIP customer function. Free users cannot use.
+>- VIP customers need to apply separately for function permission activation, not activated by default.
 
-## 开通告警
-进入【极光推送】-【推送设置】-【告警设置】-【基础设置】页面，点击「联系商务」进行申请。
+## Enable Alerts
+Enter【JiGuang Push】-【Push Settings】-【Alert Settings】-【Basic Settings】page, click「Contact Sales」to apply.
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16787610278406.jpg)
 
-开通成功后，可以进行基础设置和告警设置，页面显示如下：
+After successful activation, can perform basic settings and alert settings. Page display as follows:
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16787612445133.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16787613206243.jpg)
 
 
-## 设置说明
-### 基础设置
-基础设置支持设置告警时间、告警方式和接收列表，您可以根据业务需求设置告警。点击「编辑」开始设置，点击「保存」完成设置。
+## Settings Description
+### Basic Settings
+Basic settings support setting alert time, alert method and receiving list. You can set alerts according to business needs. Click「Edit」to start setting, click「Save」to complete setting.
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16787629089769.jpg)
-- 告警时间：
-    - 任何时间：无时间限制要求。
-    - 自定义时间：如果告警发生在自定义时间之外，则直接丢弃告警。
+- Alert Time:
+    - Any Time: No time limit requirements.
+    - Custom Time: If alert occurs outside custom time, directly discard alert.
 
-- 告警方式：目前支持短信、邮件、企业微信和钉钉这四种告警方式，由开发者自由选择和配置。
-| 告警方式 | 配置方式 |
+- Alert Method: Currently supports four alert methods: SMS, email, Enterprise WeChat and DingTalk. Developers freely choose and configure.
+| Alert Method | Configuration Method |
 |----------|----------|
-| 短信     | 将手机号码添加到接收者列表         |
-| 邮件     | 将邮箱地址添加到接收者列表         |
-| 企业微信 | 1. 需要在企业微信中创建 Bot 机器人，得到机器人 webhook 地址 <br/>2. 将 webhook 地址添加到接收者列表         |
-| 钉钉     | 1. 需要在钉钉中创建 Bot 机器人，得到机器人 webhook 地址 <br/>2. 将 webhook 地址添加到接收者列表         |
+| SMS     | Add phone number to recipient list         |
+| Email     | Add email address to recipient list         |
+| Enterprise WeChat | 1. Need to create Bot robot in Enterprise WeChat, get robot webhook address <br/>2. Add webhook address to recipient list         |
+| DingTalk     | 1. Need to create Bot robot in DingTalk, get robot webhook address <br/>2. Add webhook address to recipient list         |
 
-    - 企业微信 webhook 配置指引如下：
+    - Enterprise WeChat webhook configuration guide as follows:
      ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/wechat.png)  
 
-    - 钉钉 webhook 配置指引如下：
+    - DingTalk webhook configuration guide as follows:
      ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/dingtalk.png)  
 
 
-- 接收者列表：填写需要收到告警的接收者联系方式。
-    - 在接收者列表点击「添加 XX」- 填写手机号码 / 邮箱 /webhook 地址 - 点击「确认」，即可保存成功。
-    - 支持删除接收者，点击「删除」即可删除。
+- Recipient List: Fill in recipient contact information who needs to receive alerts.
+    - Click「Add XX」in recipient list - fill in phone number / email /webhook address - click「Confirm」to save successfully.
+    - Supports deleting recipients, click「Delete」to delete.
 
-### 告警设置
-进入【告警设置】页面，可以选择需要的告警进行开启；若需要自定义告警频率等设置，点击「设置」进行设置。
+### Alert Settings
+Enter【Alert Settings】page, can select needed alerts to enable. If need to customize alert frequency and other settings, click「Settings」to set.
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_setting/assets/16787652170793.jpg)
 
-详细的告警规则和支持的操作如下：
+Detailed alert rules and supported operations as follows:
 
-| 告警选项  | 告警规则  | 操作 |
+| Alert Option  | Alert Rule  | Operation |
 |---|---|---|
-|API 请求频率超限告警 |	各 API 接口实际使用频率 >= 允许使用频率的 100% 时触发告警  | 支持自定义告警频率 |
-| 广播次数超限告警	| 应用每天实际广播次数达到您自行设置的告警阈值时触发告警 | 支持自定义告警阈值 |
-| 定时任务数超限告警 | 应用执行中的有效定时任务总数达到您自行设置的告警阈值时触发告警 | 支持自定义告警阈值 |
-| 文件数超限告警 | 应用有效期内使用文件总数达到您自行设置的告警阈值时触发告警 | 支持自定义告警阈值 |
-| 厂商配额余量告警 | 极光平台会定期同步各厂商平台配额数据，当推送使用配额超过您自行设置的告警阈值时触发告警 | 支持自定义告警频率和告警阈值 |
-|API 请求成功率告警 | 极光服务端 Rest API 持续 5 分钟内成功率低于 99% 时进行告警。| 支持自定义告警频率 |
-| 厂商推送提交成功率告警 | 厂商推送请求提交到厂商（Apns、FCM、小米、华为、荣耀、OPPO、vivo、魅族、华硕）服务器持续 5 分钟内成功率低于 99% 时进行告警。| 支持自定义告警频率 |
-|IP 白名单监控告警 | 应用启用了 IP 白名单限制功能时生效，当发起推送请求的服务器不在配置的 IP 白名单时将产生告警。| 支持自定义告警频率 |
-|APNS 推送证书到期告警 |iOS 平台 APNs 推送证书到期前 90 天将产生告警。| 支持自定义告警频率 |
-| 在线用户数波动告警 | 每天（定义为 T）会判断 T-1 00:00:00 ～ 23:59:59 期间的在线用户数对比临界值的波动情况，当波动达到浮动比例时将触发告警。| 支持自定义告警门槛、上下浮动比例和告警频率 |
-| 新增用户数波动告警 | 每天（定义为 T）会判断 T-1 00:00:00 ～ 23:59:59 期间的新增用户数对比临界值的波动情况，当波动达到浮动比例时将触发告警。| 支持自定义告警门槛、上下浮动比例和告警频率 |
-| 送达数波动告警 | 每天（定义为 T）会判断 T-1  00:00:00 ～ 23:59:59 期间的送达数对比临界值的波动情况，当波动达到浮动比例时将触发告警。  | 支持自定义告警门槛、上下浮动比例和告警频率 |
+|API Request Frequency Limit Alert |	Triggers alert when actual usage frequency of each API interface >= 100% of allowed usage frequency  | Supports customizing alert frequency |
+| Broadcast Count Limit Alert	| Triggers alert when application's actual daily broadcast count reaches self-set alert threshold | Supports customizing alert threshold |
+| Scheduled Task Count Limit Alert | Triggers alert when total number of valid scheduled tasks being executed by application reaches self-set alert threshold | Supports customizing alert threshold |
+| File Count Limit Alert | Triggers alert when total number of files used by application within validity period reaches self-set alert threshold | Supports customizing alert threshold |
+| Vendor Quota Balance Alert | JiGuang platform regularly syncs quota data from各vendor platforms. Triggers alert when push usage quota exceeds self-set alert threshold | Supports customizing alert frequency and alert threshold |
+|API Request Success Rate Alert | Triggers alert when JiGuang server Rest API success rate is below 99% continuously for 5 minutes.| Supports customizing alert frequency |
+| Vendor Push Submission Success Rate Alert | Triggers alert when vendor push request submission to vendor (APNs, FCM, Xiaomi, Huawei, Honor, OPPO, vivo, Meizu, Asus) servers has success rate below 99% continuously for 5 minutes.| Supports customizing alert frequency |
+|IP Whitelist Monitoring Alert | Takes effect when application has enabled IP whitelist restriction function. Triggers alert when server initiating push request is not in configured IP whitelist.| Supports customizing alert frequency |
+|APNs Push Certificate Expiration Alert |Triggers alert 90 days before iOS platform APNs push certificate expires.| Supports customizing alert frequency |
+| Online User Count Fluctuation Alert | Daily (defined as T) judges fluctuation of online user count during T-1 00:00:00 ～ 23:59:59 period compared to critical value. Triggers alert when fluctuation reaches floating ratio.| Supports customizing alert threshold, up/down floating ratio and alert frequency |
+| New User Count Fluctuation Alert | Daily (defined as T) judges fluctuation of new user count during T-1 00:00:00 ～ 23:59:59 period compared to critical value. Triggers alert when fluctuation reaches floating ratio.| Supports customizing alert threshold, up/down floating ratio and alert frequency |
+| Delivery Count Fluctuation Alert | Daily (defined as T) judges fluctuation of delivery count during T-1  00:00:00 ～ 23:59:59 period compared to critical value. Triggers alert when fluctuation reaches floating ratio.  | Supports customizing alert threshold, up/down floating ratio and alert frequency |
 

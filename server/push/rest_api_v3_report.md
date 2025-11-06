@@ -1,30 +1,30 @@
-# 统计 API
+# Report API
 
-## 概述
+## Overview
 
-JPush Report API V3 提供各类统计数据查询功能。  
+JPush Report API V3 provides various statistical data query functions.  
 
-### 调用地址
+### API Domain
 
 https://report.jpush.cn/v3
 
-### 调用验证
-详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
-## 送达统计详情
+## Delivery Statistics Details
 
-Received API 以 msg_id 作为参数，去获取该 msg_id 的送达统计数据。  
-如果一次 API 调用推送有很多对象（比如广播推送），则此 API 返回的统计数据会因为持续有客户端送达而持续增加。
+Received API uses msg_id as a parameter to obtain the delivery statistics data for that msg_id.  
+If one API call pushes to many targets (such as a broadcast push), the statistics returned by this API will continue to increase as clients continue to receive.
 
-此接口会根据消息是通过极光自有通道下发、Android厂商通道下发进行数据统计区分，建议尽早切换使用此接口。
+This interface will distinguish statistical data according to whether messages are delivered through JPush's own channel or Android vendor channels. It is recommended to switch to this interface as soon as possible.
 
-每条推送消息的送达统计数据最多保留一个月。即发起推送请求后从最后一个推送送达记录时间点开始保留一个月，如果保留期间有新的送达，将在这个新送达的时间点起再往后保留一个月。
+Delivery statistics data for each push message is kept for up to one month. That is, starting from the time point of the last push delivery record after initiating a push request, it is kept for one month. If there is a new delivery during the retention period, it will be kept for another month from the time point of this new delivery.
 
-### 调用地址
+### API Address
 
 GET /v3/received/detail
 
-### 请求示例
+### Request Example
 
 ```
 curl -v https://report.jpush.cn/v3/received/detail?msg_ids=1613113584,1229760629 -u "7d431e42dfa6a6d693ac2d04:5e987ac6d2e04d95a9d8f0d1"
@@ -33,11 +33,11 @@ curl -v https://report.jpush.cn/v3/received/detail?msg_ids=1613113584,1229760629
 < Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ msg_ids 推送 API 返回的 msg_id 列表，多个 msg_id 用逗号隔开，最多支持 100 个 msg_id。
++ msg_ids List of msg_id returned by Push API, multiple msg_ids separated by commas, supports up to 100 msg_ids.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 200 OK 
@@ -56,10 +56,10 @@ curl -v https://report.jpush.cn/v3/received/detail?msg_ids=1613113584,1229760629
     "wp_mpns_sent" : 3,
     "quickapp_jpush_received":1,
     "quickapp_pns_sent": 1,
-    "hmos_hmpns_received": 1,       // 2024.08.13新增
-    "hmos_hmpns_sent": 1,           // 2024.08.13新增
-    "hmos_msg_received": 1,          // 2024.08.13新增
-    "hmos_msg_sent": 1              // 2024.08.13新增
+    "hmos_hmpns_received": 1,       // Added on 2024.08.13
+    "hmos_hmpns_sent": 1,           // Added on 2024.08.13
+    "hmos_msg_received": 1,          // Added on 2024.08.13
+    "hmos_msg_sent": 1              // Added on 2024.08.13
     },
 
    {"msg_id":"1229760629",
@@ -74,47 +74,47 @@ curl -v https://report.jpush.cn/v3/received/detail?msg_ids=1613113584,1229760629
     "wp_mpns_sent" : null,
     "quickapp_jpush_received": 1,
     "quickapp_pns_sent": 1,
-    "hmos_hmpns_received": 1,       // 2024.08.13新增
-    "hmos_hmpns_sent": 1,           // 2024.08.13新增
-    "hmos_msg_received": 1,         // 2024.08.13新增
-    "hmos_msg_sent": 1              // 2024.08.13新增
+    "hmos_hmpns_received": 1,       // Added on 2024.08.13
+    "hmos_hmpns_sent": 1,           // Added on 2024.08.13
+    "hmos_msg_received": 1,         // Added on 2024.08.13
+    "hmos_msg_sent": 1              // Added on 2024.08.13
     }
 ]
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Array.
 
-+ jpush_received 极光通道用户送达数；包含普通Android用户的通知+自定义消息送达，iOS用户自定义消息送达；如果无此项数据则为 null。
-+ android\_pns_sent Android厂商用户推送到厂商服务器成功数，计算方式同 Android厂商成功数；如果无此项数据则为 null。
-+ android_pns_received   Android厂商用户推送达到设备数，计算方式以厂商回调数据为准；如果无此项数据则为 null。20200324新增指标
-+ ios\_apns_sent iOS 通知推送到 APNs 成功。如果无此项数据则为 null。
-+ ios\_apns_received iOS 通知送达到设备并成功展示。如果无项数据则为 null。统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计) 。
-+ ios\_msg_received  iOS 自定义消息送达数。如果无此项数据则为 null。
-+ quickapp\_jpush_received       快应用推送走极光通道送达设备成功的用户数量。
-+ quickapp\_pns_sent       快应用推送走厂商通道请求成功的用户数量。
-+ live\_acivity\_sent       实时活动消息推送到APNs成功的用户数量。
-+ live\_acivity\_received   实时活动消息送达成功的用户数量。
-+ hmos_hmpns_sent   鸿蒙通知推送到厂商服务器成功数。20240813新增指标
-+ hmos_hmpns_received   鸿蒙通知送达到设备数，计算方式以厂商回调数据为准。20240813新增指标
-+ hmos_msg_sent   鸿蒙自定义消息推送到厂商服务器成功数。20240813新增指标
-+ hmos_msg_received   鸿蒙自定义消息送达到设备数，计算方式以厂商回调数据为准。20240813新增指标
++ jpush_received JPush channel user delivery count; includes notification + custom message delivery for regular Android users, and custom message delivery for iOS users; if no data for this item, then null.
++ android\_pns_sent Android vendor user push to vendor server success count, calculated the same as Android vendor success count; if no data for this item, then null.
++ android_pns_received Android vendor user push reached device count, calculated based on vendor callback data; if no data for this item, then null. New metric added on 20200324.
++ ios\_apns_sent iOS notification push to APNs successful. If no data for this item, then null.
++ ios\_apns_received iOS notification delivered to device and successfully displayed. If no data for this item, then null. To collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计).
++ ios\_msg_received iOS custom message delivery count. If no data for this item, then null.
++ quickapp\_jpush_received Number of users for QuickApp push delivered via JPush channel successfully to devices.
++ quickapp\_pns_sent Number of users for QuickApp push requested via vendor channel successfully.
++ live\_acivity\_sent Number of users for live activity message pushed to APNs successfully.
++ live\_acivity\_received Number of users for live activity message delivered successfully.
++ hmos_hmpns_sent HarmonyOS notification push to vendor server success count. New metric added on 20240813.
++ hmos_hmpns_received HarmonyOS notification reached device count, calculated based on vendor callback data. New metric added on 20240813.
++ hmos_msg_sent HarmonyOS custom message push to vendor server success count. New metric added on 20240813.
++ hmos_msg_received HarmonyOS custom message reached device count, calculated based on vendor callback data. New metric added on 20240813.
 
-## 送达统计（旧）
+## Delivery Statistics (Old)
 
-Received API 以 msg_id 作为参数，去获取该 msg_id 的送达统计数据。  
-如果一次 API 调用推送有很多对象（比如广播推送），则此 API 返回的统计数据会因为持续有客户端送达而持续增加。
+Received API uses msg_id as a parameter to obtain the delivery statistics data for that msg_id.  
+If one API call pushes to many targets (such as a broadcast push), the statistics returned by this API will continue to increase as clients continue to receive.
 
-此接口后期不再维护，建议尽快切换到“送达统计详情”新接口。
+This interface will not be maintained in the future, it is recommended to switch to the "Delivery Statistics Details" new interface as soon as possible.
 
-每条推送消息的送达统计数据最多保留一个月。即发起推送请求后从最后一个推送送达记录时间点开始保留一个月，如果保留期间有新的送达，将在这个新送达的时间点起再往后保留一个月。
+Delivery statistics data for each push message is kept for up to one month. That is, starting from the time point of the last push delivery record after initiating a push request, it is kept for one month. If there is a new delivery during the retention period, it will be kept for another month from the time point of this new delivery.
 
-### 调用地址
+### API Address
 
 GET /received
 
-### 请求示例
+### Request Example
 
 ```
 curl -v https://report.jpush.cn/v3/received?msg_ids=1613113584,1229760629 -u "7d431e42dfa6a6d693ac2d04:5e987ac6d2e04d95a9d8f0d1"
@@ -123,11 +123,11 @@ curl -v https://report.jpush.cn/v3/received?msg_ids=1613113584,1229760629 -u "7d
 < Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ msg_ids 推送 API 返回的 msg_id 列表，多个 msg_id 用逗号隔开，最多支持 100 个 msg_id。
++ msg_ids List of msg_id returned by Push API, multiple msg_ids separated by commas, supports up to 100 msg_ids.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 200 OK 
@@ -149,24 +149,24 @@ curl -v https://report.jpush.cn/v3/received?msg_ids=1613113584,1229760629 -u "7d
 ]
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Array.
 
-+ android_received Android 送达。如果无此项数据则为 null。
-+ ios\_apns_sent iOS 通知推送到 APNs 成功。如果无此项数据则为 null。
-+ ios\_apns_received iOS 通知送达到设备并成功展示。如果无项数据则为 null。统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计) 。
-+ ios\_msg_received  iOS 自定义消息送达数。如果无此项数据则为 null。
++ android_received Android delivery. If no data for this item, then null.
++ ios\_apns_sent iOS notification push to APNs successful. If no data for this item, then null.
++ ios\_apns_received iOS notification delivered to device and successfully displayed. If no data for this item, then null. To collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计).
++ ios\_msg_received iOS custom message delivery count. If no data for this item, then null.
 
-## 送达状态查询（VIP）
+## Delivery Status Query (VIP)
 
-此 API 用于查询已推送的一条消息在一组设备上的送达状态。建议仅作为排查工具使用，如需更实时的用户送达/未送达情况，可使用“送达/未送达”回执高级功能，具体请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)。
+This API is used to query the delivery status of a pushed message on a group of devices. It is recommended to use only as a troubleshooting tool. For more real-time user delivery/undelivered situations, you can use the "Delivery/Undelivered" receipt advanced feature. Please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc) for details.
 
-### 调用地址
+### API Address
 
 POST /status/message
 
-### 请求示例
+### Request Example
 
 ```
 curl --insecure -X POST -v https://report.jpush.cn/v3/status/message -H "Content-Type: application/json" -u "29ea851419f747be7b5785a0:79f486970ec5c41bfe381bc3" -d '{ "msg_id": 327640176, "registration_ids":["1506bfd3a7c568d4761", "02078f0f1b8", "0207870a9b8"]}'
@@ -176,24 +176,24 @@ curl --insecure -X POST -v https://report.jpush.cn/v3/status/message -H "Content
 > Authorization: Basic MjllYTg1MTQxOWY3NDdiZTdiNTc4NWEwOjc5ZjQ4Njk3MGVjNMM0MWJmZTM4MWJjMw==
 ```
 
-**请求参数**
+**Request Parameters**
 
 JSON Object
 
-+ msg_id 必传。消息 id，一次调用仅支持一个消息 id 查询。
-+ registration_ids 必传。JSON Array 类型，多个registration id 用逗号隔开，一次调用最多支持 1000个。
-+ date 可选。查询的指定日期，格式为 yyyy-mm-dd，默认为当天。
++ msg_id Required. Message id, only supports querying one message id per call.
++ registration_ids Required. JSON Array type, multiple registration ids separated by commas, up to 1000 per call.
++ date Optional. Specified date to query, format yyyy-mm-dd, defaults to current day.
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -209,30 +209,30 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-**status 含义：**
+**status Meaning:**
 
-+ 0: 送达；
-+ 1: 未送达；
-+ 2: registration_id 不属于该应用；
-+ 3: registration_id 属于该应用，但不是该条 message 的推送目标；
-+ 4: 系统异常。
-
-
++ 0: Delivered;
++ 1: Not delivered;
++ 2: registration_id does not belong to this application;
++ 3: registration_id belongs to this application, but is not a push target for this message;
++ 4: System exception.
 
 
-## 消息统计详情（VIP-新）
 
-与“送达统计” API 不同的是，该 API 提供更多的针对一个 msgid 的统计数据。
 
-与“消息统计” 旧接口相比，此接口获取到的数据更详细，建议尽快切换使用此接口。
+## Message Statistics Details (VIP-New)
 
-如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)
+Different from the "Delivery Statistics" API, this API provides more statistical data for a msgid.
 
-### 调用地址
+Compared to the "Message Statistics" old interface, this interface obtains more detailed data. It is recommended to switch to this interface as soon as possible.
+
+If you need to activate this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)
+
+### API Address
 
 GET /messages/detail
 
-### 请求示例
+### Request Example
 
 ```
 curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e42dfa6a6d693ac2d04:5e987ac6d2e04d95a9d8f0d1"
@@ -241,11 +241,11 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
 > Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ msg_ids 多个 msg_id 用逗号隔开，最多支持 100 个 msg_id。
++ msg_ids Multiple msg_ids separated by commas, supports up to 100 msg_ids.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 200 OK
@@ -254,14 +254,14 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
 [
     {
         "msg_id": "123456789",
-        "details": {//2021.09.01新体系指标
-            "notification": {//通知栏消息汇总统计数据
+        "details": {//New system metrics added on 2021.09.01
+            "notification": {//Notification message summary statistics
                 "target": 1600,
                 "sent": 1440,
                 "received": 1280,
                 "display": 1120,
                 "click": 0,
-                "sub_android": { //android平台各个通道统计数据
+                "sub_android": { //Android platform channel statistics
                     "jg_android": {
                         "target": 100,
                         "sent": 90,
@@ -356,7 +356,7 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "click": 0
                     }
                 },
-                "sub_hmos": {             // 20240813新增鸿蒙平台统计数据
+                "sub_hmos": {             // Added HarmonyOS platform statistics on 20240813
                     "hmpns": {
                         "target": 100,
                         "sent": 90,
@@ -364,7 +364,7 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "display": 70,
                         "click": 0
                     },
-                    "jg_hmos": {		// 20250804新增鸿蒙极光
+                    "jg_hmos": {		// Added HarmonyOS JPush on 20250804
                     	"target": 100,
                         "sent": 90,
                         "received": 80,
@@ -403,13 +403,13 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                     }
                 }
             },
-            "message": {//自定义消息汇总统计数据
+            "message": {//Custom message summary statistics
                 "target": 700,
                 "sent": 630,
                 "received": 560,
                 "display": 490,
                 "click": 0,
-                "sub_android": {//android平台各个通道统计数据
+                "sub_android": {//Android platform channel statistics
                     "jg_android": {
                         "target": 100,
                         "sent": 90,
@@ -453,16 +453,16 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "click": 0
                     }
                 },
-                "sub_ios": {//ios平台统计数据
+                "sub_ios": {//iOS platform statistics
                     "jg_ios": {
                         "target": 100,
                         "sent": 90,
                         "received": 80,
                         "display": 70,
-                        "click": 0    // iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
+                        "click": 0    // Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
                     }
                 },
-                "sub_hmos": {        20240813新增鸿蒙平台统计数据
+                "sub_hmos": {        Added HarmonyOS platform statistics on 20240813
                     "hmpns": {
                         "target": 100,
                         "sent": 90,
@@ -470,7 +470,7 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "display": 70,
                         "click": 0
                     },
-                    "jg_hmos": {		// 20250804新增鸿蒙极光
+                    "jg_hmos": {		// Added HarmonyOS JPush on 20250804
                     	"target": 100,
                         "sent": 90,
                         "received": 80,
@@ -478,7 +478,7 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "click": 0
                     }
                 },
-                "sub_quickapp": {//qicukApp平台各个通道统计数据
+                "sub_quickapp": {//QuickApp platform channel statistics
                     "quick_jg": {
                         "target": 100,
                         "sent": 90,
@@ -488,13 +488,13 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                     }
                 }
             },
-            "inapp": {//应用内提醒消息汇总统计数据
+            "inapp": {//In-app message summary statistics
                 "target": 200,
                 "sent": 180,
                 "received": 160,
                 "display": 140,
                 "click": 0,
-                "sub_android": {//android平台各个通道统计数据
+                "sub_android": {//Android platform channel statistics
                     "jg_android": {
                         "target": 100,
                         "sent": 90,
@@ -503,7 +503,7 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
                         "click": 0
                     }
                 },
-                "sub_ios": {//ios平台各个通道统计数据
+                "sub_ios": {//iOS platform channel statistics
                     "jg_ios": {
                         "target": 100,
                         "sent": 90,
@@ -515,12 +515,12 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
             }
         },
 
-//2021.09.01 前旧体系指标
+//Old system metrics before 2021.09.01
         "jpush": {
             "target": 100,
-            "online_push": 90,// 该字段2021.09.01失效
+            "online_push": 90,// This field became invalid on 2021.09.01
             "received": 80,
-            "display": 70,// 20210817 新增展示数
+            "display": 70,// Added display count on 20210817
             "click": 0,
             "msg_click": 0
         },
@@ -528,56 +528,57 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
             "pns_target": 800,
             "pns_sent": 720,
             "pns_received": 640,
-            "pns_display": 560,// 20210817 新增展示数
+            "pns_display": 560,// Added display count on 20210817
+
             "xm_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "hw_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "mz_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "oppo_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "vivo_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "fcm_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
             "asus_detail": {
                 "target": 100,
                 "sent": 90,
                 "received": 80,
-                "display": 70 // 20210817 新增展示数
+                "display": 70 // Added display count on 20210817
             },
-            "honor_detail": {// 20220620 新增
+            "honor_detail": {// Added on 20220620
                 "target": 100,
                 "sent": 90,
                 "received": 80,
                 "display": 70 
             },
-            "nio_detail": {// 20250113 新增
+            "nio_detail": {// Added on 20250113
                 "target": 100,
                 "sent": 90,
                 "received": 80,
@@ -589,27 +590,27 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
             "apns_sent": 90,
             "apns_received": 80,
             "apns_click": 70,
-            "apns_display": 60,// 20210817 新增展示数
+            "apns_display": 60,// Added display count on 20210817
             "msg_target": 100,
             "msg_received": 90,
-            "msg_click": 0,  // iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
-            "msg_display": 90 // 20210817 新增展示数
+            "msg_click": 0,  // Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
+            "msg_display": 90 // Added display count on 20210817
         },
-        "quickapp_jpush": {// 快应用推送走极光通道下发的统计指标：目标数、在线数、送达数、点击数、自定义点击数
+        "quickapp_jpush": {// QuickApp push delivered via JPush channel statistics: target count, online count, delivery count, click count, custom click count
             "target": 100,
-            "online_push": 0,// 该字段2021.09.01失效
+            "online_push": 0,// This field became invalid on 2021.09.01
             "received": 80,
             "click": 0,
             "msg_click": 0
         },
-        "quickapp_pns": {// 快应用推送走厂商通道下发的统计指标：目标数、成功数
+        "quickapp_pns": {// QuickApp push delivered via vendor channel statistics: target count, success count
             "pns_target": 0,
             "pns_sent": 0
         }
     }
 ]
 
-实时活动消息返回字段：
+Live activity message return fields:
 [
 	{
 		"msg_id": "1613113584",
@@ -634,129 +635,129 @@ curl -v https://report.jpush.cn/v3/messages/detail?msg_ids=269978303 -u "7d431e4
 
 ```
 
-### 返回示例定义说明
-> 2022.12.22 实时活动指标
+### Response Example Definition Explanation
+> 2022.12.22 Live activity metrics
 
-+ msg_id 查询的消息 ID
++ msg_id Queried message ID
 + details  
-    + live_activity：实时活动消息生命周期状态定义
-        + target：有效目标汇总，将推送任务所选定的目标人群，经过有效性筛选后的目标设备数量
-        + sent：发送数量汇总，有效目标设备中，极光服务器实际成功创建了发送任务的设备数量
-        + received：送达数量汇总，通知消息发送后，实际送达至设备终端的数量，5天之后的送达数量不被计算在内，华为、荣耀、魅族和ios需要配置回调送达数据才更加精准
-        + display：展示数量汇总，通知消息送达后，实际在设备终端成功展示的数量，5天之后的展示数量不被计算在内
-        + click：点击数量汇总，通知消息成功展示后，实际被用户点击的数量，5天之后的点击数量不被计算在内。
-        + sub_ios: iOS平台统计指标
-            + target：有效目标，将推送任务所选定的目标人群，经过有效性筛选后的目标设备数量
-            + sent：发送数量，有效目标设备中，极光服务器实际成功创建了发送任务的设备数量
-            + received：送达数量，通知消息发送后，实际送达至设备终端的数量，5天之后的送达数量不被计算在内，华为、荣耀、魅族和ios需要配置回调送达数据才更加精准
-            + display：展示数量，通知消息送达后，实际在设备终端成功展示的数量，5天之后的展示数量不被计算在内
-            + click：点击数量，通知消息成功展示后，实际被用户点击的数量，5天之后的点击数量不被计算在内。
+    + live_activity: Live activity message lifecycle status definition
+        + target: Valid target summary, the number of target devices after the target population selected by the push task is screened for validity
+        + sent: Sent count summary, among valid target devices, the number of devices for which JPush server actually successfully created a send task
+        + received: Delivered count summary, after notification message is sent, the actual count delivered to device terminals, delivery count after 5 days will not be counted, Huawei, Honor, Meizu, and iOS need to configure callback delivery data for more accuracy
+        + display: Display count summary, after notification message is delivered, the actual count successfully displayed on device terminals, display count after 5 days will not be counted
+        + click: Click count summary, after notification message is successfully displayed, the actual count clicked by users, click count after 5 days will not be counted.
+        + sub_ios: iOS platform statistics
+            + target: Valid target, the number of target devices after the target population selected by the push task is screened for validity
+            + sent: Sent count, among valid target devices, the number of devices for which JPush server actually successfully created a send task
+            + received: Delivered count, after notification message is sent, the actual count delivered to device terminals, delivery count after 5 days will not be counted, Huawei, Honor, Meizu, and iOS need to configure callback delivery data for more accuracy
+            + display: Display count, after notification message is delivered, the actual count successfully displayed on device terminals, display count after 5 days will not be counted
+            + click: Click count, after notification message is successfully displayed, the actual count clicked by users, click count after 5 days will not be counted.
 
-> 2021.09.01新体系指标
+> New system metrics added on 2021.09.01
 
-+ msg_id 查询的消息 ID
-+ details 同一条消息在可能包含通知栏消息、自定义消息和应用提醒消息等不同类型 
-    + notification：通知栏消息类型的数据汇总统计
-	+ message：自定义消息的数据汇总统计
-	+ inapp：应用内提醒消息的数据汇总统计
-      	+ sub：对不同类型的消息，按平台按发送通道汇总统计
-    + 消息生命周期状态定义
-        + target：有效目标，将推送任务所选定的目标人群，经过有效性筛选后的目标设备数量
-        + sent：发送数量，有效目标设备中，极光服务器实际成功创建了发送任务的设备数量
-        + received：送达数量，通知消息发送后，实际送达至设备终端的数量，5天之后的送达数量不被计算在内，华为、荣耀、魅族和ios需要配置回调送达数据才更加精准
-        + display：展示数量，通知消息送达后，实际在设备终端成功展示的数量，5天之后的展示数量不被计算在内
-        + click：点击数量，通知消息成功展示后，实际被用户点击的数量，5天之后的点击数量不被计算在内。
++ msg_id Queried message ID
++ details The same message may contain different types such as notification messages, custom messages, and in-app messages 
+    + notification: Data summary statistics for notification message type
+	+ message: Data summary statistics for custom messages
+	+ inapp: Data summary statistics for in-app messages
+      	+ sub: Summary statistics by platform and send channel for different types of messages
+    + Message lifecycle status definition
+        + target: Valid target, the number of target devices after the target population selected by the push task is screened for validity
+        + sent: Sent count, among valid target devices, the number of devices for which JPush server actually successfully created a send task
+        + received: Delivered count, after notification message is sent, the actual count delivered to device terminals, delivery count after 5 days will not be counted, Huawei, Honor, Meizu, and iOS need to configure callback delivery data for more accuracy
+        + display: Display count, after notification message is delivered, the actual count successfully displayed on device terminals, display count after 5 days will not be counted
+        + click: Click count, after notification message is successfully displayed, the actual count clicked by users, click count after 5 days will not be counted.
     
-> 2021.09.01前旧体系指标
+> Old system metrics before 2021.09.01
 
-+ jpush 极光通道统计数据，走极光通道下发的普通Android用户通知/自定义消息 以及 iOS用户自定义消息总体情况
-    + target 有效目标
-	+ sent 发送数量
-	+ received 送达数量
-	+ display 展示数量
-	+ click 通知栏消息点击数量
-	+ msg_click 自定义消息点击数量（ iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回）    
++ jpush JPush channel statistics, overall situation of notifications/custom messages for regular Android users delivered via JPush channel and custom messages for iOS users
+    + target Valid target
+	+ sent Sent count
+	+ received Delivered count
+	+ display Display count
+	+ click Notification message click count
+	+ msg_click Custom message click count (Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned)    
 
-+ android_pns Android厂商通道统计数据，走厂商通道下发统计数据
-  + pns_target   通过厂商通道推送目标数
-  + pns_sent     推送到厂商通道成功数
-  + pns_received   厂商推送送达设备数,20200324新增指标
-  + pns_display 展示数
-  + xm_detail    推送到小米通道详情
-      + target  小米用户目标数
-      + sent     推送到小米平台成功数
-      + received  小米通道送达设备数,20200324新增指标   
-      + display 展示数
-  + hw_detail    推送到华为通道详情
-      + target  华为用户目标数
-      + sent     推送到华为平台成功数
-      + received  华为通道送达设备数,20200324新增指标   
-      + display 展示数
-  + honor_detail    推送到荣耀通道详情，20220620新增指标
-      + target  荣耀用户目标数
-      + sent     推送到荣耀平台成功数
-      + received  荣耀通道送达设备数  
-      + display 展示数
-  + mz_detail    推送到魅族通道详情
-      + target  魅族用户目标数
-      + sent     推送到魅族平台成功数
-      + received  魅族通道送达设备数,20200324新增指标
-      + display 展示数   
-  + oppo_detail    推送到OPPO通道详情
-      + target  OPPO用户目标数
-      + sent     推送到OPPO平台成功数
-      + received  OPPO通道送达设备数,20200324新增指标   
-      + display 展示数
-  + vivo_detail    推送都VIVO通道详情
-      + target  VIVO用户目标数
-      + sent     推送到VIVO平台成功数
-      + received  VIVO通道送达设备数,20200324新增指标   
-      + display 展示数
-  + fcm_detail    推送到FCM通道详情
-      + target  FCM用户目标数
-      + sent     推送到FCM平台成功数
-      + received  FCM通道送达设备数,20200324新增指标        
-      + display 展示数
++ android_pns Android vendor channel statistics, delivered via vendor channel statistics
+  + pns_target   Target count for vendor channel push
+  + pns_sent     Success count for push to vendor channel
+  + pns_received   Vendor push delivered to device count, new metric added on 20200324
+  + pns_display Display count
+  + xm_detail    Push to Xiaomi channel details
+      + target  Xiaomi user target count
+      + sent     Success count for push to Xiaomi platform
+      + received  Xiaomi channel delivered to device count, new metric added on 20200324   
+      + display Display count
+  + hw_detail    Push to Huawei channel details
+      + target  Huawei user target count
+      + sent     Success count for push to Huawei platform
+      + received  Huawei channel delivered to device count, new metric added on 20200324   
+      + display Display count
+  + honor_detail    Push to Honor channel details, new metric added on 20220620
+      + target  Honor user target count
+      + sent     Success count for push to Honor platform
+      + received  Honor channel delivered to device count  
+      + display Display count
+  + mz_detail    Push to Meizu channel details
+      + target  Meizu user target count
+      + sent     Success count for push to Meizu platform
+      + received  Meizu channel delivered to device count, new metric added on 20200324
+      + display Display count   
+  + oppo_detail    Push to OPPO channel details
+      + target  OPPO user target count
+      + sent     Success count for push to OPPO platform
+      + received  OPPO channel delivered to device count, new metric added on 20200324   
+      + display Display count
+  + vivo_detail    Push to VIVO channel details
+      + target  VIVO user target count
+      + sent     Success count for push to VIVO platform
+      + received  VIVO channel delivered to device count, new metric added on 20200324   
+      + display Display count
+  + fcm_detail    Push to FCM channel details
+      + target  FCM user target count
+      + sent     Success count for push to FCM platform
+      + received  FCM channel delivered to device count, new metric added on 20200324        
+      + display Display count
 
-  + nio_detail    推送到蔚来通道详情，20250113新增指标
-      + target  蔚来用户目标数
-      + sent     推送到蔚来平台成功数
-      + received  蔚来通道送达设备数  
-      + display 展示数
+  + nio_detail    Push to NIO channel details, new metric added on 20250113
+      + target  NIO user target count
+      + sent     Success count for push to NIO platform
+      + received  NIO channel delivered to device count  
+      + display Display count
 
-+ ios iOS 统计数据
-	+ apns_target APNs 通知推送目标数    
-	+ apns_sent  APNs 通知成功推送数，发送到APNs服务器成功
-	+ apns_received APNs 通知展示数，APNs 服务器下发到设备并成功展示，统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计) 
-	+ apns_display 展示数
-	+ apns_click 通知点击数
-	+ msg_target 自定义消息目标数
-	+ msg_received    自定义消息送达数
-	+ msg_click 自定义消息点击数，iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
-	+ msg_display 展示数
++ ios iOS statistics
+	+ apns_target APNs notification push target count    
+	+ apns_sent  APNs notification successfully pushed count, successfully sent to APNs server
+	+ apns_received APNs notification display count, delivered by APNs server to device and successfully displayed. To collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计) 
+	+ apns_display Display count
+	+ apns_click Notification click count
+	+ msg_target Custom message target count
+	+ msg_received    Custom message delivery count
+	+ msg_click Custom message click count, Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
+	+ msg_display Display count
 	
-+ quickapp_jpush QuickApp 统计数据
-	+ target 推送目标数
-	+ online_push 在线推送数
-	+ received 推送送达数
-	+ click 用户点击数
-	+ msg_click 自定义消息点击数    
++ quickapp_jpush QuickApp statistics
+	+ target Push target count
+	+ online_push Online push count
+	+ received Push delivery count
+	+ click User click count
+	+ msg_click Custom message click count    
 	
-+ quickapp_pns QuickApp 统计数据
-	+ pns_target   通过厂商通道推送目标数
-	+ pns_sent     推送到厂商通道成功数
++ quickapp_pns QuickApp statistics
+	+ pns_target   Target count for vendor channel push
+	+ pns_sent     Success count for push to vendor channel
 
-## 消息统计（VIP-旧）
+## Message Statistics (VIP-Old)
 
-与“送达统计” API 不同的是，该 API 提供更多的针对一个 msgid 的统计数据。
+Different from the "Delivery Statistics" API, this API provides more statistical data for a msgid.
 
-此接口后期不再维护，建议尽快切换到“消息统计详情”新接口。
+This interface will not be maintained in the future. It is recommended to switch to the "Message Statistics Details" new interface as soon as possible.
 
-### 调用地址
+### API Address
 
 GET /messages
 
-### 请求示例
+### Request Example
 
 ```
 curl -v https://report.jpush.cn/v3/messages?msg_ids=269978303 -u "7d431e42dfa6a6d693ac2d04:5e987ac6d2e04d95a9d8f0d1"
@@ -765,11 +766,11 @@ curl -v https://report.jpush.cn/v3/messages?msg_ids=269978303 -u "7d431e42dfa6a6
 > Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ msg_ids 多个 msg_id 用逗号隔开，最多支持 100 个 msg_id。
++ msg_ids Multiple msg_ids separated by commas, supports up to 100 msg_ids.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 200 OK
@@ -788,41 +789,41 @@ curl -v https://report.jpush.cn/v3/messages?msg_ids=269978303 -u "7d431e42dfa6a6
 ]
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Array
 
-+ msg_id 查询的消息 ID
++ msg_id Queried message ID
 
-+ android Android 统计数据  
-	+ target 推送目标数
-	+ online_push 在线推送数
-	+ received 推送送达数
-	+ click 用户点击数
-	+ msg_click 自定义消息点击数
++ android Android statistics  
+	+ target Push target count
+	+ online_push Online push count
+	+ received Push delivery count
+	+ click User click count
+	+ msg_click Custom message click count
 
-+ ios iOS 统计数据  
-	+ apns_target APNs通知推送目标数    
-	+ apns_sent APNS通知推送成功数    
-	+ apns_received APNs 通知展示数 ，统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计) 
-	+ click 用户点击数
-	+ target 自定义消息目标数
-	+ received 自定义消息送达数
-	+ msg_click 自定义消息点击数，iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
++ ios iOS statistics  
+	+ apns_target APNs notification push target count    
+	+ apns_sent APNS notification push success count    
+	+ apns_received APNs notification display count, to collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计) 
+	+ click User click count
+	+ target Custom message target count
+	+ received Custom message delivery count
+	+ msg_click Custom message click count, Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
 
 
-## 用户统计（VIP）
+## User Statistics (VIP)
 
-提供近 2 个月内某时间段的用户相关统计数据：新增用户、在线用户、活跃用户。  
-时间单位支持：HOUR（小时）、DAY（天）、MONTH（月）。
+Provides user-related statistics for a certain time period within the past 2 months: new users, online users, active users.  
+Time unit supports: HOUR (hour), DAY (day), MONTH (month).
 
-如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc) 
+If you need to activate this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc) 
 
-### 调用地址
+### API Address
 
 GET /users
 
-### 请求示例
+### Request Example
 
 ```
 curl -v "https://report.jpush.cn/v3/users?time_unit=DAY&start=2014-06-10&duration=3" -u "dd1066407b044738b6479275:2b38ce69b1de2a7fa95706ea"
@@ -831,21 +832,21 @@ curl -v "https://report.jpush.cn/v3/users?time_unit=DAY&start=2014-06-10&duratio
 > Authorization: Basic ZGQxMDY2NDA3YjA0NDczOGI2NDc5Mjc1OjJiMzhjZTY5YjFkZTJhN2ZhOTU3MDZlYQ==
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ time_unit 时间单位。有三个取值：
-	+ HOUR 小时
-	+ DAY 天
-	+ MONTH 月
-+ start 起始时间。
-	+ 如果单位是小时，则起始时间是小时（包含天），格式例：2014-06-11 09
-	+ 如果单位是天，则起始时间是日期（天），格式例：2014-06-11
-	+ 如果单位是月，则起始时间是日期（月），格式例：2014-06
-+ duration 持续时长。
-	+ 如果单位是天，则是持续的天数。以此类推。
-	+ 只支持查询 60 天以内的用户信息，对于 time_unit 为 HOUR 的，只支持输出当天的统计结果。
++ time_unit Time unit. Has three values:
+	+ HOUR Hour
+	+ DAY Day
+	+ MONTH Month
++ start Start time.
+	+ If unit is hour, start time is hour (including day), format example: 2014-06-11 09
+	+ If unit is day, start time is date (day), format example: 2014-06-11
+	+ If unit is month, start time is date (month), format example: 2014-06
++ duration Duration.
+	+ If unit is day, it is the number of days. And so on.
+	+ Only supports querying user information within 60 days. For time_unit of HOUR, only supports outputting statistics for the current day.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 200 OK
@@ -853,48 +854,48 @@ curl -v "https://report.jpush.cn/v3/users?time_unit=DAY&start=2014-06-10&duratio
 {"time_unit":"DAY","start":"2014-06-10","duration":3,"items":[{"time":"2024-08-13","hmos": {"active": 7,"new": 5,"online": 11}},{"time":"2014-06-11","android":{"active":1}},{"time":"2014-06-12","android":{"active":1,"online":2}}]}
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Object
 
-+ time_unit 请求时的时间单位。
++ time_unit Time unit at request time.
 
-+ start 请求时的起始时间。
++ start Start time at request time.
 
-+ duration 请求时的持续时长。
++ duration Duration at request time.
 
-+ items 获取到的统计数据项。是一个 JSON Array。
++ items Obtained statistical data items. Is a JSON Array.
   
-	    + new 新增用户
-	    + online 在线用户
-	    + active 活跃用户
+	    + new New users
+	    + online Online users
+	    + active Active users
 
-## 分组统计-消息统计（VIP）
+## Group Statistics - Message Statistics (VIP)
 
-与“消息统计详情（VIP 专属接口，新）” API 不同的是，该 API 主要根据 group_msgids ，针对分组推送提供直接的数据统计结果。
+Different from the "Message Statistics Details (VIP exclusive interface, new)" API, this API mainly provides direct statistical data results for group push based on group_msgids.
 
-如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)
+If you need to activate this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)
 
-***注：*** 此接口鉴权使用的是 base64(groupkey:group_secret)
+***Note:*** This interface authentication uses base64(groupkey:group_secret)
 
-groupkey 可以在创建的分组信息中获取，使用起来同 appkey 类似，但在使用的时候前面要加上 “group-” 前缀，group_secret 对应分组信息中的 Group Master Secret。
+The groupkey can be obtained from the created group information. It is used similar to appkey, but when used, it needs to be prefixed with "group-". group_secret corresponds to the Group Master Secret in the group information.
 
-### 调用地址
+### API Address
 
 GET /group/messages/detail
 
-### 请求示例
+### Request Example
 
 ```
 curl --insecure -X GET -v "https://report.jpush.cn/v3/group/messages/detail?group_msgids=bsp54sn8bpn8hc3etq40" -H "Content-Type: application/json" -u "group-9439ee12e91bd4c895d1b0f5:01bad4e44cecb42b36ea370a"
 ```
 
-**请求参数**
+**Request Parameters**
 
-- group_msgids   分组推送的唯一标识，多个 group_msgids 用英文逗号隔开，最多支持 10 个 group_msgids。
-- 只支持查询 30 天以内的推送信息。
+- group_msgids   Unique identifier for group push, multiple group_msgids separated by English commas, supports up to 10 group_msgids.
+- Only supports querying push information within 30 days.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/2 200 
@@ -904,106 +905,106 @@ curl --insecure -X GET -v "https://report.jpush.cn/v3/group/messages/detail?grou
 [{"android_pns":{"fcm_detail":{"received":0,"sent":0,"target":0},"hw_detail":{"received":0,"sent":0,"target":0},"honor_detail":{"received":0,"sent":0,"target":0},"mz_detail":{"received":0,"sent":0,"target":0},"oppo_detail":{"received":0,"sent":0,"target":0},"pns_received":1,"pns_sent":1,"pns_target":1,"vivo_detail":{"received":0,"sent":0,"target":0},"xm_detail":{"received":1,"sent":1,"target":1},"nio_detail":{"received":0,"sent":0,"target":0}},"group_msgid":"bsp54sn8bpn8hc3etq40","ios":{"apns_click":0,"apns_received":0,"apns_sent":0,"apns_target":0,"msg_click":0,"msg_received":0,"msg_target":0},"jpush":{"click":0,"msg_click":0,"online_push":2,"received":2,"target":14}}]
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Array
 
-- group_msgids 查询的分组推送消息 ID
-- jpush 极光通道统计数据，走极光通道下发的普通Android用户通知/自定义消息 以及 iOS用户自定义消息总体情况 和鸿蒙用户走极光通道下发的通知/自定义消息
-	- target 推送目标数
-	- online_push 在线推送数
-	- received 推送送达数
-	- click 用户点击数
-	- msg_click 自定义消息点击数
-- android_pns Android厂商通道统计数据，走厂商通道下发统计数据
-	- pns_target 通过厂商通道推送目标数
-	- pns_sent 推送到厂商通道成功数
-	- pns_received 厂商推送送达设备数
-	- xm_detail 推送到小米通道详情
-	    - target 小米用户目标数
-	    - sent 推送到小米平台成功数
-	    - received 小米通道送达设备数
-	- hw_detail 推送到华为通道详情
-	    - target 华为用户目标数
-	    - sent 推送到华为平台成功数
-	    - received 华为通道送达设备数
-	- honor_detail 推送到荣耀通道详情
-	    - target 荣耀用户目标数
-	    - sent 推送到荣耀平台成功数
-	    - received 荣耀通道送达设备数
-	- mz_detail 推送到魅族通道详情
-	    - target 魅族用户目标数
-	    - sent 推送到魅族平台成功数
-	    - received 魅族通道送达设备数
-	- oppo_detail 推送到OPPO通道详情
-	    - target OPPO用户目标数
-	    - sent 推送到OPPO平台成功数
-	    - received OPPO通道送达设备数
-	- vivo_detail 推送都VIVO通道详情
-	    - target VIVO用户目标数
-	    - sent 推送到VIVO平台成功数
-	    - received VIVO通道送达设备数
-	- fcm_detail 推送到FCM通道详情
-	    - target FCM用户目标数
-	    - sent 推送到FCM平台成功数
-	    - received FCM通道送达设备数
-	- nio_detail    推送到蔚来通道详情，20250113新增指标
-	    + target  蔚来用户目标数
-	    + sent     推送到蔚来平台成功数
-	    + received  蔚来通道送达设备数  
-- ios iOS 统计数据
-	- apns_target APNs 通知推送目标数
-	- apns_sent APNs 通知成功推送数，发送到APNs服务器成功
-	- apns_received APNs 通知展示数，APNs 服务器下发到设备并成功展示，统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计)
-	- apns_click 通知点击数
-	- msg_target 自定义消息目标数
-	- msg_received 自定义消息送达数
-	- msg_click 自定义消息点击数，iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
-- hmos 统计数据 20240813新增指标
-	- hmpns_target 鸿蒙通知推送目标数
-	- hmpns_sent 鸿蒙通知成功推送数，发送到APNs服务器成功
-	- hmpns_received 鸿蒙通知送达数，APNs 服务器下发到设备并成功展示，统计该项请参考 [集成指南高级功能-通知展示统计](/jpush/client/iOS/ios_guide_new#通知展示统计)
-	- hmpns_click 鸿蒙通知点击数
-	- msg_target 鸿蒙自定义消息目标数
-	- msg_received 鸿蒙自定义消息送达数
-	- msg_click 鸿蒙自定义消息点击数，iOS 由于其特殊性，自定义消息无点击指标统计，但会有此字段返回
+- group_msgids Queried group push message ID
+- jpush JPush channel statistics, overall situation of notifications/custom messages for regular Android users delivered via JPush channel, custom messages for iOS users, and notifications/custom messages for HarmonyOS users delivered via JPush channel
+	- target Push target count
+	- online_push Online push count
+	- received Push delivery count
+	- click User click count
+	- msg_click Custom message click count
+- android_pns Android vendor channel statistics, delivered via vendor channel statistics
+	- pns_target Target count for vendor channel push
+	- pns_sent Success count for push to vendor channel
+	- pns_received Vendor push delivered to device count
+	- xm_detail Push to Xiaomi channel details
+	    - target Xiaomi user target count
+	    - sent Success count for push to Xiaomi platform
+	    - received Xiaomi channel delivered to device count
+	- hw_detail Push to Huawei channel details
+	    - target Huawei user target count
+	    - sent Success count for push to Huawei platform
+	    - received Huawei channel delivered to device count
+	- honor_detail Push to Honor channel details
+	    - target Honor user target count
+	    - sent Success count for push to Honor platform
+	    - received Honor channel delivered to device count
+	- mz_detail Push to Meizu channel details
+	    - target Meizu user target count
+	    - sent Success count for push to Meizu platform
+	    - received Meizu channel delivered to device count
+	- oppo_detail Push to OPPO channel details
+	    - target OPPO user target count
+	    - sent Success count for push to OPPO platform
+	    - received OPPO channel delivered to device count
+	- vivo_detail Push to VIVO channel details
+	    - target VIVO user target count
+	    - sent Success count for push to VIVO platform
+	    - received VIVO channel delivered to device count
+	- fcm_detail Push to FCM channel details
+	    - target FCM user target count
+	    - sent Success count for push to FCM platform
+	    - received FCM channel delivered to device count
+	- nio_detail    Push to NIO channel details, new metric added on 20250113
+	    + target  NIO user target count
+	    + sent     Success count for push to NIO platform
+	    + received  NIO channel delivered to device count  
+- ios iOS statistics
+	- apns_target APNs notification push target count
+	- apns_sent APNs notification successfully pushed count, successfully sent to APNs server
+	- apns_received APNs notification display count, delivered by APNs server to device and successfully displayed. To collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计)
+	- apns_click Notification click count
+	- msg_target Custom message target count
+	- msg_received Custom message delivery count
+	- msg_click Custom message click count, Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
+- hmos statistics, new metric added on 20240813
+	- hmpns_target HarmonyOS notification push target count
+	- hmpns_sent HarmonyOS notification successfully pushed count, successfully sent to APNs server
+	- hmpns_received HarmonyOS notification delivery count, delivered by APNs server to device and successfully displayed. To collect this statistic, refer to [Integration Guide Advanced Features - Notification Display Statistics](/jpush/client/iOS/ios_guide_new#通知展示统计)
+	- hmpns_click HarmonyOS notification click count
+	- msg_target HarmonyOS custom message target count
+	- msg_received HarmonyOS custom message delivery count
+	- msg_click HarmonyOS custom message click count, Due to its specificity, iOS custom messages have no click metric statistics, but this field will be returned
 
-## 分组统计-用户统计（VIP）
+## Group Statistics - User Statistics (VIP)
 
-针对分组应用，提供近 1 个月内某时间段的用户相关统计数据：新增用户、在线用户、活跃用户。  
-时间单位支持：HOUR（小时）、DAY（天）、MONTH（月）。
+For group applications, provides user-related statistics for a certain time period within the past 1 month: new users, online users, active users.  
+Time unit supports: HOUR (hour), DAY (day), MONTH (month).
 
-如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business/form)
+If you need to activate this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business/form)
 
-***注：*** 此接口鉴权使用的是 base64(groupkey:group_secret)
+***Note:*** This interface authentication uses base64(groupkey:group_secret)
 
-groupkey 可以在创建的分组信息中获取，使用起来同 appkey 类似，但在使用的时候前面要加上 “group-” 前缀，group_secret 对应分组信息中的 Group Master Secret。
+The groupkey can be obtained from the created group information. It is used similar to appkey, but when used, it needs to be prefixed with "group-". group_secret corresponds to the Group Master Secret in the group information.
 
-### 调用地址
+### API Address
 
 GET /group/users
 
-### 请求示例
+### Request Example
 
 ```
 curl -v "https://report.jpush.cn/v3/group/users?time_unit=day&start=2020-08-06&duration=2" -u "group-9439ee12e91bd4c895d1b0f5:01bad4e44cecb42b36ea370a"
 ```
 
-**请求参数**
+**Request Parameters**
 
-- time_unit 时间单位。有三个取值：
-	- HOUR 小时
-	- DAY 天
-	- MONTH 月
-- start 起始时间。
-	- 如果单位是小时，则起始时间是小时（包含天），格式例：2020-08-11 09
-	- 如果单位是天，则起始时间是日期（天），格式例：2020-08-11
-	- 如果单位是月，则起始时间是日期（月），格式例：2020-08
-- duration 持续时长。
-	- 如果单位是天，则是持续的天数。以此类推。
-	- 只支持查询 30 天以内的用户信息，对于 time_unit 为 HOUR 的，只支持输出当天的统计结果。
+- time_unit Time unit. Has three values:
+	- HOUR Hour
+	- DAY Day
+	- MONTH Month
+- start Start time.
+	- If unit is hour, start time is hour (including day), format example: 2020-08-11 09
+	- If unit is day, start time is date (day), format example: 2020-08-11
+	- If unit is month, start time is date (month), format example: 2020-08
+- duration Duration.
+	- If unit is day, it is the number of days. And so on.
+	- Only supports querying user information within 30 days. For time_unit of HOUR, only supports outputting statistics for the current day.
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/2 200 
@@ -1013,74 +1014,74 @@ curl -v "https://report.jpush.cn/v3/group/users?time_unit=day&start=2020-08-06&d
 {"duration":2,"items":[{"android":{"active":7,"new":5,"online":11},"time":"2020-08-06"},{"android":{"active":6,"new":2,"online":8},"time":"2020-08-07"},{"hmos": {"active": 7,"new": 5,"online": 11},"time": "2020-08-06"}],"start":"2020-08-06","time_unit":"day"}
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Object
 
-- time_unit 请求时的时间单位。
+- time_unit Time unit at request time.
 
-- start 请求时的起始时间。
+- start Start time at request time.
 
-- duration 请求时的持续时长。
+- duration Duration at request time.
 
-- items 获取到的统计数据项。是一个 JSON Array。
+- items Obtained statistical data items. Is a JSON Array.
   
-	- new 新增用户
+	- new New users
   
-	- online 在线用户
+	- online Online users
   
-	- active 活跃用户
+	- active Active users
 
-## 错误码
+## Error Codes
 
-### 错误码定义
+### Error Code Definitions
 
 <div class="table-d" align="center" >
   <table border="1" width = "100%">
     <tr  bgcolor="#D3D3D3" >
       <th >Code</th>
-      <th >描述</th>
-      <th >详细解释</th>
+      <th >Description</th>
+      <th >Detailed Explanation</th>
     </tr>
     <tr >
       <td>10</td>
-      <td>系统内部错误</td>
-      <td>系统内部错误</a></td>
+      <td>System internal error</td>
+      <td>System internal error</a></td>
     </tr>
     <tr >
       <td>2003</td>
-      <td>无权使用此接口</td>
-      <td>必须改正</td>
+      <td>No permission to use this interface</td>
+      <td>Must be corrected</td>
     </tr>
     <tr >
       <td>3001</td>
-      <td>HTTP Basic authorization 失败。</td>
-      <td>请检查<a href="/jpush/server/push/server_overview#鉴权方式">调用验证</a>，Appkey 与 MasterSecret 的正确性</td>
+      <td>HTTP Basic authorization failed.</td>
+      <td>Please check <a href="/jpush/server/push/server_overview#鉴权方式">Authentication</a>, Appkey and MasterSecret correctness</td>
     </tr>
     <tr >
       <td>3004</td>
-      <td>time_unit 与 start 参数值不匹配</td>
-      <td>必须修正</td>
+      <td>time_unit and start parameter values do not match</td>
+      <td>Must be corrected</td>
     </tr>
     <tr >
       <td>3005</td>
-      <td>针对单个应用，只支持查询 60 天以内的用户信息；针对分组应用，只支持查询 30 天以内的用户信息。</td>
+      <td>For a single application, only supports querying user information within 60 days; for group applications, only supports querying user information within 30 days.</td>
       <td></td>
     </tr>
     <tr >
       <td>3006</td>
-      <td>参数错误</td>
-      <td>缺少 start_date 字段</td>
+      <td>Parameter error</td>
+      <td>Missing start_date field</td>
     </tr>
     <tr >
       <td>3007</td>
-      <td>参数非法</td>
-      <td>检查时间字段格式是否正确；结束时间必须晚于开始时间；结束时间不支持未来时间。</td>
+      <td>Parameter illegal</td>
+      <td>Check if time field format is correct; end time must be later than start time; end time does not support future time.</td>
     </tr>
   </table>
 </div>
 
-### 返回示例
+### Response Example
 
 ```
 < HTTP/1.1 401 Unauthorized
@@ -1094,4 +1095,5 @@ JSON Object
 }
 ```
 
-参考文档：[HTTP-Status-Code](http_status_code)
+Reference documentation: [HTTP-Status-Code](http_status_code)
+

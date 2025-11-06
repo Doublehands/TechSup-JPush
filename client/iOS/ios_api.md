@@ -1,321 +1,321 @@
-# iOS SDK API 指南
+# iOS SDK API Guide
 
-## 标签与别名 API（iOS）
+## Tags and Alias API (iOS)
 
-### 功能说明
+### Function Description
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>温馨提示，设置标签别名请注意处理 call back 结果。</p>
-<p>只有 call back 返回值为 0 才设置成功，才可以向目标推送。否则服务器 API 会返回 1011 错误。所有回调函数都在主线程运行。</p>
+<p>Warm reminder, please pay attention to handling call back results when setting tags and aliases.</p>
+<p>Only when call back return value is 0 is setting successful, can push to target. Otherwise server API will return 1011 error. All callback functions run on main thread.</p>
 </div>
 
-提供几个相关 API 用来操作别名（alias）与标签（tags）。
+Provides several related APIs for operating alias and tags.
 
-这几个 API 可以在 App 里任何地方调用。
+These APIs can be called anywhere in the App.
 
-#### 别名 alias
+#### Alias
 
-为安装了应用程序的用户，取个别名来标识。以后给该用户 Push 消息时，就可以用此别名来指定。  
-每个用户只能指定一个别名。
+For users who have installed the application, give an alias to identify. When pushing messages to the user later, can use this alias to specify.  
+Each user can only specify one alias.
 
-同一个应用程序内，对不同的用户，建议取不同的别名。这样，尽可能根据别名来唯一确定用户。
+For different users within the same application, recommend using different aliases. This way, can uniquely determine user based on alias as much as possible.
 
-系统不限定一个别名只能指定一个用户。如果一个别名被指定到了多个用户，当给指定这个别名发消息时，服务器端 API 会同时给这多个用户发送消息。
+System does not limit one alias to only specify one user. If one alias is specified to multiple users, when sending message to this alias, server-side API will send message to these multiple users simultaneously.
 
-举例：在一个用户要登录的游戏中，可能设置别名为 userid。游戏运营时，发现该用户 3 天没有玩游戏了，则根据 userid 调用服务器端 API 发通知到客户端提醒用户。
+Example: In a game where users need to log in, alias may be set as userid. When game is operating, find that user hasn't played game for 3 days, then call server-side API based on userid to send notification to client to remind user.
 
-**注意：极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备。如需更高上限，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)，详情请阅读 [公告](https://community.jiguang.cn/notice/197)。**
+**Note: JiGuang on 2020/03/10 limited upper limit of「Alias Setting」, maximum allows binding 10 devices. If need higher upper limit, please [contact business](https://www.jiguang.cn/accounts/business_contact?fromPage=push), details please read [announcement](https://community.jiguang.cn/notice/197).**
 
-- JPush Android v3.5.8 及以上、JPush iOS v3.3.2 及以上版本将返回错误码：6027。
+- JPush Android v3.5.8 and above, JPush iOS v3.3.2 and above versions will return error code: 6027.
 
-- JPush Android v3.5.8 以下、JPush iOS v3.3.2 以下版本将会返回错误码：6017。
+- JPush Android v3.5.8 and below, JPush iOS v3.3.2 and below versions will return error code: 6017.
 
-#### 标签 tag
+#### Tag
 
-为安装了应用程序的用户，打上标签。其目的主要是方便开发者根据标签，来批量下发 Push 消息。
+For users who have installed the application, tag them. Main purpose is to facilitate developers to batch deliver Push messages based on tags.
 
-可为每个用户打多个标签。
+Can tag each user with multiple tags.
 
-举例： game, old_page, women
+Example: game, old_page, women
 
-### 新增标签
+### Add Tags
 
-调用此 API 来增加标签，在 block 中返回结果
+Call this API to add tags, returns result in block
 
-Note：这个接口是增加逻辑，而不是覆盖逻辑
+Note: This interface is addition logic, not overwrite logic
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)addTags:(NSSet<NSString *> *)tags
      completion:(JPUSHTagsOperationCompletion)completion
             seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - tags
 
-  - 不能设置 nil 或者空集合（[NSSet set]）
-  - 集合成员类型要求为 NSString 类型
-  - 每次调用至少设置一个 tag
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&\*+=.|
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 5 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制
+  - Cannot set nil or empty set ([NSSet set])
+  - Set member type required to be NSString type
+  - Each call sets at least one tag
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters@!#$&\*+=.|
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 5K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited
 
 - completion
 
-  - 用于回调返回对应的参数 tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Used for callback to return corresponding parameter tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 覆盖标签
+### Override Tags
 
-调用此 API 来设置标签，在 block 中返回结果
+Call this API to set tags, returns result in block
 
-Note：这个接口是覆盖逻辑，而不是增加逻辑，调用此接口会覆盖之前设置的全部标签
+Note: This interface is overwrite logic, not addition logic, calling this interface will overwrite all previously set tags
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setTags:(NSSet<NSString *> *)tags
      completion:(JPUSHTagsOperationCompletion)completion
             seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - tags
 
-  - 不能设置 nil 或者空集合（[NSSet set]）
-  - 集合成员类型要求为 NSString 类型
-  - 每次调用至少设置一个 tag
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&\*+=.|
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 5 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制
+  - Cannot set nil or empty set ([NSSet set])
+  - Set member type required to be NSString type
+  - Each call sets at least one tag
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters@!#$&\*+=.|
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 5K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited
 
 - completion
 
-  - 用于回调返回对应的参数 tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Used for callback to return corresponding parameter tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 查询标签
+### Query Tags
 
-#### 接口定义
+#### Interface Definition
 
     + (void)getAllTags:(JPUSHTagsOperationCompletion)completion
             seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - completion
 
-  - 回调返回的 tags 为查询结果。返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Callback returned tags is query result. Returns corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 验证标签
+### Validate Tag
 
-调用此 API 来验证目标 tag 是否已经设置
+Call this API to validate whether target tag has been set
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)validTag:(NSString *)tag
      completion:(JPUSHTagValidOperationCompletion)completion
             seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - tag
 
-  - 不能设置 nil 或者空字符串
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&\*+=.|
-  - 限制：每个 tag 命名长度限制为 40 字节（判断长度需采用 UTF-8 编码）
+  - Cannot set nil or empty string
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters@!#$&\*+=.|
+  - Limitation: Each tag naming length limited to 40 bytes (Judgment length needs to use UTF-8 encoding)
 
 - completion
 
-  - 回调返回对应的参数 tag。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
-  - 在回调中查看 isBind 属性查看是否已经设置，YES 为已经设置
+  - Callback returns corresponding parameter tag. And returns corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
+  - View isBind property in callback to see if already set, YES means already set
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 删除标签
+### Delete Tags
 
-调用此 API 来删除指定 tags
+Call this API to delete specified tags
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)deleteTag:(NSString *)tag
      completion:(JPUSHTagsOperationCompletion)completion
             seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - tag
 
-  - 不能设置 nil 或者空字符串
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&\*+=.|
-  - 限制：每个 tag 命名长度限制为 40 字节（判断长度需采用 UTF-8 编码）
+  - Cannot set nil or empty string
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters@!#$&\*+=.|
+  - Limitation: Each tag naming length limited to 40 bytes (Judgment length needs to use UTF-8 encoding)
 
 - completion
 
-  - 用于回调返回对应的参数 tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Used for callback to return corresponding parameter tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 设置标签回调（Tags Block）
+### Set Tags Callback (Tags Block)
 
     typedef void (^JPUSHTagsOperationCompletion)(NSInteger iResCode, NSSet *iTags, NSInteger seq);
     typedef void (^JPUSHTagValidOperationCompletion)(NSInteger iResCode, NSSet *iTags, NSInteger seq, BOOL isBind);
 
-### 设置别名
+### Set Alias
 
-调用此 API 来设置别名
+Call this API to set alias
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setAlias:(NSString *)alias
       completion:(JPUSHAliasOperationCompletion)completion
              seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - alias
-  - 不能设置 nil 或者空字符串 @""
-  - 每次调用设置有效的别名，覆盖之前的设置
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符@!#$&\*+=.|
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - Cannot set nil or empty string @""
+  - Each call sets valid alias, overwriting previous setting
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters@!#$&\*+=.|
+  - Limitation: alias naming length limited to 40 bytes. (Judgment length needs to use UTF-8 encoding)
 
 * completion
 
-  - 回调返回对应的参数 alias。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Callback returns corresponding parameter alias. And returns corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 * seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 删除别名
+### Delete Alias
 
-调用此 API 来删除别名，在 block 中返回结果
+Call this API to delete alias, returns result in block
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)deleteAlias:(JPUSHAliasOperationCompletion)completion
                 seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - completion
 
-  - 回调返回的 tags 为 nil。返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Callback returned tags is nil. Returns corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 查询别名
+### Query Alias
 
-调用此 API 来查询当前别名，在 block 中返回结果
+Call this API to query current alias, returns result in block
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.0.6
+Start supporting version: 3.0.6
 
-#### 接口定义
+#### Interface Definition
 
     + (void)getAlias:(JPUSHAliasOperationCompletion)completion
              seq:(NSInteger)seq;
 
-#### 参数说明
+#### Parameter Description
 
 - completion
 
-  - 回调返回的 tags 为查询结果。返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  - Callback returned tags is query result. Returns corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 - seq
 
-  - 请求时传入的序列号，会在回调时原样返回
+  - Sequence number passed in when requesting, will be returned as-is in callback
 
-### 设置别名回调（Alias Block）
+### Set Alias Callback (Alias Block)
 
     typedef void (^JPUSHAliasOperationCompletion)(NSInteger iResCode, NSString *iAlias, NSInteger seq);
 
-### 设置别名与标签 (with Callback)
+### Set Alias and Tags (with Callback)
 
-调用此 API 来同时设置别名与标签，支持回调函数。
+Call this API to set both alias and tags simultaneously, supports callback function.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is overwrite logic, not incremental logic. That is, new call will overwrite previous settings.
 
-在之前调用过后，如果需要再次改变别名与标签，只需要重新调用此 API 即可。
+After previous call, if need to change alias and tags again, just need to call this API again.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：1.4.0
+Start supporting version: 1.4.0
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setTags:(NSSet *)tags alias:(NSString *)alias callbackSelector:(SEL)cbSelector object:(id)theTarget;
 
-#### 参数说明
+#### Parameter Description
 
 - alias
-  - nil 此次调用不设置此值。
-  - 空字符串（@""）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - nil This call does not set this value.
+  - Empty string (@"") indicates cancel previous setting.
+  - Each call sets valid alias, overwriting previous setting.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: alias naming length limited to 40 bytes. (Judgment length needs to use UTF-8 encoding)
 
 * tags
 
-  - nil 此次调用不设置此值。
-  - 空集合（[NSSet set]）表示取消之前的设置。
-  - 集合成员类型要求为 NSString 类型
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 7 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - nil This call does not set this value.
+  - Empty set ([NSSet set]) indicates cancel previous setting.
+  - Set member type required to be NSString type
+  - Each call sets at least one tag, overwriting previous setting, not addition.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 7K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited.
 
 * callbackSelector
 
-  - nil 此次调用不需要 Callback。
-  - 用于回调返回对应的参数 alias, tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
-  - 回调函数请参考 SDK 实现。
+  - nil This call does not need Callback.
+  - Used for callback to return corresponding parameters alias, tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition.
+  - Callback function please refer to SDK implementation.
 
 * theTarget
 
-  - 参数值为实现了 callbackSelector 的实例对象。
-  - nil 此次调用不需要 Callback。
+  - Parameter value is instance object that implements callbackSelector.
+  - nil This call does not need Callback.
 
 ```
 -(void)tagsAliasCallback:(int)iResCode
@@ -327,91 +327,91 @@ Note：这个接口是覆盖逻辑，而不是增加逻辑，调用此接口会�
 
 ```
 
-### 设置别名与标签 (background)
+### Set Alias and Tags (background)
 
-调用此 API 在后台同时设置别名与标签，不需要处理设置结果，SDK 会自动进行失败重试
+Call this API to set both alias and tags in background simultaneously, no need to handle setting result, SDK will automatically retry on failure
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is overwrite logic, not incremental logic. That is, new call will overwrite previous settings.
 
-在之前调用过后，如果需要再次改变别名与标签，只需要重新调用此 API 即可。
+After previous call, if need to change alias and tags again, just need to call this API again.
 
-需要注意，该 background 模式的设置和非 background 的设置是两种不同的设置，互相不影响，意味着，非 background 的设置不会终止当前进行的 background 设置，除非另一个 background 设置发生。
+Need to note that this background mode setting and non-background setting are two different settings, do not affect each other, meaning non-background setting will not terminate current ongoing background setting, unless another background setting occurs.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：2.1.0
+Start supporting version: 2.1.0
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setTags:(NSSet *)tags aliasInbackground:(NSString *)alias;
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - alias
-  - nil 此次调用不设置此值。
-  - 空字符串（@""）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - nil This call does not set this value.
+  - Empty string (@"") indicates cancel previous setting.
+  - Each call sets valid alias, overwriting previous setting.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: alias naming length limited to 40 bytes. (Judgment length needs to use UTF-8 encoding)
 
 * tags
 
-  - nil 此次调用不设置此值。
-  - 空集合（[NSSet set]）表示取消之前的设置。
-  - 集合成员类型要求为 NSString 类型
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 7 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - nil This call does not set this value.
+  - Empty set ([NSSet set]) indicates cancel previous setting.
+  - Set member type required to be NSString type
+  - Each call sets at least one tag, overwriting previous setting, not addition.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 7K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited.
 
 ```
 [JPUSHService setTags:tags aliasInbackground:alias];
 ```
 
-### 设置别名与标签 (with block)
+### Set Alias and Tags (with block)
 
-调用此 API 来同时设置别名与标签，通过 block 来返回设置别名与标签的结果。
+Call this API to set both alias and tags simultaneously, returns setting result through block.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is overwrite logic, not incremental logic. That is, new call will overwrite previous settings.
 
-在之前调用过后，如果需要再次改变别名与标签，只需要重新调用此 API 即可。
+After previous call, if need to change alias and tags again, just need to call this API again.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：2.1.0
+Start supporting version: 2.1.0
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setTags:(NSSet *)tags alias:(NSString *)alias fetchCompletionHandle:(void (^)(int iResCode, NSSet *iTags, NSString *iAlias))completionHandler
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - alias
-  - nil 此次调用不设置此值。
-  - 空字符串（@""）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - nil This call does not set this value.
+  - Empty string (@"") indicates cancel previous setting.
+  - Each call sets valid alias, overwriting previous setting.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: alias naming length limited to 40 bytes. (Judgment length needs to use UTF-8 encoding)
 
 * tags
 
-  - nil 此次调用不设置此值。
-  - 空集合（[NSSet set]）表示取消之前的设置。
-  - 集合成员类型要求为 NSString 类型
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 7 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - nil This call does not set this value.
+  - Empty set ([NSSet set]) indicates cancel previous setting.
+  - Set member type required to be NSString type
+  - Each call sets at least one tag, overwriting previous setting, not addition.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 7K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited.
 
 * (void (^)(int iResCode, NSSet *iTags, NSString *iAlias))completionHandler
 
-  - completionHandler 用于处理设置返回结果
-  - iResCode 返回的结果状态码
-  - iTags 和 iAlias 返回设置的 tag 和 alias
+  - completionHandler used to handle setting return result
+  - iResCode returned result status code
+  - iTags and iAlias return set tag and alias
 
 ```
 [JPUSHService setTags:tags alias:alias fetchCompletionHandle:^(int iResCode, NSSet *iTags, NSString *iAlias){
@@ -419,153 +419,153 @@ Note：这个接口是覆盖逻辑，而不是增加逻辑，调用此接口会�
 }];
 ```
 
-### 设置标签（旧）
+### Set Tags (Old)
 
-调用此 API 来设置标签，支持回调函数。
+Call this API to set tags, supports callback function.
 
-该方法是 setTagsWithAlias (with Callback) 的简化版本，用于只变更标签的情况。
+This method is simplified version of setTagsWithAlias (with Callback), for situation of only changing tags.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>使用建议</p>
+<p>Usage Recommendation</p>
 <br>
-<p>如果待设置的 alias / tags 是动态的，有可能在调用 setTagsWithAlias 时因为 alias / tags 无效而整调用失败。</p>
+<p>If alias / tags to be set are dynamic, may cause entire call to fail due to invalid alias / tags when calling setTagsWithAlias.</p>
 <br>
-<p>调用此方法只设置 tags，可以排除可能的无效的 alias 对本次调用的影响。</p>
+<p>Calling this method to only set tags can eliminate possible impact of invalid alias on this call.</p>
 </div>
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：1.4.0
+Start supporting version: 1.4.0
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setTags:(NSSet *)tags callbackSelector:(SEL)cbSelector object:(id)theTarget;
 
-#### 参数说明
+#### Parameter Description
 
 - tags
 
-  - nil 此次调用不设置此值。
-  - 空集合（[NSSet set]）表示取消之前的设置。
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，但总长度不得超过 7 K 字节。（判断长度需采用 UTF-8 编码）
-  - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - nil This call does not set this value.
+  - Empty set ([NSSet set]) indicates cancel previous setting.
+  - Each call sets at least one tag, overwriting previous setting, not addition.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: Each tag naming length limited to 40 bytes, maximum supports setting 1000 tags, but total length cannot exceed 7K bytes. (Judgment length needs to use UTF-8 encoding)
+  - Single device maximum supports setting 1000 tags. App global tag quantity unlimited.
 
 - callbackSelector
 
-  - nil 此次调用不需要 Callback。
-  - 用于回调返回对应的参数 alias, tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
-  - 回调函数请参考 SDK 实现。
+  - nil This call does not need Callback.
+  - Used for callback to return corresponding parameters alias, tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition.
+  - Callback function please refer to SDK implementation.
 
 - theTarget
 
-  - 参数值为实现了 callbackSelector 的实例对象。
-  - nil 此次调用不需要 Callback。
+  - Parameter value is instance object that implements callbackSelector.
+  - nil This call does not need Callback.
 
 ```
     - (void)tagsAliasCallback:(int)iResCode tags:(NSSet*)tags alias:(NSString*)alias {
                 NSLog(@"rescode: %d, \ntags: %@, \nalias: %@\n", iResCode, tags , alias);}
 ```
 
-### 设置别名（旧）
+### Set Alias (Old)
 
-调用此 API 来设置别名，支持回调函数。
+Call this API to set alias, supports callback function.
 
-该方法是 setTagsWithAlias (with Callback) 的简化版本，用于只变更别名的情况。
+This method is simplified version of setTagsWithAlias (with Callback), for situation of only changing alias.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：1.4.0
+Start supporting version: 1.4.0
 
-#### 接口定义
+#### Interface Definition
 
         + (void)setAlias:(NSString *)alias callbackSelector:(SEL)cbSelector object:(id)theTarget;
 
-#### 参数说明
+#### Parameter Description
 
 - alias
-  - 空字符串（@""）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.9 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - Empty string (@"") indicates cancel previous setting.
+  - Each call sets valid alias, overwriting previous setting.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.9 support) @!#$&\*+=.|.
+  - Limitation: alias naming length limited to 40 bytes. (Judgment length needs to use UTF-8 encoding)
 - callbackSelector
-  - nil 此次调用不需要 Callback。
-  - 用于回调返回对应的参数 alias, tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
-  - 回调函数请参考 SDK 实现。
+  - nil This call does not need Callback.
+  - Used for callback to return corresponding parameters alias, tags. And return corresponding status code: 0 is success, other return codes please refer to error code definition.
+  - Callback function please refer to SDK implementation.
 - theTarget
 
-  - 参数值为实现了 callbackSelector 的实例对象。
-  - nil 此次调用不需要 Callback。
+  - Parameter value is instance object that implements callbackSelector.
+  - nil This call does not need Callback.
 
 ```
     - (void)tagsAliasCallback:(int)iResCode tags:(NSSet*)tags alias:(NSString*)alias {
             NSLog(@"rescode: %d, \ntags: %@, \nalias: %@\n", iResCode, tags , alias)        }
 ```
 
-### 筛选有效标签
+### Filter Valid Tags
 
-用于过滤出正确可用的 tags。
+Used to filter out correct usable tags.
 
-如果总数量超出最大限制则返回最大数量的靠前的可用 tags。
+If total quantity exceeds maximum limit then returns maximum quantity of earlier usable tags.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>使用建议</p>
+<p>Usage Recommendation</p>
 <br>
- <p>设置 tags 时，如果其中一个 tag 无效，则整个设置过程失败。</p>
+ <p>When setting tags, if one tag is invalid, then entire setting process fails.</p>
 <br>
- <p>如果 App 的 tags 会在运行过程中动态设置，并且存在对 JPush SDK tag 规定的无效字符，则有可能一个 tag 无效导致这次调用里所有的 tags 更新失败。</p>
+ <p>If App's tags will be dynamically set during running process, and there are invalid characters for JPush SDK tag regulations, then may cause one invalid tag to lead to all tags in this call update failure.</p>
 <br>
- <p>这时你可以调用本方法 filterValidTags 来过滤掉无效的 tags，得到有效的 tags，再调用 JPush SDK 的 set tags / alias 方法。</p>
+ <p>At this time you can call this method filterValidTags to filter out invalid tags, get valid tags, then call JPush SDK's set tags / alias method.</p>
 </div>
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：1.4.0
+Start supporting version: 1.4.0
 
-#### 接口定义
+#### Interface Definition
 
     + (NSSet*)filterValidTags:(NSSet*)tags;
 
-#### 参数说明
+#### Parameter Description
 
 - tags
-  - 原 tag 集合。
+  - Original tag set.
 
-#### 接口返回
+#### Interface Return
 
-有效的 tag 集合。
+Valid tag set.
 
-返回错误码参考： [错误码定义](ios_code)
+Return error code reference: [Error Code Definition](ios_code)
 
-## 应用内消息
+## In-App Message
 
-### 支持版本
+### Supported Versions
 
-v5.0.0 版本开始
+Starting from v5.0.0 version
 
-### 功能说明
+### Function Description
 
-使用应用内消息功能，需要配置该接口。
-应用内消息在页面切换的时候会触发展示逻辑，且应用内消息可以指定页面进行展示。
-该接口将页面的进入和离开动作同步给 SDK，SDK 会根据该逻辑进行应用内消息的展示逻辑处理。
+To use in-app message function, need to configure this interface.
+In-app messages will trigger display logic when page switches, and in-app messages can specify pages for display.
+This interface synchronizes page enter and leave actions to SDK, SDK will process in-app message display logic based on this logic.
 
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)pageEnterTo:(NSString *)pageName
 + (void)pageLeave:(NSString *)pageName;
 ```
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-请配套使用 pageEnterTo: 和 pageLeave: 接口，在进入页面的时候调用 pageEnterTo: ，在离开页面的时候调用 pageLeave: 。
+Please use pageEnterTo: and pageLeave: interfaces in pairs, call pageEnterTo: when entering page, call pageLeave: when leaving page.
 
-#### 调用示例
+#### Call Example
 
 ```
-// 例如可以在 ViewController 的 viewDidAppear: 和  viewDidDisappear: 方法中配套调用
+// For example can call in pairs in ViewController's viewDidAppear: and viewDidDisappear: methods
 - (void)viewDidAppear:(BOOL)animated {
   [super viewDidAppear:animated];
   [JPUSHService pageEnterTo:@"AViewController"];
@@ -577,67 +577,68 @@ v5.0.0 版本开始
 }
 ```
 
-## 获取 APNs（通知） 推送内容
+## Get APNs (Notification) Push Content
 
-### 支持的版本
+### Supported Versions
 
-最初的版本。
-### 功能说明
+Initial version.
+### Function Description
 
-iOS 设备收到一条推送（APNs），用户点击推送通知打开应用时，应用程序根据状态不同进行处理需在 AppDelegate 中的以下两个方法中添加代码以获取 apn 内容
+When iOS device receives a push (APNs), when user clicks push notification to open application, application handles differently based on state need to add code in following two methods in AppDelegate to get apn content
 
-- 如果 App 状态为未运行，此函数将被调用，如果 launchOptions 包含 UIApplicationLaunchOptionsRemoteNotificationKey 表示用户点击 apn 通知导致 app 被启动运行；如果不含有对应键值则表示 App 不是因点击 apn 而被启动，可能为直接点击 icon 被启动或其他。
+- If App state is not running, this function will be called, if launchOptions contains UIApplicationLaunchOptionsRemoteNotificationKey indicates user clicked apn notification causing app to be started running; if does not contain corresponding key value indicates App is not started because of clicking apn, may be started by directly clicking icon or other.
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions;
-// apn 内容获取：
+// apn content acquisition:
 NSDictionary *remoteNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsRemoteNotificationKey]
 ```
 
-- 基于 iOS 6 及以下的系统版本，如果 App 状态为正在前台或者点击通知栏的通知消息，那么此函数将被调用，并且可通过 AppDelegate 的 applicationState 是否为 UIApplicationStateActive 判断程序是否在前台运行。此种情况在此函数中处理：
+- Based on iOS 6 and below system versions, if App state is in foreground or clicks notification bar notification message, then this function will be called, and can determine whether program is running in foreground through whether AppDelegate's applicationState is UIApplicationStateActive. This situation is handled in this function:
 
 ```
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo;
+
 ```
 
-- 基于 iOS 7 及以上的系统版本，如果是使用 iOS 7 的 Remote Notification 特性那么处理函数需要使用
+- Based on iOS 7 and above system versions, if using iOS 7 Remote Notification feature then processing function needs to use
 
 ```
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler;
 ```
 
-- 基于 iOS 10 及以上的系统版本，原 [application: didReceiveRemoteNotification:] 将会被系统废弃，  
-  由新增 UserNotifications Framework 中的 [UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:]  
-   或者 [UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] 方法替代。  
-  在 2.1.9 版本及以上可实现 SDK 封装的 JPUSHRegisterDelegate 协议方法，适配 iOS10 新增的 delegate 协议方法。  
-  即以下两个方法：
+- Based on iOS 10 and above system versions, original [application: didReceiveRemoteNotification:] will be deprecated by system,  
+  Replaced by new UserNotifications Framework's [UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:]  
+   or [UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] methods.  
+  In version 2.1.9 and above can implement SDK encapsulated JPUSHRegisterDelegate protocol methods, adapt iOS10 new delegate protocol methods.  
+  That is following two methods:
 
 ```
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(NSInteger))completionHandler;
 // NSDictionary * userInfo = notification.request.content.userInfo;
-// APNs 内容为 userInfo
+// APNs content is userInfo
 
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler;
 // NSDictionary * userInfo = response.notification.request.content.userInfo;
-// APNs 内容为 userInfo
+// APNs content is userInfo
 ```
 
-### 示例代码
+### Sample Code
 
 ```
 // NS_DEPRECATED_IOS(3_0, 10_0, "Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] for user visible notifications and -[UIApplicationDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:] for silent remote notifications")
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo {
-  // 取得 APNs 标准信息内容
+  // Get APNs standard information content
   NSDictionary *aps = [userInfo valueForKey:@"aps"];
-  NSString *content = [aps valueForKey:@"alert"]; //推送显示的内容
-  NSInteger badge = [[aps valueForKey:@"badge"] integerValue]; //badge 数量
-  NSString *sound = [aps valueForKey:@"sound"]; //播放的声音
+  NSString *content = [aps valueForKey:@"alert"]; //Push display content
+  NSInteger badge = [[aps valueForKey:@"badge"] integerValue]; //badge quantity
+  NSString *sound = [aps valueForKey:@"sound"]; //Play sound
 
-  // 取得 Extras 字段内容
-  NSString *customizeField1 = [userInfo valueForKey:@"customizeExtras"]; //服务端中 Extras 字段，key 是自己定义的
+  // Get Extras field content
+  NSString *customizeField1 = [userInfo valueForKey:@"customizeExtras"]; //Extras field in server side, key is defined by yourself
   NSLog(@"content =[%@], badge=[%d], sound=[%@], customize field  =[%@]",content,badge,sound,customizeField1);
 
-  // iOS 10 以下 Required
+  // iOS 10 and below Required
   [JPUSHService handleRemoteNotification:userInfo];
 }
 
@@ -646,12 +647,12 @@ NSDictionary *remoteNotification = [launchOptions objectForKey: UIApplicationLau
 
   NSLog(@"this is iOS7 Remote Notification");
 
-  // iOS 10 以下 Required
+  // iOS 10 and below Required
   [JPUSHService handleRemoteNotification:userInfo];
   completionHandler(UIBackgroundFetchResultNewData);
 }
 
-# pragma mark- JPUSHRegisterDelegate // 2.1.9 版新增 JPUSHRegisterDelegate, 需实现以下两个方法
+# pragma mark- JPUSHRegisterDelegate // Version 2.1.9 new JPUSHRegisterDelegate, need to implement following two methods
 
 // iOS 10 Support
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center  willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(NSInteger))completionHandler {
@@ -661,9 +662,9 @@ NSDictionary *remoteNotification = [launchOptions objectForKey: UIApplicationLau
     [JPUSHService handleRemoteNotification:userInfo];
   }
   else {
-     // 本地通知
+     // Local notification
   }
-  completionHandler(UNNotificationPresentationOptionAlert); // 需要执行这个方法，选择是否提醒用户，有 Badge、Sound、Alert 三种类型可以选择设置
+  completionHandler(UNNotificationPresentationOptionAlert); // Need to execute this method, choose whether to alert user, can choose to set Badge, Sound, Alert three types
 }
 
 // iOS 10 Support
@@ -674,91 +675,91 @@ NSDictionary *remoteNotification = [launchOptions objectForKey: UIApplicationLau
     [JPUSHService handleRemoteNotification:userInfo];
   }
   else {
-     // 本地通知
+     // Local notification
   }
-  completionHandler();  // 系统要求执行这个方法
+  completionHandler();  // System requires executing this method
 }
 ```
 
-- 基于 iOS12 以上的版本，UserNotifications Framework 新增回调方法 [userNotificationCenter:openSettingsForNotification:], 在 3.1.1 及以上版本 JPUSHRegisterDelegate 同样新增了对应的回调方法。当从应用外部通知界面或通知设置界面进入应用时，该方法将回调。
+- Based on iOS12 and above versions, UserNotifications Framework adds callback method [userNotificationCenter:openSettingsForNotification:], in version 3.1.1 and above JPUSHRegisterDelegate also adds corresponding callback method. When entering application from notification interface outside application or notification settings interface, this method will callback.
 
 ```
 // iOS 12 Support
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center openSettingsForNotification:(UNNotification *)notification{
   if (notification) {
-    //从通知界面直接进入应用
+    //Enter application directly from notification interface
   }else{
-    //从通知设置界面进入应用
+    //Enter application from notification settings interface
   }
 }
 ```
 
-参考文档：[Handling Local and Remote Notifications][0]
+Reference documentation: [Handling Local and Remote Notifications][0]
 
-## 获取自定义消息推送内容
+## Get Custom Message Push Content
 
 <a name="message"></a>
 
-### 支持的版本
+### Supported Versions
 
-r1.2.5 以后。
+r1.2.5 and later.
 
-### 功能说明
+### Function Description
 
-只有在前端运行的时候才能收到自定义消息的推送。
+Can only receive custom message push when running in foreground.
 
-从 JPush 服务器获取用户推送的自定义消息内容和标题以及附加字段等。
+Get user pushed custom message content and title and additional fields etc from JPush server.
 
-### 实现方法
+### Implementation Method
 
-获取 iOS 的推送内容需要在 delegate 类中注册通知并实现回调方法。
+Getting iOS push content needs to register notification in delegate class and implement callback method.
 
-在方法- (BOOL)application:(UIApplication \*)application didFinishLaunchingWithOptions:(NSDictionary \*) launchOptions 加入下面的代码：
+Add following code in method- (BOOL)application:(UIApplication \*)application didFinishLaunchingWithOptions:(NSDictionary \*) launchOptions:
 
 ```
     NSNotificationCenter *defaultCenter = [NSNotificationCenter defaultCenter];
     [defaultCenter addObserver:self selector:@selector(networkDidReceiveMessage:) name:kJPFNetworkDidReceiveMessageNotification object:nil];
 ```
 
-实现回调方法 networkDidReceiveMessage
+Implement callback method networkDidReceiveMessage
 
 ```
     - (void)networkDidReceiveMessage:(NSNotification *)notification {
-        NSDictionary * userInfo = [notification userInfo];
-        NSString *content = [userInfo valueForKey:@"content"];
-        NSString *messageID = [userInfo valueForKey:@"_j_msgid"];
+        NSDictionary * userInfo = [notification userInfo];
+        NSString *content = [userInfo valueForKey:@"content"];
+        NSString *messageID = [userInfo valueForKey:@"_j_msgid"];
         NSDictionary *extras = [userInfo valueForKey:@"extras"];
-        NSString *customizeField1 = [extras valueForKey:@"customizeField1"]; //服务端传递的 Extras 附加字段，key 是自己定义的  
+        NSString *customizeField1 = [extras valueForKey:@"customizeField1"]; //Extras additional field passed by server side, key is defined by yourself  
     }
 ```
 
-#### 参数描述：
+#### Parameter Description:
 
-content：获取推送的内容
+content: Get push content
 
-messageID：获取推送的 messageID（key 为 @"\_j_msgid"）
+messageID: Get push messageID (key is @"\_j_msgid")
 
-extras：获取用户自定义参数
+extras: Get user custom parameters
 
-customizeField1：根据自定义 key 获取自定义的 value
+customizeField1: Get custom value based on custom key
 
-更多实现参考 [ SDK 下载压缩包](/jpush/resources) 中的 demo。
+For more implementation refer to demo in [SDK download package](/jpush/resources).
 
-## 获取应用内提醒推送内容
+## Get In-App Alert Push Content
 
-### 支持的版本
-v4.6.0 及后续版本
+### Supported Versions
+v4.6.0 and later versions
 
-### 功能说明
-应用内提醒：发送通知时，对于关闭通知权限的目标用户，会用一条本地通知替代推送进行提醒。
+### Function Description
+In-App Alert: When sending notification, for target users who have closed notification permission, will use a local notification to replace push for alert.
 
-只有在 APP 在前台运行的时候才能收到应用内提醒的消息。使用该功能需要在推送平台推送通知的高级设置里打开“应用内提醒”开关。
+Can only receive in-app alert messages when APP is running in foreground. Using this function needs to enable "In-App Alert" switch in advanced settings when pushing notifications on push platform.
 
-通过设置应用内提醒功能的代理和实现相应的代理方法，可以获取应用内提醒的内容标题以及附加字段等。
+By setting delegate for in-app alert function and implementing corresponding delegate methods, can get in-app alert content title and additional fields etc.
 
-### 实现方法
+### Implementation Method
 
-添加 Delegate
+Add Delegate
 
 ```
 @interface AppDelegate ()<JPushNotiInMessageDelegate>
@@ -766,55 +767,55 @@ v4.6.0 及后续版本
 @end
 ```
 
-设置代理
+Set delegate
 
-请将以下代码添加到 -(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+Please add following code to -(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 
 ```
 [JPUSHService setNotiInMessageDelegate:self];
 ```
 
-添加应用内提醒回调的代理方法
+Add in-app alert callback delegate methods
 
 ```
 #pragma mark - JPushNotiInMessageDelegate
 
-// 应用内提醒展示的回调
+// In-app alert display callback
 - (void)jPushNotiInMessageDidShowWithContent:(NSDictionary *)content {
   NSString *messageID = [content valueForKey:@"_j_msgid"];
   NSDictionary *aps = [content valueForKey:@"aps"];
-  id customizeField1 = [content valueForKey:@"customizeField1"]; // 推送平台高级设置里的附加字段的 key
+  id customizeField1 = [content valueForKey:@"customizeField1"]; // Additional field key in push platform advanced settings
 }
 
-// 应用内提醒点击的回调
+// In-app alert click callback
 - (void)jPushNotiInMessageDidClickWithContent:(NSDictionary *)content {
   NSString *messageID = [content valueForKey:@"_j_msgid"];
   NSDictionary *aps = [content valueForKey:@"aps"];
-  id customizeField1 = [content valueForKey:@"customizeField1"]; // 推送平台高级设置里的附加字段的 key
+  id customizeField1 = [content valueForKey:@"customizeField1"]; // Additional field key in push platform advanced settings
 }
 ```
 
-#### 参数说明：
+#### Parameter Description:
 
-- messageID：获取推送的（key 为 @“_j_msgid”）
+- messageID: Get push (key is @"_j_msgid")
 
-- aps: 获取推送的内容
+- aps: Get push content
 
-- customizeField1：根据自定义 key 获取自定义的 value （推送平台高级设置里的附加字段自定义的 key)
+- customizeField1: Get custom value based on custom key (custom key in push platform advanced settings additional field)
 
-## 获取应用内消息推送内容
+## Get In-App Message Push Content
 
-### 支持的版本
-v5.0.0 及后续版本
+### Supported Versions
+v5.0.0 and later versions
 
-### 功能说明
-应用内消息：APP 在前台运行的时候才能收到应用内消息。应用内消息现分三种类型，横幅、插屏和全屏。
+### Function Description
+In-App Message: APP can only receive in-app messages when running in foreground. In-app messages are now divided into three types: banner, interstitial and fullscreen.
 
-通过设置应用内消息功能的代理和实现相应的代理方法，可以获取应用内消息的内容。
+By setting delegate for in-app message function and implementing corresponding delegate methods, can get in-app message content.
 
-### 实现方法
+### Implementation Method
 
-添加 Delegate
+Add Delegate
 
 ```
 @interface AppDelegate ()<JPUSHInAppMessageDelegate>
@@ -822,64 +823,64 @@ v5.0.0 及后续版本
 @end
 ```
 
-设置代理
+Set delegate
 
-请将以下代码添加到 -(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+Please add following code to -(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 
 ```
 [JPUSHService setInAppMessageDelegate:self];
 ```
 
-添加应用内消息回调的代理方法
+Add in-app message callback delegate methods
 
 ```
 #pragma mark - JPushInAppMessageDelegate
-// 展示回调
+// Display callback
 - (void)jPushInAppMessageDidShow:(JPushInAppMessage *)inAppMessage {
   NSString *messageId = inAppMessage.mesageId;
   NSString *title = inAppMessage.title;
   NSString *content = inAppMessage.content;
-  // ... 更多参数获取请查看 JPushInAppMessage
+  // ... For more parameter acquisition please view JPushInAppMessage
   NSLog(@"jPushInAppMessageDidShow - messageId:%@, title:%@, content:%@",messageId,title,content);
 }
 
-// 点击回调
+// Click callback
 - (void)jPushInAppMessageDidClick:(JPushInAppMessage *)inAppMessage {
   NSString *messageId = inAppMessage.mesageId;
   NSString *title = inAppMessage.title;
   NSString *content = inAppMessage.content;
-  // ... 更多参数获取请查看 JPushInAppMessage
+  // ... For more parameter acquisition please view JPushInAppMessage
   NSLog(@"jPushInAppMessageDidClick - messageId:%@, title:%@, content:%@",messageId,title,content);
 }
 
 ```
 
-## 获取 RegistrationID
+## Get RegistrationID
 
-#### RegistrationID 定义
+#### RegistrationID Definition
 
-集成了 JPush SDK 的应用程序在第一次成功注册到 JPush 服务器时，JPush 服务器会给客户端返回一个唯一的该设备的标识 - RegistrationID。JPush SDK 会以广播的形式发送 RegistrationID 到应用程序。
+Applications that have integrated JPush SDK when first successfully registering to JPush server, JPush server will return a unique identifier for that device - RegistrationID. JPush SDK will broadcast RegistrationID to application.
 
-应用程序可以把此 RegistrationID 保存以自己的应用服务器上，然后就可以根据 RegistrationID 来向设备推送消息或者通知。
+Application can save this RegistrationID to its own application server, then can push messages or notifications to device based on RegistrationID.
 
-### 获取 registrationID(with block)
+### Get registrationID(with block)
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：2.1.9。
+Start supporting version: 2.1.9.
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)registrationIDCompletionHandler:(void(^)(int resCode,NSString *registrationID))completionHandler;
 ```
 
-#### 参数说明
+#### Parameter Description
 
- - (void(^)(int resCode,NSString \*registrationID))completionHandler
-  - completionHandler 用于处理设置返回结果
-  - resCode 返回的结果状态码
-  - registrationID 返回 registrationID
+| - (void(^)(int resCode,NSString \*registrationID))completionHandler
+  - completionHandler used to handle setting return result
+  - resCode returned result status code
+  - registrationID return registrationID
 
 ```
 [JPUSHService registrationIDCompletionHandler:^(int resCode, NSString *registrationID) {
@@ -888,154 +889,154 @@ v5.0.0 及后续版本
 ```
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>温馨提示：</p>
+<p>Warm tip:</p>
   <br>
-<p>建议使用此接口获取 registrationID，模拟器中调用此接口 resCode 返回 1011，registrationID 返回 nil。</p>
+<p>Recommend using this interface to get registrationID, calling this interface in simulator resCode returns 1011, registrationID returns nil.</p>
 </div>
 
-### 获取 registrationID
+### Get registrationID
 
-调用此 API 来取得应用程序对应的 RegistrationID。 只有当应用程序成功注册到 JPush 的服务器时才返回对应的值，否则返回空字符串。
+Call this API to get RegistrationID corresponding to application. Only returns corresponding value when application successfully registers to JPush server, otherwise returns empty string.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：1.7.0。
+Start supporting version: 1.7.0.
 
-#### 接口定义
+#### Interface Definition
 
 +(NSString \*)registrationID
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>温馨提示：</p>
+<p>Warm tip:</p>
   <br>
-<p>iOS 9 系统，应用卸载重装，APNs 返回的 devicetoken 会发生变化，开发者需要获取设备最新的 Registration id。请在 kJPFNetworkDidLoginNotification 的实现方法里面调用 </p>"RegistrationID" 这个接口来获取 RegistrationID。
+<p>iOS 9 system, after app uninstall and reinstall, devicetoken returned by APNs will change, developers need to get device's latest Registration id. Please call </p>"RegistrationID" interface in implementation method of kJPFNetworkDidLoginNotification to get RegistrationID.
 </div>
 
-### 附加说明
+### Additional Notes
 
-#### 通过 RegistrationID 推送消息和通知
+#### Push Messages and Notifications Through RegistrationID
 
-可以通过 RegistrationID 来推送消息和通知， 参考文档 [Push API v3](/jpush/server/push/rest_api_v3_push#推送目标)， 当 audience 参数为 RegistrationID 时候即可根据 RegistrationID 推送。
+Can push messages and notifications through RegistrationID, refer to documentation [Push API v3](/jpush/server/push/rest_api_v3_push#push-target), when audience parameter is RegistrationID can push based on RegistrationID.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>注：要使用此功能，客户端 App 一定要集成有 r1.7.0 及以上版本的 JPush iOS SDK</p>
+<p>Note: To use this function, client App must integrate JPush iOS SDK version r1.7.0 and above</p>
 </div>
 
-## 设置 Badge
+## Set Badge
 
-### 支持的版本
+### Supported Versions
 
-v1.7.4 及后续版本
+v1.7.4 and later versions
 
-### 功能说明
+### Function Description
 
-badge 是 iOS 用来标记应用程序状态的一个数字，出现在程序图标右上角。
-JPush 封装 badge 功能，允许应用上传 badge 值至 JPush 服务器，由 JPush 后台帮助管理每个用户所对应的推送 badge 值，简化了设置推送 badge 的操作。
+badge is a number used by iOS to mark application status, appears in upper right corner of program icon.
+JPush encapsulates badge function, allows application to upload badge value to JPush server, JPush background helps manage push badge value corresponding to each user, simplifies setting push badge operation.
 
-实际应用中，开发者可以直接对 badge 值做增减操作，无需自己维护用户与 badge 值之间的对应关系。
-推送消息时，只需 [设置角标 +1](/jpush/server/push/rest_api_v3_push#ios)，极光会在服务器中存储的每个用户的 badge 值上自动 +1 后下发给用户。
+In actual application, developers can directly increase or decrease badge value, no need to maintain correspondence between users and badge values themselves.
+When pushing message, only need [set badge +1](/jpush/server/push/rest_api_v3_push#ios), JiGuang will automatically +1 on each user's badge value stored in server then deliver to user.
 
-### 设置角标
+### Set Badge
 
 API setBadge
 
-设置 JPush 服务器中存储的 badge 值
+Set badge value stored in JPush server
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (BOOL)setBadge:(int)value
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- value 取值范围：[0,99999]
+- value value range: [0,99999]
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>本地仍须调用 UIApplication:setApplicationIconBadgeNumber 函数设置图标上显示的 badge 值</p>
+<p>Locally still must call UIApplication:setApplicationIconBadgeNumber function to set badge value displayed on icon</p>
 </div>
 
 <br>
 
-- 返回值
-  - 在 value 的取值区间内返回 TRUE，否则返回 FALSE
+- Return value
+  - Returns TRUE within value's value range, otherwise returns FALSE
 
-### 清空角标
+### Clear Badge
 
 API resetBadge
 
-清空 JPush 服务器中存储的 badge 值，即 [setBadge:0]
+Clear badge value stored in JPush server, that is [setBadge:0]
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)resetBadge
 ```
 
-## 本地通知
+## Local Notification
 
-### 支持的版本
+### Supported Versions
 
-v1.8.0 及后续版本，v2.1.9 版本有更新
+v1.8.0 and later versions, v2.1.9 version has updates
 
-### 功能说明
+### Function Description
 
-iOS 设备收到一条本地通知，用户点击通知打开应用时，应用程序根据状态不同进行处理需在 AppDelegate 中的以下两个方法中添加代码以获取本地通知内容
+When iOS device receives a local notification, when user clicks notification to open application, application handles differently based on state need to add code in following two methods in AppDelegate to get local notification content
 
-- 如果 App 状态为未运行，此函数将被调用，如果 launchOptions 包含 UIApplicationLaunchOptionsLocalNotificationKey 表示用户点击本地通知导致 app 被启动运行；如果不含有对应键值则表示 App 不是因点击本地通知而被启动，可能为直接点击 icon 被启动或其他。
+- If App state is not running, this function will be called, if launchOptions contains UIApplicationLaunchOptionsLocalNotificationKey indicates user clicked local notification causing app to be started running; if does not contain corresponding key value indicates App is not started because of clicking local notification, may be started by directly clicking icon or other.
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions;
-// 本地通知内容获取：NSDictionary *localNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey]
+// Local notification content acquisition: NSDictionary *localNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey]
 ```
 
-- 如果 App 状态为正在前台或者后台运行，那么此函数将被调用，并且可通过 AppDelegate 的 applicationState 是否为 UIApplicationStateActive 判断程序是否在前台运行。此种情况在此函数中处理：
+- If App state is in foreground or background running, then this function will be called, and can determine whether program is running in foreground through whether AppDelegate's applicationState is UIApplicationStateActive. This situation is handled in this function:
 
 ```
 // NS_DEPRECATED_IOS(4_0, 10_0, "Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:]")
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification;
-// 本地通知为 notification
+// Local notification is notification
 ```
 
-- 在 iOS 10 以上上述方法将被系统废弃，由新增 UserNotifications Framework 中的 -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] 或者 -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] 方法替代。为此，SDK 封装了 JPUSHRegisterDelegate 协议，只需实现相应的协议方法即可适配 iOS10 新增的 delegate 方法，与上述远程推送新回调方法一致，也即是如下方法：
+- On iOS 10 and above above methods will be deprecated by system, replaced by new UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] methods. For this, SDK encapsulates JPUSHRegisterDelegate protocol, only need to implement corresponding protocol methods to adapt iOS10 new delegate methods, consistent with above remote push new callback methods, that is following methods:
 
 ```
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^) (NSInteger))completionHandler;
    // if (![notification.request.trigger isKindOfClass:[UNPushNotificationTrigger class]]) {
-   // 本地通知为 notification
+   // Local notification is notification
    // }
 
 - (void)jpushNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler: (void (^)())completionHandler;
   // if (![response.notification.request.trigger isKindOfClass:[UNPushNotificationTrigger class]]) {
-  // 本地通知为 response.notification
+  // Local notification is response.notification
   // }
 ```
 
-### 注册/更新本地通知
+### Register/Update Local Notification
 
-#### 支持版本
+#### Supported Versions
 
-v2.1.9 及后续版本
+v2.1.9 and later versions
 
-#### 功能说明
+#### Function Description
 
-API 用于注册或更新推送（支持 iOS 10，并兼容 iOS 10 以下版本）
+API used to register or update push (supports iOS 10, and compatible with iOS 10 and below versions)
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)addNotification:(JPushNotificationRequest *)request;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- request [JPushNotificationRequest] 实体类型，可传入推送的属性
+- request [JPushNotificationRequest] entity type, can pass in push properties
 
-#### 调用说明
+#### Call Description
 
-request 中传入已有推送的 request.requestIdentifier 即更新已有的推送，否则为注册新推送。
+Passing existing push's request.requestIdentifier in request updates existing push, otherwise registers new push.
 
-#### 代码示例
+#### Code Example
 
 ```
 - (void)testAddNotification {
@@ -1046,15 +1047,15 @@ request 中传入已有推送的 request.requestIdentifier 即更新已有的推
   content.badge = @1;
   content.categoryIdentifier = @"Custom Category Name";
 
-  // 5s 后提醒 iOS 10 以上支持
+  // Reminder after 5s iOS 10 and above support
   JPushNotificationTrigger *trigger1 = [[JPushNotificationTrigger alloc] init];
   trigger1.timeInterval = 5;
-  //每小时重复 1 次 iOS 10 以上支持
+  //Repeat 1 time per hour iOS 10 and above support
   JPushNotificationTrigger *trigger2 = [[JPushNotificationTrigger alloc] init];
   trigger2.timeInterval = 3600;
   trigger2.repeat = YES;
 
-  //每周一早上 8：00 提醒，iOS 10 以上支持
+  //Reminder every Monday morning 8:00, iOS 10 and above support
   NSDateComponents *components = [[NSDateComponents alloc] init];
   components.weekday = 2;
   components.hour = 8;
@@ -1063,7 +1064,7 @@ request 中传入已有推送的 request.requestIdentifier 即更新已有的推
   trigger3.repeat = YES;
 
   //#import <CoreLocation/CoreLocation.h>
-  //一到某地点提醒，iOS 8 以上支持
+  //Reminder when reaching certain location, iOS 8 and above support
   CLLocationCoordinate2D cen = CLLocationCoordinate2DMake(37.335400, -122.009201);
   CLCircularRegion *region = [[CLCircularRegion alloc] initWithCenter:cen
                                                                radius:2000.0
@@ -1071,7 +1072,7 @@ request 中传入已有推送的 request.requestIdentifier 即更新已有的推
   JPushNotificationTrigger *trigger4 = [[JPushNotificationTrigger alloc] init];
   trigger4.region = region;
 
-  //5s 后提醒，iOS 10 以下支持
+  //Reminder after 5s, iOS 10 and below support
   JPushNotificationTrigger *trigger5 = [[JPushNotificationTrigger alloc] init];
   trigger5.fireDate = [NSDate dateWithTimeIntervalSinceNow:5];
 
@@ -1080,91 +1081,91 @@ request 中传入已有推送的 request.requestIdentifier 即更新已有的推
   request.content = content;
   request.trigger = trigger1;//trigger2;//trigger3;//trigger4;//trigger5;
   request.completionHandler = ^(id result) {
-    NSLog(@"结果返回：%@", result);
+    NSLog(@"Result return: %@", result);
   };
   [JPUSHService addNotification:request];
 }
 ```
 
-### 移除本地通知
+### Remove Local Notification
 
-#### 支持版本
+#### Supported Versions
 
-v2.1.9 及后续版本
+v2.1.9 and later versions
 
-#### 功能说明
+#### Function Description
 
-API 用于移除待推送或已在通知中心显示的推送（支持 iOS 10，并兼容 iOS 10 以下版本）
+API used to remove pending push or already displayed in notification center push (supports iOS 10, and compatible with iOS 10 and below versions)
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)removeNotification:(JPushNotificationIdentifier *)identifier;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- identifier [JPushNotificationIdentifier] 实体类型
+- identifier [JPushNotificationIdentifier] entity type
 
-#### 调用说明
+#### Call Description
 
-- iOS 10 以上 identifier 设置为 nil，则移除所有在通知中心显示推送和待推送请求，也可以通过设置 identifier.delivered 和 identifier.identifiers 来移除相应在通知中心显示推送或待推送请求，identifier.identifiers 如果设置为 nil 或空数组则移除相应标志下所有在通知中心显示推送或待推送请求；iOS 10 以下 identifier 设置为 nil，则移除所有推送，identifier.delivered 属性无效，另外可以通过 identifier.notificationObj 传入特定推送对象来移除此推送。
+- iOS 10 and above, if identifier is set to nil, removes all pushes displayed in notification center and pending push requests, can also set identifier.delivered and identifier.identifiers to remove corresponding pushes displayed in notification center or pending push requests, if identifier.identifiers is set to nil or empty array removes all pushes displayed in notification center or pending push requests under corresponding flag; iOS 10 and below, if identifier is set to nil, removes all pushes, identifier.delivered property invalid, can also pass specific push object through identifier.notificationObj to remove this push.
 
-#### 代码示例
+#### Code Example
 
 ```
 - (void)testRemoveNotification {
   JPushNotificationIdentifier *identifier = [[JPushNotificationIdentifier alloc] init];
   identifier.identifiers = @[@"sampleRequest"];
-  identifier.delivered = YES;  //iOS 10 以上有效，等于 YES 则在通知中心显示的里面移除，等于 NO 则为在待推送的里面移除；iOS 10 以下无效
+  identifier.delivered = YES;  //iOS 10 and above valid, equals YES removes in displayed in notification center, equals NO removes in pending; iOS 10 and below invalid
   [JPUSHService removeNotification:identifier];
 }
 
 - (void)testRemoveAllNotification {
-  [JPUSHService removeNotification:nil];  // iOS 10 以下移除所有推送；iOS 10 以上移除所有在通知中心显示推送和待推送请求
+  [JPUSHService removeNotification:nil];  // iOS 10 and below removes all pushes; iOS 10 and above removes all pushes displayed in notification center and pending push requests
 
-//  //iOS 10 以上支持
+//  //iOS 10 and above support
 //  JPushNotificationIdentifier *identifier = [[JPushNotificationIdentifier alloc] init];
 //  identifier.identifiers = nil;
-//  identifier.delivered = YES;  //等于 YES 则移除所有在通知中心显示的，等于 NO 则为移除所有待推送的
+//  identifier.delivered = YES;  //Equals YES removes all displayed in notification center, equals NO removes all pending
 //  [JPUSHService removeNotification:identifier];
 }
 ```
 
-### 查找本地通知
+### Find Local Notification
 
-#### 支持版本
+#### Supported Versions
 
-v2.1.9 及后续版本
+v2.1.9 and later versions
 
-#### 功能说明
+#### Function Description
 
-API 用于查找推送（支持 iOS 10，并兼容 iOS 10 以下版本）
+API used to find push (supports iOS 10, and compatible with iOS 10 and below versions)
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)findNotification:(JPushNotificationIdentifier *)identifier;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- identifier [JPushNotificationIdentifier] 实体类型
+- identifier [JPushNotificationIdentifier] entity type
 
-#### 调用说明
+#### Call Description
 
-- iOS 10 以上可以通过设置 identifier.delivered 和 identifier.identifiers 来查找相应在通知中心显示推送或待推送请求，identifier.identifiers 如果设置为 nil 或空数组则返回相应标志下所有在通知中心显示推送或待推送请求；iOS 10 以下 identifier.delivered 属性无效，identifier.identifiers 如果设置 nil 或空数组则返回所有未触发的推送。
-- 须要设置 identifier.findCompletionHandler 回调才能得到查找结果，通过 (NSArray \*results) 返回相应对象数组。
+- iOS 10 and above can set identifier.delivered and identifier.identifiers to find corresponding pushes displayed in notification center or pending push requests, if identifier.identifiers is set to nil or empty array returns all pushes displayed in notification center or pending push requests under corresponding flag; iOS 10 and below identifier.delivered property invalid, if identifier.identifiers is set to nil or empty array returns all untriggered pushes.
+- Must set identifier.findCompletionHandler callback to get find result, returns corresponding object array through (NSArray \*results).
 
-#### 代码示例
+#### Code Example
 
 ```
 - (void)testFindNotification {
   JPushNotificationIdentifier *identifier = [[JPushNotificationIdentifier alloc] init];
   identifier.identifiers = @[@"sampleRequest"];
-  identifier.delivered = YES;  //iOS 10 以上有效，等于 YES 则在通知中心显示的里面查找，等于 NO 则在待推送的里面查找；iOS10 以下无效
+  identifier.delivered = YES;  //iOS 10 and above valid, equals YES finds in displayed in notification center, equals NO finds in pending; iOS10 and below invalid
   identifier.findCompletionHandler = ^(NSArray *results) {
-  NSLog(@"返回结果为：%@", results); // iOS 10 以下返回 UILocalNotification 对象数组，iOS10 以上根据 delivered 传入值返回 UNNotification 或 UNNotificationRequest 对象数组
+  NSLog(@"Return result is: %@", results); // iOS 10 and below returns UILocalNotification object array, iOS10 and above returns UNNotification or UNNotificationRequest object array based on delivered passed value
 };
   [JPUSHService findNotification:identifier];
 }
@@ -1172,25 +1173,25 @@ API 用于查找推送（支持 iOS 10，并兼容 iOS 10 以下版本）
 - (void)testFindAllNotification {
   JPushNotificationIdentifier *identifier = [[JPushNotificationIdentifier alloc] init];
   identifier.identifiers = nil;
-  identifier.delivered = YES;  //iOS 10 以上有效，等于 YES 则查找所有在通知中心显示的，等于 NO 则为查找所有待推送的；iOS 10 以下无效
+  identifier.delivered = YES;  //iOS 10 and above valid, equals YES finds all displayed in notification center, equals NO finds all pending; iOS 10 and below invalid
   identifier.findCompletionHandler = ^(NSArray *results) {
-  NSLog(@"返回结果为：%@", results); // iOS 10 以下返回 UILocalNotification 对象数组，iOS 10 以上根据 delivered 传入值返回 UNNotification 或 UNNotificationRequest 对象数组
+  NSLog(@"Return result is: %@", results); // iOS 10 and below returns UILocalNotification object array, iOS 10 and above returns UNNotification or UNNotificationRequest object array based on delivered passed value
 };
   [JPUSHService findNotification:identifier];
 }
 ```
 
-### 注册本地通知（旧）
+### Register Local Notification (Old)
 
-#### 功能说明
+#### Function Description
 
-API 用于注册本地通知
+API used to register local notification
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-v2.1.9 版后将会被废弃，由 AddNotification 方法取代，建议及早放弃使用。
+After version v2.1.9 will be deprecated, replaced by AddNotification method, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (UILocalNotification *)setLocalNotification:(NSDate *)fireDate
@@ -1198,11 +1199,12 @@ v2.1.9 版后将会被废弃，由 AddNotification 方法取代，建议及早�
                                         badge:(int)badge
                                   alertAction:(NSString *)alertAction
                                 identifierKey:(NSString *)notificationKey
+
                                      userInfo:(NSDictionary *)userInfo
                                     soundName:(NSString *)soundName;
 ```
 
-iOS 8 新参数使用 API。非 iOS 8 版本或者不需要使用 iOS 8 新功能请使用上面的 API
+iOS 8 new parameter usage API. For non-iOS 8 versions or don't need to use iOS 8 new features please use above API
 
 ```
 
@@ -1218,24 +1220,24 @@ iOS 8 新参数使用 API。非 iOS 8 版本或者不需要使用 iOS 8 新功�
                                      category:(NSString *)category
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- fireDate 本地推送触发的时间
-- alertBody 本地推送需要显示的内容
-- badge 角标的数字。如果不需要改变角标传 -1
-- alertAction 弹框的按钮显示的内容（iOS 8 默认为"打开"，其他默认为"启动"）
-- notificationKey 本地推送标示符
-- userInfo 自定义参数，可以用来标识推送和增加附加信息
-- soundName 本地通知声音名称设置，空为默认声音
+- fireDate Local push trigger time
+- alertBody Local push display content
+- badge Badge number. If don't need to change badge pass -1
+- alertAction Pop-up button display content (iOS 8 defaults to "Open", others default to "Launch")
+- notificationKey Local push identifier
+- userInfo Custom parameters, can be used to identify push and add additional information
+- soundName Local notification sound name setting, empty for default sound
 - region
 - regionTriggersOnce
 - category
 
-#### 调用说明
+#### Call Description
 
-fireDate 必须大于当前时间，同时不能为空。注册通知数目必须小于 64 个。
+fireDate must be greater than current time, and cannot be empty. Number of registered notifications must be less than 64.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setLocalNotification:[NSDate dateWithTimeIntervalSinceNow:100]
@@ -1247,172 +1249,172 @@ fireDate 必须大于当前时间，同时不能为空。注册通知数目必�
                       soundName:nil];
 ```
 
-### 查找本地通知（旧）
+### Find Local Notification (Old)
 
-#### 功能说明
+#### Function Description
 
-API 用于获取自定义的 identifierKey 标示符的 UILocationNotification 对象
+API used to get UILocationNotification object with custom identifierKey identifier
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-v2.1.9 版后将会被废弃，由 FindNotification 方法取代，建议及早放弃使用。
+After version v2.1.9 will be deprecated, replaced by FindNotification method, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (NSArray *)findLocalNotificationWithIdentifier:(NSString *)notificationKey;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- notificationKey 获取通知对象的标示符
+- notificationKey Identifier to get notification object
 
-#### 调用说明
+#### Call Description
 
-API 返回数组，包含所有和 identifierKey 匹配的 LocalNotification 对象，如果没找到，则为一个空的数组对象。
+API returns array, contains all LocalNotification objects matching identifierKey, if not found, is an empty array object.
 
-#### 代码示例
+#### Code Example
 
 ```
 NSArray *LocalNotifications = [JPUSHService findLocalNotificationWithIdentifier:@"identifierKey"];
 ```
 
-### 删除本地通知（旧）
+### Delete Local Notification (Old)
 
-#### 功能说明
+#### Function Description
 
-API 用于删除指定的 LocalNotification 对象
+API used to delete specified LocalNotification object
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-v2.1.9 版后将会被废弃，由 RemoveNotification 方法取代，建议及早放弃使用。
+After version v2.1.9 will be deprecated, replaced by RemoveNotification method, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)deleteLocalNotification:(UILocalNotification *)localNotification;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- localNotification 删除的本地通知对象
+- localNotification Local notification object to delete
 
-#### 调用说明
+#### Call Description
 
-API 参数 localNotification 不能为 nil.
+API parameter localNotification cannot be nil.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService deleteLocalNotification:localNotification];
 ```
 
-### 删除指定 identifierKey 的本地通知（旧）
+### Delete Local Notification with Specified identifierKey (Old)
 
-#### 功能说明
+#### Function Description
 
-API 用于删除指定所有 identifierKey 标示符的通知对象
+API used to delete all notification objects with specified identifierKey identifier
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-v2.1.9 版后将会被废弃，由 RemoveNotification 方法取代，建议及早放弃使用。
+After version v2.1.9 will be deprecated, replaced by RemoveNotification method, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)deleteLocalNotificationWithIdentifierKey:(NSString *)notificationKey;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- notificationKey 删除的通知拥有的标示符
+- notificationKey Identifier owned by notification to delete
 
-#### 调用说明
+#### Call Description
 
-API 参数 notificationKey 不能为 nil.
+API parameter notificationKey cannot be nil.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService deleteLocalNotificationWithIdentifierKey:@"identifierKey"];
 ```
 
-### 清除所有注册的通知（旧）
+### Clear All Registered Notifications (Old)
 
-#### 功能说明
+#### Function Description
 
-API 用于清除所有注册的通知
+API used to clear all registered notifications
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-v2.1.9 版后将会被废弃，由 RemoveNotification 方法取代，建议及早放弃使用。
+After version v2.1.9 will be deprecated, replaced by RemoveNotification method, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)clearAllLocalNotifications;
 ```
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService clearAllLocalNotifications];
 ```
-### APP 在前台时展示通知（iOS 10 以下）
+### Display Notification When APP in Foreground (iOS 10 and below)
 
-#### 功能说明
+#### Function Description
 
-API 用来在 APP 前台运行时，仍然将通知显示出来。（样式为 UIAlertView）
+API used to still display notification when APP running in foreground. (Style is UIAlertView)
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-iOS 10 以下还可继续使用，iOS 10 以上在 [JPUSHRegisterDelegate jpushNotificationCenter:willPresentNotification:withCompletionHandler:] 方法中调用 completionHandler(UNNotificationPresentationOptionSound | UNNotificationPresentationOptionAlert); 即可，故 v2.1.9 版后将会被废弃，建议及早放弃使用。
+iOS 10 and below can continue using, iOS 10 and above call completionHandler(UNNotificationPresentationOptionSound | UNNotificationPresentationOptionAlert); in [JPUSHRegisterDelegate jpushNotificationCenter:willPresentNotification:withCompletionHandler:] method, so after version v2.1.9 will be deprecated, recommend abandoning use early.
 </div>
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)showLocalNotificationAtFront:(UILocalNotification *)notification
                        identifierKey:(NSString *)notificationKey;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- notification 当前触发的 UILocalNotification
-- notificationKey 过滤不需要前台显示的通知。只有 notificationKey 标示符的通知才会在前台显示。如果需要全部都显示，该参数传 nil。
+- notification Currently triggered UILocalNotification
+- notificationKey Filter notifications that don't need foreground display. Only notifications with notificationKey identifier will display in foreground. If need all to display, this parameter passes nil.
 
-#### 调用说明
+#### Call Description
 
-API 必须放在 - (void)application:(UIApplication \*)application didReceiveLocalNotification:(UILocalNotification \*)notification（AppDelegate.m) 苹果的回调函数下。
+API must be placed in - (void)application:(UIApplication \*)application didReceiveLocalNotification:(UILocalNotification \*)notification (AppDelegate.m) Apple's callback function.
 
-#### 代码示例
+#### Code Example
 
 ```
 - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification { [JPUSHService showLocalNotificationAtFront:notification identifierKey:@"identifierKey"]; }
 ```
 
 
-## 设置 PUSH 开关
+## Set PUSH Switch
 
-### 支持版本
+### Supported Versions
 
-v5.0.0 版本开始
+Starting from v5.0.0 version
 
-### 功能说明
+### Function Description
 
-控制极光的消息状态。 关闭 PUSH 之后，将接收不到极光通知推送、自定义消息推送、liveActivity 消息推送，默认是开启。
+Control JiGuang message status. After closing PUSH, will not receive JiGuang notification push, custom message push, liveActivity message push, default is enabled.
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)setPushEnable:(BOOL)isEnable completion:(void (^)(NSInteger iResCode))completion;
 ```
 
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-如果不想接受极光通知推送，自定义消息推送和 liveActivity 消息推送，可以调用该接口。
+If don't want to receive JiGuang notification push, custom message push and liveActivity message push, can call this interface.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setPushEnable:YES completion:^(NSInteger iResCode) {
@@ -1425,161 +1427,161 @@ v5.0.0 版本开始
 
 ```
 
-## 设置进入后台是否允许长连接
+## Set Whether to Allow Long Connection When Entering Background
 
-### 支持版本
+### Supported Versions
 
-v5.9.0 版本开始
+Starting from v5.9.0 version
 
-### 功能说明
+### Function Description
 
- 设置进入后台是否允许长连接。默认是NO,进入后台会关闭长连接，回到前台会重新接入。
- 请在初始化函数之前调用。
+ Set whether to allow long connection when entering background. Default is NO, entering background will close long connection, returning to foreground will reconnect.
+ Please call before initialization function.
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)setBackgroundEnable:(BOOL)isEnable;
 ```
 
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-isEnable: YES:允许，NO:不允许，默认是NO,进入后台会关闭长连接，回到前台会重新接入。
+isEnable: YES: allow, NO: not allow, default is NO, entering background will close long connection, returning to foreground will reconnect.
 
-#### 代码示例
+#### Code Example
 
 ```
   [JPUSHService setBackgroundEnable:YES];
 ```
 
-## 日志等级设置
+## Log Level Setting
 
-### 支持版本
+### Supported Versions
 
-v1.8.0 版本开始
+Starting from v1.8.0 version
 
-### 开启 Debug 模式
+### Enable Debug Mode
 
-#### 功能说明
+#### Function Description
 
-API 用于开启 Debug 模式，显示更多的日志信息
+API used to enable Debug mode, display more log information
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setDebugMode;
 ```
 
-#### 调用说明
+#### Call Description
 
-当需要了解更多的调试信息时候，调用 API 开启 Debug 模式
+When need to understand more debugging information, call API to enable Debug mode
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setDebugMode];
 ```
 
-### 关闭日志信息
+### Close Log Information
 
-#### 功能说明
+#### Function Description
 
-API 用来关闭日志信息（除了必要的错误信息）
+API used to close log information (except necessary error information)
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setLogOFF;
 ```
 
-#### 调用说明
+#### Call Description
 
-不需要任何调试信息的时候，调用此 API （发布时建议调用此 API，用来屏蔽日志信息，节省性能消耗）
+When don't need any debugging information, call this API (recommend calling this API when releasing, to block log information, save performance consumption)
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setLogOFF];
 ```
 
-## 地理位置统计
+## Geographic Location Statistics
 
-### 支持版本
+### Supported Versions
 
-v1.8.0 版本开始
+Starting from v1.8.0 version
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>温馨提示：iOS 11 上要弹出获取地理位置的弹框，建议在 info.plist 配置以下 3 个 key。</p>
+<p>Warm tip: On iOS 11 to pop up dialog box to get geographic location, recommend configuring following 3 keys in info.plist.</p>
 
 <p>NSLocationAlwaysAndWhenInUseUsageDescription</p>
 <p>NSLocationAlwaysUsageDescription</p>
 <p>NSLocationWhenInUseUsageDescription</p>
 </div>
 
-### 统计用户地理信息
+### Statistics User Geographic Information
 
-#### 功能说明
+#### Function Description
 
-API 用于统计用户地理信息。
+API used to statistics user geographic information.
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setLatitude:(double)latitude longitude:(double)longitude;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- latitude 地理位置纬度
-- longitude 地理位置经度
+- latitude Geographic location latitude
+- longitude Geographic location longitude
 
-#### 调用说明
+#### Call Description
 
-需要加入 CoreLocation.framework 库， 并且引入 <CoreLocation/CoreLocation.h\> 头文件（#import <CoreLocation/CoreLocation.h \>）
+Need to add CoreLocation.framework library, and import <CoreLocation/CoreLocation.h\> header file (#import <CoreLocation/CoreLocation.h \>)
 
-经度和纬度需要开发者自己调用苹果的地理位置信息 API 获取。
+Longitude and latitude need developers to call Apple's geographic location information API to get themselves.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setLatitude:100.0 longitude:100.0];
 ```
 
-### 统计地理位置信息
+### Statistics Geographic Location Information
 
-#### 功能说明
+#### Function Description
 
-API 用来统计地理位置信息
+API used to statistics geographic location information
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setLocation:(CLLocation *)location;
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- location 当前地理位置的 CLLocation 对象
+- location Current geographic location CLLocation object
 
-#### 调用说明
+#### Call Description
 
-需要加入 CoreLocation.framework 库， 并且引入 <CoreLocation/CoreLocation.h\> 头文件（#import <CoreLocation/CoreLocation.h\>）
+Need to add CoreLocation.framework library, and import <CoreLocation/CoreLocation.h\> header file (#import <CoreLocation/CoreLocation.h\>)
 
-CLLocation 对象需要开发者自己调用苹果的地理位置信息 API 获取。
+CLLocation object needs developers to call Apple's geographic location information API to get themselves.
 
-#### 代码示例
+#### Code Example
 
 ```
-Build Phases 中 Link Binary With Libraries 添加 CoreLocation.framework
-应用的 plist 增加 NSLocationAlwaysUsageDescription 或 NSLocationWhenInUseUsageDescription 字段，内容为是否允许 alert 的内容
+Add CoreLocation.framework in Build Phases Link Binary With Libraries
+Add NSLocationAlwaysUsageDescription or NSLocationWhenInUseUsageDescription field in application's plist, content is whether allow alert content
 
 # import <CoreLocation/CoreLocation.h>
 @interface xxx : UIViewController<CLLocationManagerDelegate>
 @property(nonatomic, strong) CLLocationManager *currentLoaction;
 
 - (void)viewDidLoad {
-  //注册 LocationManager
+  //Register LocationManager
   _currentLoaction = [[CLLocationManager alloc] init];
   _currentLoaction.delegate = self;
 # ifdef __IPHONE_8_0
@@ -1588,11 +1590,11 @@ Build Phases 中 Link Binary With Libraries 添加 CoreLocation.framework
   }
 # endif
     if ([CLLocationManager locationServicesEnabled]) {
-        NSLog(@"您的设备的［设置］－［隐私］－［定位］已开启");
+        NSLog(@"Your device's [Settings]-[Privacy]-[Location] has been enabled");
         [_currentLoaction startUpdatingLocation];
     }
     else{
-        NSLog(@"您的设备的［设置］－［隐私］－［定位］尚未开启");
+        NSLog(@"Your device's [Settings]-[Privacy]-[Location] has not been enabled yet");
   }
 }
 
@@ -1624,38 +1626,38 @@ Build Phases 中 Link Binary With Libraries 添加 CoreLocation.framework
 
 - (void)locationManager:(CLLocationManager *)manager
        didFailWithError:(NSError *)error{
-//获取地理位置错误处理
+//Geographic location error handling
 }
 ```
 
-## 设置手机号码
+## Set Mobile Number
 
-### 支持的版本
+### Supported Versions
 
-v3.0.8 版本开始
+Starting from v3.0.8 version
 
-### 功能说明
+### Function Description
 
-用于短信补充功能。设置手机号码后，可实现“推送不到短信到”的通知方式，提高推送达到率。
+For SMS supplementary function. After setting mobile number, can implement "Push not reach SMS reach" notification method, improve push arrival rate.
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setMobileNumber:(NSString *)mobileNumber completion:(void (^)(NSError *error))completion
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- mobileNumber 手机号码。只能以 “+” 或者数字开头，后面的内容只能包含 “-” 和数字，并且长度不能超过 20。如果传 nil 或空串则为解除号码绑定操作
-- completion 响应回调。成功则 error 为空，失败则 error 带有错误码及错误信息，具体错误码详见错误码定义
+- mobileNumber Mobile number. Can only start with "+" or number, following content can only contain "-" and numbers, and length cannot exceed 20. If pass nil or empty string is unbind number operation
+- completion Response callback. If successful error is empty, if failed error carries error code and error message, specific error codes see error code definition
 
-#### 调用说明
+#### Call Description
 
-此接口调用频率有限制，10s 之内最多 3 次。建议在登录成功以后，再调用此接口。结果信息通过 completion 异步返回，也可将 completion 设置为 nil 不处理结果信息。
+This interface call frequency has limit, maximum 3 times within 10s. Recommend calling this interface after successful login. Result information returns asynchronously through completion, can also set completion to nil to not process result information.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService setMobileNumber:@"xxx" completion:^(NSError *error) {
@@ -1668,40 +1670,40 @@ v3.0.8 版本开始
       }];
 ```
 
-## 地理围栏
+## Geofence
 
-### 功能说明
+### Function Description
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>温馨提示，使用地理围栏时注意先要配置位置权限，然后在 BackgroundModes 中选中 Location updates。</p>
-iOS 11 以上版本必须有地理位置 Always Use 权限，才能生效。
+<p>Warm reminder, when using geofence pay attention to first configure location permission, then select Location updates in BackgroundModes.</p>
+iOS 11 and above versions must have geographic location Always Use permission to take effect.
 </div>
 <br>
-地理围栏（Geo-fencing）是 LBS 的一种新应用，就是用一个虚拟的栅栏围出一个虚拟地理边界。当手机进入或离开某个特定地理区域时，手机可以接收自动通知和警告。
+Geofencing (Geo-fencing) is a new LBS application, is to use a virtual fence to enclose a virtual geographic boundary. When phone enters or leaves a specific geographic area, phone can receive automatic notifications and warnings.
 
-### 注入地理围栏触发时的回调方法
+### Inject Geofence Trigger Callback Method
 
-调用此 API 注入地理围栏触发时的回调方法
+Call this API to inject geofence trigger callback method
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.1.2
+Start supporting version: 3.1.2
 
-#### 接口定义
+#### Interface Definition
 
     + (void)registerLbsGeofenceDelegate:(id<JPUSHGeofenceDelegate>)delegate withLaunchOptions:(NSDictionary *)launchOptions;
 
-#### 参数说明
+#### Parameter Description
 
 - delegate
-  - 代理 JPUSHGeofenceDelegate 类型
-  - 有三个代理方法回调给开发者，具体使用参考下面的接口说明
+  - JPUSHGeofenceDelegate type delegate
+  - Has three delegate methods callback to developer, specific usage refer to interface description below
 - launchOptions
-  - NSDictionary 类型 application:didFinishlaunchOptions: 中传入的字典。
+  - NSDictionary type, dictionary passed in application:didFinishlaunchOptions:.
 
-#### 调用说明
+#### Call Description
 
-在 AppDelegate 中 application:didFinishlaunchOptions: 调用
+Call in AppDelegate's application:didFinishlaunchOptions:
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -1710,191 +1712,191 @@ iOS 11 以上版本必须有地理位置 Always Use 权限，才能生效。
 }
 ```
 
-### 删除地理围栏
+### Delete Geofence
 
-调用此 API 删除地理围栏
+Call this API to delete geofence
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.2.1
+Start supporting version: 3.2.1
 
-#### 接口定义
+#### Interface Definition
 
     + (void)removeGeofenceWithIdentifier:(NSString *)geofenceId;
 
-#### 参数说明
+#### Parameter Description
 
 - geofenceId
-  - 字符串类型，地理围栏 id，创建地理围栏时会产生地理围栏 id。
+  - String type, geofence id, geofence id is generated when creating geofence.
 
-#### 调用说明
+#### Call Description
 
 ```
 [JPUSHService removeGeofenceWithIdentifier:@"geofenceId"];
 ```
 
-### 设置‘圈内’地理围栏的检测周期
+### Set 'Inside Circle' Geofence Detection Cycle
 
-调用此 API 设置‘圈内’地理围栏的检测周期，默认 15 分钟检测一次
+Call this API to set 'inside circle' geofence detection cycle, defaults to check once every 15 minutes
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.6.0
+Start supporting version: 3.6.0
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setGeofenecePeriodForInside:(NSInteger)seconds;
 
-#### 参数说明
+#### Parameter Description
 
 - seconds
-  - 秒
+  - Seconds
 
-#### 调用说明
+#### Call Description
 
 ```
 [JPUSHService setGeofenecePeriodForInside:30];
 ```
 
-### 触发地理围栏时的回调
+### Geofence Trigger Callback
 
 Delegate 
 
-触发地理围栏时的回调
+Geofence trigger callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.6.0
+Start supporting version: 3.6.0
 
-#### 接口定义
+#### Interface Definition
 
 - (void)jpushGeofenceRegion:(NSDictionary _)geofence
   error:(NSError _)error;
 
-#### 参数说明
+#### Parameter Description
 
 - geofence
-  - 地理围栏信息
+  - Geofence information
 - error
-  - 错误信息
+  - Error information
 
-### 拉取地理围栏列表的回调
+### Pull Geofence List Callback
 
 Delegate 
 
-拉取地理围栏列表的回调
+Pull geofence list callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.6.0
+Start supporting version: 3.6.0
 
-#### 接口定义
+#### Interface Definition
 
     - (void)jpushCallbackGeofenceReceived:(NSArray<NSDictionary*> *)geofenceList
 
-#### 参数说明
+#### Parameter Description
 
 - geofenceList
-  - 地理围栏列表
+  - Geofence list
 
-### 进入地理围栏时触发的回调
+### Callback Triggered When Entering Geofence
 
 Delegate 
 
-用户进入地理围栏区域触发的回调。
+Callback triggered when user enters geofence area.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.1.2，3.6.0 版本已过期，新版本可以直接使用 jpushGeofenceRegion 接口
+Start supporting version: 3.1.2, expired in version 3.6.0, new version can directly use jpushGeofenceRegion interface
 
-#### 接口定义
+#### Interface Definition
 
     - (void)jpushGeofenceIdentifer:(NSString * _Nonnull)geofenceId didEnterRegion:(NSDictionary * _Nullable)userInfo error:(NSError * _Nullable)error;
 
-#### 参数说明
+#### Parameter Description
 
 - geofenceId
-  - 地理围栏唯一 id
-  - NSString 字符串类型
+  - Geofence unique id
+  - NSString string type
 - userInfo
-  - NSDictionary 类型。
-  - 触发地理围栏时回调的相关展示信息
+  - NSDictionary type.
+  - Related display information callback when triggering geofence
 - error
-  - 错误信息
+  - Error information
 
-### 离开地理围栏时触发的回调
+### Callback Triggered When Leaving Geofence
 
 Delegate 
 
-用户离开地理围栏区域触发的回调。
+Callback triggered when user leaves geofence area.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.1.2，3.6.0 版本已过期
+Start supporting version: 3.1.2, expired in version 3.6.0
 
-#### 接口定义
+#### Interface Definition
 
     - (void)jpushGeofenceIdentifer:(NSString * _Nonnull)geofenceId didExitRegion:(NSDictionary * _Nullable)userInfo error:(NSError * _Nullable)error;
 
-#### 参数说明
+#### Parameter Description
 
 - geofenceId
-  - 地理围栏唯一 id
-  - NSString 字符串类型
+  - Geofence unique id
+  - NSString string type
 - userInfo
-  - NSDictionary 类型。
-  - 触发地理围栏时回调的相关展示信息
+  - NSDictionary type.
+  - Related display information callback when triggering geofence
 - error
-  - 错误信息
+  - Error information
 
-### 设置地理围栏最大的监听个数
+### Set Geofence Maximum Monitoring Count
 
-调用此 API 来设置地理围栏最大的监听个数，默认值为 10
+Call this API to set geofence maximum monitoring count, default value is 10
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.1.2
+Start supporting version: 3.1.2
 
-#### 接口定义
+#### Interface Definition
 
     + (void)setGeofeneceMaxCount:(NSInteger)count;
 
 ​
 
-#### 参数说明
+#### Parameter Description
 
 - count
-  - 类型要求为 NSInteger 类型
-  - 默认值为 10
-  - iOS 系统要求最大不能超过 20 个，否则会报错。
+  - Type required to be NSInteger type
+  - Default value is 10
+  - iOS system requires maximum cannot exceed 20, otherwise will report error.
 
-## 通知权限
+## Notification Permission
 
-### 检测通知授权状态
+### Check Notification Authorization Status
 
-调用此 API 检测通知授权状态，在 block 中返回结果
+Call this API to check notification authorization status, returns result in block
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.2.8
+Start supporting version: 3.2.8
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)requestNotificationAuthorization:(void (^)(JPAuthorizationStatus status))completion;
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - completion
-  - 授权状态结果返回 JPAuthorizationStatus 类型 status 值
-  - JPAuthorizationStatus 类型定义详见 JPushService.h 内声明
+  - Authorization status result returns JPAuthorizationStatus type status value
+  - JPAuthorizationStatus type definition see JPushService.h internal declaration
 
-#### 调用说明
+#### Call Description
 
-此接口建议适时调用，注意首次启动应用时注册远程推送，系统会弹出提示框，最好等用户选择是否允许后再调用。
+This interface recommend calling at appropriate time, note when first launching application register remote push, system will pop up prompt box, best to call after user chooses whether to allow.
 
-#### 代码示例
+#### Code Example
 
 ```
 [JPUSHService requestNotificationAuthorization:^(JPAuthorizationStatus status) {
@@ -1904,30 +1906,30 @@ Delegate
  }];
 ```
 
-### 跳转至系统设置中应用设置界面
+### Jump to System Settings Application Settings Interface
 
-调用此 API 跳转至系统设置中应用设置界面，在 block 中返回结果
+Call this API to jump to system settings application settings interface, returns result in block
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.2.8
+Start supporting version: 3.2.8
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)openSettingsForNotification:(void (^)(BOOL success))completionHandler NS_AVAILABLE_IOS(8_0);
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - completionHandler
-  - 跳转成功结果返回，YES 为成功，NO 为失败
+  - Jump success result return, YES is success, NO is failure
 
-#### 调用说明
+#### Call Description
 
-此接口受系统跳转接口影响，iOS 8 及以上有效，iOS8 以下不支持。
+This interface affected by system jump interface, iOS 8 and above valid, iOS8 and below not supported.
 
-#### 代码示例
+#### Code Example
 
 ```
 if(@available(iOS 8.0, *)) {
@@ -1937,34 +1939,34 @@ if(@available(iOS 8.0, *)) {
 }
 ```
 
-### 监测通知授权状态返回结果
+### Monitor Notification Authorization Status Return Result
 
 Delegate 
 
-实现此 API 监测通知授权状态返回结果
+Implement this API to monitor notification authorization status return result
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：3.2.8
+Start supporting version: 3.2.8
 
-#### 接口定义
+#### Interface Definition
 
 ```
 - (void)jpushNotificationAuthorization:(JPAuthorizationStatus)status withInfo:(NSDictionary *)info;
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - status
-  - JPAuthorizationStatus 类型，授权通知状态，定义值详见 JPushService.h 内声明
+  - JPAuthorizationStatus type, authorization notification status, definition value see JPushService.h internal declaration
 - info
-  - NSDictionary 类型，更多信息，预留参数，目前内 type 字段，可以区别调用此 API 的方式
+  - NSDictionary type, more information, reserved parameter, currently contains type field, can distinguish calling this API method
 
-#### 调用说明
+#### Call Description
 
-此方法为 JPUSHRegisterDelegate 协议方法之一，需要设置 JPUSHRegisterDelegate 才生效。
+This method is one of JPUSHRegisterDelegate protocol methods, needs to set JPUSHRegisterDelegate to take effect.
 
-#### 代码示例
+#### Code Example
 
 ```
 # pragma mark- JPUSHRegisterDelegate
@@ -1975,131 +1977,131 @@ Delegate
 }
 ```
 
-## Notification Service Extension 相关接口
+## Notification Service Extension Related Interfaces
 
-### 支持的版本
+### Supported Versions
 
-Notification Service Extension SDK v1.0.0（随 JPush iOS SDK 3.0.7 版本发布）及以后的版本
+Notification Service Extension SDK v1.0.0 (released with JPush iOS SDK 3.0.7 version) and later versions
 
-### 功能说明
+### Function Description
 
-使用 Notification Service Extension SDK 上报推送送达并展示的情况
+Use Notification Service Extension SDK to report push delivery and display situation
 
-### 设置 appkey 接口
+### Set appkey Interface
 
 jpushSetAppkey:
 
-设置 appkey 接口，必须提前调用
+Set appkey interface, must call in advance
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)jpushSetAppkey:(NSString *)appkey
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- appkey 需要和 main app 中的 JPush SDK 的 appkey 保持一致
+- appkey needs to keep consistent with JPush SDK's appkey in main app
 
-### 消息展示统计
+### Message Display Statistics
 
 jpushReceiveNotificationRequest:with:
 
-消息展示统计接口，调用该接口上报 APNs 消息体中的 JPush 相关数据
+Message display statistics interface, call this interface to report JPush related data in APNs message body
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)jpushReceiveNotificationRequest:(UNNotificationRequest *)request with:(void (^)(void))completion
 ```
 
-#### 参数说明
+#### Parameter Description
 
 - request UNNotificationRequest
-- completion 消息送达并展示的上报回调，请在该回调中执行显示 APNs 等操作
+- completion Message delivery and display report callback, please execute display APNs and other operations in this callback
 
-### 关闭日志
+### Close Log
 
 setLogOff
 
-关闭日志  
-默认为开启，建议发布时关闭以减少不必要的 IO
+Close log  
+Default is enabled, recommend closing when releasing to reduce unnecessary IO
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)setLogOff
 ```
 
-## Voip 推送
+## Voip Push
 
-#### 功能说明
+#### Function Description
 
-- 在 iOS 8 之后引入了一个基于 PushKit 框架的 Voip 推送，可以使得用户的 APP 在杀死的情况下唤醒 APP, 并执行代码。
+- After iOS 8 introduced a Voip push based on PushKit framework, can wake up APP when user's APP is killed and execute code.
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>警告：在 iOS 13 之后 Apple 不再允许 PushKit 应用在非 Voip 电话的场景下，如果需要使用 Pushkit 则需要接入 Callkit 的接口。</p>
+<p>Warning: After iOS 13 Apple no longer allows PushKit application in non-Voip call scenarios, if need to use Pushkit need to access Callkit interface.</p>
 </div>
 
-#### 支持版本
+#### Supported Versions
 
-JPush 3.3.2 及其以后的版本，JCore 版本必须是 2.2.4 及其以后的版本
+JPush 3.3.2 and later versions, JCore version must be 2.2.4 and later versions
 
-### 提交 Token
+### Submit Token
 
 registerVoipToken:
 
-向极光服务器提交 Token
+Submit Token to JiGuang server
 
-#### 接口定义
+#### Interface Definition
 
 ```
 + (void)registerVoipToken:(NSData *)voipToken;
 ```
 
-### 参数说明
+### Parameter Description
 
-- voipToken 系统返回的 Voiptoken
+- voipToken System returned Voiptoken
 
-### 处理 Voip 消息
+### Handle Voip Message
 
 handleVoipNotification:
 
-处理收到的 Voip 的消息，用于统计 Voip 下发情况
+Handle received Voip message, for statistics Voip delivery situation
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)handleVoipNotification:(NSDictionary *)remoteInfo;
 ```
 
-### 参数说明
+### Parameter Description
 
-- remoteInfo 消息内容
+- remoteInfo Message content
 
 ## LiveActivity
-LiveActivity 是 iOS 16.1 推出的功能。
-借助 ActivityKit 框架，您可以启动实时活动以在灵动岛和锁定屏幕上看到来自您的应用程序的实时更新内容。例如，体育应用程序允许用户启动实时活动，在比赛期间通过实时活动可以一目了然地看到信息的更新（详情参考 [ iOS 版本特性指南](/jpush/client/iOS/ios_new_fetures#liveactivity%E5%AE%9E%E6%97%B6%E6%B4%BB%E5%8A%A8) ）。
+LiveActivity is a function launched in iOS 16.1.
+With ActivityKit framework, you can start real-time activities to see real-time update content from your application in Dynamic Island and lock screen. For example, sports applications allow users to start real-time activities, during matches real-time activities can see information updates at a glance (details refer to [iOS Version Features Guide](/jpush/client/iOS/ios_new_fetures#liveactivity-real-time-activity)).
 
 <br/>
 
-此外，还需要注意：苹果对每小时发送的 LiveActivity 推送通知会有数量上的限制。若您有频繁更新 LiveActivity 推送通知的需求，需要在 info.plist 文件里面添加 NSSupportsLiveActivitiesFrequentUpdates 条目，并将其布尔值设置为 YES（更多信息请参考 [ iOS LiveActivity](https://developer.apple.com/documentation/activitykit/updating-and-ending-your-live-activity-with-activitykit-push-notifications) ）。
+In addition, also need to note: Apple will have quantity limit on LiveActivity push notifications sent per hour. If you have frequent LiveActivity push notification update needs, need to add NSSupportsLiveActivitiesFrequentUpdates entry in info.plist file and set its boolean value to YES (more information please refer to [iOS LiveActivity](https://developer.apple.com/documentation/activitykit/updating-and-ending-your-live-activity-with-activitykit-push-notifications)).
 
 <br/>
 
-* 从iOS17.2开始，苹果允许使用推送启动一个liveactivity，这个操作依赖于pushToStartToken。
-监听pushToStartTokenUpdates:函数获取liveactivity的pushToStartToken的变化，并将其上报到极光。
+* Starting from iOS17.2, Apple allows using push to start a liveactivity, this operation depends on pushToStartToken.
+Monitor pushToStartTokenUpdates: function to get liveactivity's pushToStartToken changes and report it to JiGuang.
 
 
-### 上报 liveActivity 的 PushToStartToken （启动token）
+### Report liveActivity's PushToStartToken (Start token)
 Method - registerLiveActivity:pushToStartToken:completion:seq:
 
-调用此 API 来上报 liveActivity 的 pushToStartToken，在 block 中返回结果。
+Call this API to report liveActivity's pushToStartToken, returns result in block.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：5.5.0
+Start supporting version: 5.5.0
 
-#### 接口定义
+#### Interface Definition
 
 ```          
         + (void)registerLiveActivity:(NSString *)activityAttributes
@@ -2109,26 +2111,26 @@ Method - registerLiveActivity:pushToStartToken:completion:seq:
 
 ```
         
-#### 参数说明
+#### Parameter Description
 
 * activityAttributes
 
-  * 某liveActivity定义的属性类型
+  * Property type defined by certain liveActivity
 
 
 * pushToStartToken
 
-  * 对应该 liveactivity 的 pushToStartToken
+  * pushToStartToken corresponding to this liveactivity
 
 * completion
 
-  *用于回调返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+  *Used for callback to return corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 * seq
 
-  * 请求时传入的序列号，会在回调时原样返回
+  * Sequence number passed in when requesting, will be returned as-is in callback
 
-* LiveActivity pushToStartToken 上报回调（Block）
+* LiveActivity pushToStartToken Report Callback (Block)
 
 ```    
 
@@ -2137,17 +2139,17 @@ Method - registerLiveActivity:pushToStartToken:completion:seq:
 ```
 
 
-### 上报 liveActivity 的 PushToken
+### Report liveActivity's PushToken
 
 Method - registerLiveActivity:pushToken:completion:seq:
 
-调用此 API 来上报某一个 liveActivity 的 PushToken，在 block 中返回结果。
+Call this API to report a liveActivity's PushToken, returns result in block.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：4.9.0
+Start supporting version: 4.9.0
 
-#### 接口定义
+#### Interface Definition
 
 ```
    + (void)registerLiveActivity:(NSString *)liveActivityId
@@ -2156,28 +2158,28 @@ Method - registerLiveActivity:pushToken:completion:seq:
                          seq:(NSInteger)seq;
 ```
 
-#### 参数说明
+#### Parameter Description
 
 * liveActivityId
 
-    * 不能设置 nil，liveActivityId最多 64 个字节。
-    * 标识某一个 liveActivity，开发者自定义，建议唯一。 极光通过该 liveActivityId 确定目标人群。 该类型必须是 NSString 类型。
-    * liveActivity 的 pushToken 有变化时，请及时调用该接口上报。
-    * 在 liveActivity 结束的时候，请调用该接口上报给 SDK，pushToken 传 nil。
+    * Cannot set nil, liveActivityId maximum 64 bytes.
+    * Identifies a certain liveActivity, defined by developer, recommend unique. JiGuang determines target group through this liveActivityId. This type must be NSString type.
+    * When liveActivity's pushToken changes, please call this interface to report in time.
+    * When liveActivity ends, please call this interface to report to SDK, pushToken pass nil.
 
 * pushToken
 
-    * 对应该 liveactivity 的 pushToken。
+    * pushToken corresponding to this liveactivity.
 
 * completion 
 
-    * 用于回调返回对应的状态码：0 为成功，其他返回码请参考错误码定义。seq 为调用时传入的会话序列号
+    * Used for callback to return corresponding status code: 0 is success, other return codes please refer to error code definition. seq is session sequence number passed in when calling
 
 * seq
 
-    * 请求时传入的序列号，会在回调时原样返回
+    * Sequence number passed in when requesting, will be returned as-is in callback
 
-### LiveActivity PushToken 上报回调（Block） 
+### LiveActivity PushToken Report Callback (Block) 
     typedef void (^JPUSHLiveActivityTokenCompletion)(NSInteger iResCode, NSString *iLiveActivityId, NSData *pushToken, NSInteger seq);
 
 
@@ -2185,138 +2187,126 @@ Method - registerLiveActivity:pushToken:completion:seq:
 [1]: https://github.com/ylechelle/OpenUDID
 
 
-## 扩展业务相关设置
+## Extended Business Related Settings
 
-### 支持版本
+### Supported Versions
 
-v5.3.0 版本开始
+Starting from v5.3.0 version
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)setCollectControl:(JPushCollectControl *)control;
 ```
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-使用该接口控制SDK的数据采集。
-支持配置的数据采集项，见 JPushCollectControl。
+Use this interface to control SDK's data collection.
+Configurable data collection items, see JPushCollectControl.
 
-#### 调用示例
+#### Call Example
 
 ```
   JPushCollectControl *control = [[JPushCollectControl alloc] init];
-  control.gps = NO; // 设置为NO ，关闭地理围栏推送。 默认为YES。
+  control.gps = NO; // Set to NO, close geofence push. Default is YES.
   [JPUSHService setCollectControl:control];
 
 ```
 
-## 设置用户分群推送功能开关
+## Set User Segmentation Push Function Switch
 
-### 支持版本
+### Supported Versions
 
-v5.4.0 版本开始
+Starting from v5.4.0 version
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)setSmartPushEnable:(BOOL)isEnable;
 ```
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-设置用户分群推送功能开关。YES:开启，NO:关闭，默认是开启。
+Set user segmentation push function switch. YES: enable, NO: disable, default is enabled.
 
-#### 调用示例
+#### Call Example
 
 ```
   [JPUSHService setSmartPushEnable:YES];
 ```
 
-## 设置应用数据洞察扩展功能开关
+## Set Application Data Insights Extended Function Switch
 
-### 支持版本
+### Supported Versions
 
-v5.7.0 版本开始
+Starting from v5.7.0 version
 
-### 接口定义
+### Interface Definition
 
 ```
 + (void)setDataInsightsEnable:(BOOL)isEnable;
 ```
-### 调用示例
-#### 调用说明
+### Call Example
+#### Call Description
 
-设置应用数据洞察扩展功能开关。YES:开启，NO:关闭，默认是开启。
+Set application data insights extended function switch. YES: enable, NO: disable, default is enabled.
 
-#### 调用示例
+#### Call Example
 
 ```
   [JPUSHService setDataInsightsEnable:YES];
 ```
 
 
-## 页面的统计（已废弃）
+## Page Statistics (Deprecated)
 
-### 支持的版本
+### Supported Versions
 
-r1.7.0 版本开始。
+Starting from r1.7.0 version.
 
 <div style="font-size:13px;background: #ffa07a;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 10;margin-bottom: 0;">
-JPush 上该系列 api 的功能已废弃。
+This series of api functions on JPush has been deprecated.
 </div>
 
-### 功能说明
+### Function Description
 
-本 API 用于“用户指定页面使用时长”的统计，并上报到服务器，在 Portal 上展示给开发者。页面统计集成正确，才能够获取正确的页面访问路径、访问深度（PV）的数据。
+This API is used for "user specified page usage duration" statistics, and report to server, display to developers on Portal. Page statistics integration correct, can get correct page access path, access depth (PV) data.
 
 ### API
 
-#### 接口定义
+#### Interface Definition
 
     + (void)startLogPageView:(NSString*)pageName;
     + (void)stopLogPageView:(NSString*)pageName;
     + (void)beginLogPageView:(NSString*)pageName duration:(int)seconds;
 
-#### 参数说明
+#### Parameter Description
 
-- pageName 需要统计页面自定义名称
-- duration 自定义的页面时间
+- pageName Page custom name that needs statistics
+- duration Custom page time
 
-#### 调用说明
+#### Call Description
 
-应在所有的需要统计得页面得 viewWillAppear 和 viewWillDisappear 加入 startLogPageView 和 stopLogPageView 来统计当前页面的停留时间。
+Should add startLogPageView and stopLogPageView in all pages' viewWillAppear and viewWillDisappear that need statistics to statistics current page dwell time.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>或者直接使用 beginLogPageView 来自定义加入页面和时间信息。</p>
+<p>Or directly use beginLogPageView to custom add page and time information.</p>
 </div>
 
-### 代码示例
+### Code Example
 
     - (void)viewWillAppear:(BOOL)animated
-        {
-            [super viewWillAppear:animated];
-            [JPUSHService startLogPageView:@"PageOne"];
-        }
+        {
+            [super viewWillAppear:animated];
+            [JPUSHService startLogPageView:@"PageOne"];
+        }
     - (void)viewWillDisappear:(BOOL)animated
-        {
-            [super viewWillDisappear:animated];
-            [JPUSHService stopLogPageView:@"PageOne"];
-        }  
+        {
+            [super viewWillDisappear:animated];
+            [JPUSHService stopLogPageView:@"PageOne"];
+        }  
     －(void)trackView
-       {
-           [JPUSHService beginLogPageView:@"PageTwo" duration:10];
-       }
-
-
-
-
-
-
-
-
-
-
-
-
+       {
+           [JPUSHService beginLogPageView:@"PageTwo" duration:10];
+       }
 

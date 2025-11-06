@@ -1,47 +1,47 @@
-# 标签别名 API
+# Tag and Alias API
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p> Device API 用于在服务器端查询、设置、更新、删除设备的 tag，alias 信息，使用时需要注意不要让服务端设置的标签又被客户端给覆盖了。</p>
+<p> Device API is used to query, set, update, and delete tag and alias information of devices on the server side. When using it, be careful not to let server-side settings be overwritten by client-side operations.</p>
 <ul style="margin-bottom: 0;">
-   <li>如果不是熟悉 tag，alias 的逻辑建议只使用客户端或服务端二者中的一种。</li>
-   <li>如果是两边同时使用，请确认自己应用可以处理好标签和别名的同步。</li>
+   <li>If you are not familiar with the logic of tag and alias, it is recommended to use only one of client side or server side.</li>
+   <li>If using both sides simultaneously, please ensure your application can handle tag and alias synchronization properly.</li>
  </ul>
 </div>
 
 <br>
 
-* 需要了解 tag，alias 的详细信息，请参考对应客户端平台的 API 说明。
+* To learn more about tag and alias details, please refer to the API documentation for the corresponding client platform.
 
     * [Android - tag,alias](/jpush/client/Android/android_api#别名与标签-api)
     * [iOS - tag,alias](/jpush/client/iOS/ios_api#标签与别名-api（ios）)
     * [HarmonyOS - tag,alias](/jpush/client/HarmonyOS/hmos_api#标签与别名-api)
 
-## API 概述
+## API Overview
 
-Device API 用于在服务器端查询、设置、更新、删除设备的 tag, alias 信息。
+Device API is used to query, set, update, and delete tag and alias information of devices on the server side.
 
-包含了 device, tag, alias 三组 API。其中：
+It includes three groups of APIs: device, tag, and alias. Where:
 
-+ device 用于查询/设置设备的各种属性，包含 tags, alias；
-+ tag 用于查询/设置/删除设备的标签；
-+ alias 用于查询/设置/删除设备的别名。
++ device is used to query/set various properties of devices, including tags and alias;
++ tag is used to query/set/delete tags of devices;
++ alias is used to query/set/delete alias of devices.
 
-需要用到的关键信息还有 registration ID：    
+The key information needed is the registration ID:    
 
-+ 设备的 registration_id 在客户端集成后获取，详情查看 [Android](/jpush/client/Android/android_api#获取-registrationid-api)、 [iOS](/jpush/client/iOS/ios_api#获取-registrationid)、 [HarmonyOS](/jpush/client/HarmonyOS/hmos_api#获取rid（getregistrationid）)的 API 文档；
-+ 服务端未提供 API 去获取设备的 registrationID 值，需要开发者在客户端获取到 registration ID 后上传给开发者服务器保存。
++ Device registration_id can be obtained after client integration. For details, see [Android](/jpush/client/Android/android_api#获取-registrationid-api), [iOS](/jpush/client/iOS/ios_api#获取-registrationid), [HarmonyOS](/jpush/client/HarmonyOS/hmos_api#获取rid（getregistrationid）) API documentation;
++ The server side does not provide an API to get the device's registrationID value. Developers need to upload it to the developer server after obtaining the registration ID on the client side.
 
-### 调用地址
+### API Domain
 https://device.jpush.cn
 
-### 调用验证
-详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
-## 查询设备的别名与标签
+## Query Device Alias and Tags
 
-- 获取当前设备的所有属性，包含 tags, alias，手机号码 mobile。
+- Get all properties of the current device, including tags, alias, and mobile number.
 
-### 调用地址
+### API Address
 
 
 ```
@@ -49,9 +49,9 @@ GET /v3/devices/{registration_id}
 
 ```
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/devices/{registration_id}
@@ -59,20 +59,20 @@ GET /v3/devices/{registration_id}
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
 + N/A
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -82,20 +82,20 @@ HTTP/1.1 200 OK
 }
 ```
 
-+ 找不到统计项就是 null，否则为统计项的值
++ Returns null if statistics item is not found, otherwise returns the value of the statistics item
 
-## 设置设备的别名与标签
+## Set Device Alias and Tags
 
-- 更新当前设备的指定属性，当前支持 tags, alias，手机号码 mobile。
-- 使用短信业务，请结合服务端[ SMS_MESSAGE ](/jpush/server/push/rest_api_v3_push#sms_message：短信)字段。
+- Update specified properties of the current device. Currently supports tags, alias, and mobile number.
+- For SMS service, please use in conjunction with the server-side [SMS_MESSAGE](/jpush/server/push/rest_api_v3_push#sms_message：短信) field.
 
-### 调用地址
+### API Address
 ```
 POST /v3/devices/{registration_id}
 ```
 
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 POST /v3/devices/{registration_id}
@@ -103,7 +103,7 @@ POST /v3/devices/{registration_id}
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -121,61 +121,61 @@ POST /v3/devices/{registration_id}
         "mobile":"13012345678"
     }
 ```
-**请求参数**
+**Request Parameters**
 
-+ tags：支持 add, remove 或者空字符串。当 tags 参数为空字符串的时候，表示清空所有的 tags；add/remove 下是增加或删除指定的 tag；
-    + 一次 add/remove tag 的上限均为 100 个，每个 tag 命名长度限制为 40 字节，且总长度均不能超过 1000 字节。（判断长度需采用 UTF-8 编码）
-    + 可以多次调用 API 设置，一个设备（registrationID）能设置的 tag 上限为 1000 个，应用 tag 总数没有限制
-    + 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|
-+ alias：更新设备的别名属性；当别名为空串时，删除指定设备的别名；
-    + 注意：极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备，超过将报错 7015，如需更高上限，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)，详情请阅读 [公告](https://community.jiguang.cn/notice/197)。
-    + 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|
-    + 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
-+ mobile：设备关联的手机号码；当 mobile 为空串时，表示清空设备关联的手机号码
++ tags: Supports add, remove, or empty string. When the tags parameter is an empty string, it means to clear all tags; add/remove adds or deletes specified tags;
+    + The limit for add/remove tags is 100 each time, each tag name length is limited to 40 bytes, and the total length cannot exceed 1000 bytes. (Length must be determined using UTF-8 encoding)
+    + You can call the API multiple times to set. One device (registrationID) can set up to 1000 tags, with no limit on total application tags
+    + Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|
++ alias: Update device alias property; when alias is an empty string, delete the specified device's alias;
+    + Note: JPush limited the upper limit of "alias setting" to 10 bound devices as of 2020/03/10. Exceeding this will report error 7015. If you need a higher limit, please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push), for details please read the [announcement](https://community.jiguang.cn/notice/197).
+    + Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|
+    + Restriction: alias name length is limited to 40 bytes. (Length must be determined using UTF-8 encoding)
++ mobile: Mobile number associated with the device; when mobile is an empty string, it means to clear the mobile number associated with the device
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 + N/A
 
-## 查询别名
+## Query Alias
 
-- 获取指定 alias 下的设备，最多输出 10 个，超过 10 个默认输出 10 个。
-- “设置设备的别名”接口调整过更高上限的客户，如需返回更高上限，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)申请调整查询返回的上限数。
+- Get devices under the specified alias, outputs up to 10. Default output is 10 if more than 10.
+- Customers who have adjusted the higher limit for the "Set Device Alias" interface, please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push) to apply for adjusting the upper limit of query return.
 
-### 调用地址
+### API Address
 ```
 GET /v3/aliases/{alias_value}
 ```
 
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 GET /v3/aliases/{alias_value}?platform=android,ios,quickapp,hmos&new_format=true
   Authorization: Basic (base64 auth string)
   Accept: application/json
 ```
-**请求参数**
+**Request Parameters**
 
-+ platform 可选参数，不填则默认为所有平台。
-+ new_format 可选参数，为 true 表示按照新格式返回，不传递或者为 false 则表示按照旧格式返回。
++ platform: Optional parameter, defaults to all platforms if not provided.
++ new_format: Optional parameter, true means return in new format, not passed or false means return in old format.
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
-**旧返回数据**
+**Old Response Data**
 
 ```
 {
@@ -186,7 +186,7 @@ HTTP/1.1 200 OK
 }
 ```
 
-**新返回数据**
+**New Response Data**
 ```
 {
     "data": [
@@ -209,41 +209,41 @@ HTTP/1.1 200 OK
 }
 ```
 
-+ 找不到统计项就是 null，否则为统计项的值。
++ Returns null if statistics item is not found, otherwise returns the value of the statistics item.
 
-## 删除别名
-删除一个别名，以及该别名与设备的绑定关系。
+## Delete Alias
+Delete an alias and the binding relationship between the alias and devices.
 
 ```
 DELETE /v3/aliases/{alias_value}
 ```
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 DELETE /v3/aliases/{alias_value}?platform=android,ios,quickapp,hmos
   Authorization: Basic (base64 auth string)
   Accept: application/json
 ```
-**请求参数**
+**Request Parameters**
 
-+ platform 可选参数，不填则默认为所有平台。
++ platform: Optional parameter, defaults to all platforms if not provided.
 
-### 返回示例
+### Response Example
 
 + N/A
 
 
-## 删除设备的别名
+## Delete Device Alias
 
-- 批量解绑设备与别名之间的关系。
+- Batch unbind the relationship between devices and alias.
 
-### 调用地址
+### API Address
 ```
 POST /v3/aliases/{alias_value}
 ```
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 POST /v3/aliases/{alias_value}
@@ -251,7 +251,7 @@ POST /v3/aliases/{alias_value}
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -259,18 +259,18 @@ POST /v3/aliases/{alias_value}
 }
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ registration_ids 必填参数，需要和该alias解除绑定的的registration_id值， 最多支持1000个registration_id。
++ registration_ids: Required parameter, registration_id values to unbind from this alias, supports up to 1000 registration_ids.
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**失败返回**
+**Failure Response**
 ```
 HTTP/1.1 400 BAD REQUEST
   Content-Type: application/json; charset=utf-8
@@ -282,11 +282,11 @@ HTTP/1.1 400 BAD REQUEST
 }
 ```
 
-## 查询标签列表
+## Query Tag List
 
-- 获取当前应用的所有标签列表，每个平台最多返回 100 个。
+- Get all tag list of the current application, returns up to 100 per platform.
 
-### 调用地址
+### API Address
 
 ```
 GET /v3/tags/
@@ -295,8 +295,8 @@ GET /v3/tags/
 
 
 
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 GET /v3/tags/
@@ -304,19 +304,19 @@ GET /v3/tags/
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
 + None
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -327,20 +327,20 @@ HTTP/1.1 200 OK
 }
 ```
 
-+ 找不到统计项就是 null，否则为统计项的值。
++ Returns null if statistics item is not found, otherwise returns the value of the statistics item.
 
-## 查询设备与标签的绑定关系
+## Query Device and Tag Binding Relationship
 
-- 查询某个设备是否在 tag 下。
+- Query whether a device is under a tag.
 
-### 调用地址
+### API Address
 ```
 GET /v3/tags/{tag_value}/registration_ids/{registration_id}
 
 ```
 
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 GET /v3/tags/{tag_value}/registration_ids/090c1f59f89
@@ -348,20 +348,20 @@ GET /v3/tags/{tag_value}/registration_ids/090c1f59f89
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ registration_id  必须，设备的 registration_id
++ registration_id: Required, device registration_id
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -369,23 +369,23 @@ HTTP/1.1 200 OK
 }
 ```
 
-## 更新标签
+## Update Tag
 
-- 为一个标签添加或者删除设备。
+- Add or remove devices for a tag.
 
-### 调用地址
+### API Address
 ```
 POST /v3/tags/{tag_value}
 ```
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 POST /v3/tags/{tag_value}
   Authorization: Basic (base64 auth string)
   Accept: application/json
 ```
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -401,20 +401,20 @@ POST /v3/tags/{tag_value}
         }
 }
 ```
-**请求参数**
+**Request Parameters**
 
-+ action 操作类型，有两个可选："add"，"remove"，标识本次请求是"添加"还是"删除"。
-+ registration_ids 需要添加/删除的设备 registration_id。
-+ add/remove 最多各支持 1000 个；
++ action: Operation type, two options: "add", "remove", indicating whether this request is "add" or "delete".
++ registration_ids: Device registration_ids to add/remove.
++ add/remove supports up to 1000 each;
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
 ```
-**失败返回**
+**Failure Response**
 
 ```
 {
@@ -428,14 +428,14 @@ HTTP/1.1 200 OK
 ```
 
 
-## 删除标签
-删除一个标签，以及标签与设备之间的关联关系。
-### 调用地址
+## Delete Tag
+Delete a tag and the association between the tag and devices.
+### API Address
 ```
 DELETE /v3/tags/{tag_value}
 ```
-### 请求示例
-**请求报头**
+### Request Example
+**Request Header**
 
 ```
 DELETE /v3/tags/{tag_value}?platform=android,ios,quickapp,hmos
@@ -443,25 +443,25 @@ DELETE /v3/tags/{tag_value}?platform=android,ios,quickapp,hmos
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ platform 可选参数，不填则默认为所有平台。
++ platform: Optional parameter, defaults to all platforms if not provided.
 
-### 返回示例
+### Response Example
 + N/A
 
-## 获取用户在线状态（VIP）
+## Get User Online Status (VIP)
 
-- 查询用户是否在线，如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)。
+- Query whether a user is online. To enable this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc).
 
-### 调用地址
+### API Address
 ```
 POST /v3/devices/status/
 ```
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 POST /v3/devices/status/
@@ -469,7 +469,7 @@ POST /v3/devices/status/
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -481,22 +481,22 @@ POST /v3/devices/status/
 }
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ registration_ids  需要在线状态的用户 registration_id， 最多支持查询 1000 个 registration_id；
-+ 需要申请开通了这个业务的 Appkey 才可以调用此 API。
++ registration_ids: User registration_ids to query online status, supports up to 1000 registration_ids;
++ An Appkey that has been approved for this service is required to call this API.
 
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200 OK
   Content-Type: application/json; charset=utf-8
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -513,75 +513,47 @@ HTTP/1.1 200 OK
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
 + online
-    + true: 10 分钟之内在线；
-    + false: 10 分钟之内不在线；
+    + true: online within 10 minutes;
+    + false: not online within 10 minutes;
 
 + last_online_time
-    + 当 online 为 true 时，该字段不返回;
-    + 当 online 为 false，且该字段不返回时，则表示最后一次在线时间是两天之前；
+    + When online is true, this field is not returned;
+    + When online is false and this field is not returned, it means the last online time was more than two days ago;
 
-+ 对于无效的 regid 或者不属于该 appkey 的 regid，该 registration id 返回的结果为空;
++ For invalid regid or regid that does not belong to the appkey, the result returned for that registration id is empty;
 
 
 
-## 测试设备管理（VIP）
+## Test Device Management (VIP)
 
-- 支持新增/删除/查询/修改测试设备，确保测试模式下的每次推送仅触达测试用户；详细功能逻辑可参考文档：[测试模式](https://docs.jiguang.cn/jpush/console/push_manage/testmode)</a>
-- 如需要开通此接口，请联系：[商务客服](https://www.jiguang.cn/accounts/business_contact?fromPage=push)。
+- Supports adding/deleting/querying/modifying test devices, ensuring that pushes in test mode only reach test users. For detailed function logic, refer to documentation: [Test Mode](https://docs.jiguang.cn/jpush/console/push_manage/testmode)</a>
+- To enable this interface, please contact: [Sales Service](https://www.jiguang.cn/accounts/business_contact?fromPage=push).
 
-### 新增测试设备
+### Add Test Device
 
-- 接口路径：/v3/test/model/add
+- API Path: /v3/test/model/add
 
-- 请求方法：POST	
+- Request Method: POST	
 
-- 请求参数：
+- Request Parameters:
 
 ```
 {
-	"device_name":string,  //开发者自定义的设备名称
-	"registration_id":string, //极光生成的设备唯一标识
+	"device_name":string,  //Developer-defined device name
+	"registration_id":string, //JPush-generated unique device identifier
 }
 ```
 
-- 返回参数
+- Response Parameters
 
 ```
-// 正常返回
-无（未出现错误不返回参数）
+// Normal Response
+None (No parameters returned if no error occurs)
 
-// 错误返回
-{
-	"error": {
-		"code":int,
-		"message":string
-	}
-}
-
-```
-
-### 删除测试设备
-
-- 接口路径：/v3/test/model/delete/{registration_id}
-
-- 请求方法：DELETE
-
-- 请求参数：
-
-```
-registration_id：极光生成的设备唯一标识
-```
-
-- 返回参数
-
-```
-// 正常返回
-无（未出现错误不返回参数）
-
-// 错误返回
+// Error Response
 {
 	"error": {
 		"code":int,
@@ -591,45 +563,73 @@ registration_id：极光生成的设备唯一标识
 
 ```
 
+### Delete Test Device
 
+- API Path: /v3/test/model/delete/{registration_id}
 
-### 获取测试设备列表
+- Request Method: DELETE
 
-- 接口路径：/v3/test/model/list?page=1&page_size=10&device_name=""&registration_id=""
-
-- 请求方法：GET
-
-- 请求参数：
+- Request Parameters:
 
 ```
-registration_id：精确查询，string类型，极光生成的设备唯一标识
-device_name：模糊查询，string类型，开发者自定义的设备名称
-page：查询页数，int类型
-page_size：每页记录条数，int类型
-
-说明：
-1. 查询参数 registration_id 和 device_name 只能存在其一，不支持同时传递
-2. page 和 page_size不传默认返回所有数据（默认为1和200），二者要么都传，要么都不传
+registration_id: JPush-generated unique device identifier
 ```
 
-- 返回参数
+- Response Parameters
 
 ```
-正常返回
+// Normal Response
+None (No parameters returned if no error occurs)
+
+// Error Response
+{
+	"error": {
+		"code":int,
+		"message":string
+	}
+}
+
+```
+
+
+
+### Get Test Device List
+
+- API Path: /v3/test/model/list?page=1&page_size=10&device_name=""&registration_id=""
+
+- Request Method: GET
+
+- Request Parameters:
+
+```
+registration_id: Exact query, string type, JPush-generated unique device identifier
+device_name: Fuzzy query, string type, developer-defined device name
+page: Query page number, int type
+page_size: Records per page, int type
+
+Note:
+1. Query parameters registration_id and device_name can only exist one at a time, simultaneous passing is not supported
+2. If page and page_size are not passed, all data is returned by default (defaults are 1 and 200), either pass both or neither
+```
+
+- Response Parameters
+
+```
+Normal Response
 {
 	"total":int
 	"detail":[{
-		"device_name":string,  //设备名称
-		"device_model":string,  //设备型号
-		"registration_id":string,  //极光生成的设备唯一标识
-		"registration_time":string,  //设备注册时间，格式：2025-01-01 00:00:00 
-		"create_time":string  //信息添加时间，格式：2025-01-01 00:00:00 
+		"device_name":string,  //Device name
+		"device_model":string,  //Device model
+		"registration_id":string,  //JPush-generated unique device identifier
+		"registration_time":string,  //Device registration time, format: 2025-01-01 00:00:00 
+		"create_time":string  //Information addition time, format: 2025-01-01 00:00:00 
 	}]
 	"page":int
 	"page_size":int
 }
 
-错误返回
+Error Response
 {
 	"error": {
 		"code":int,
@@ -640,30 +640,30 @@ page_size：每页记录条数，int类型
 
 
 
-### 修改测试设备
+### Update Test Device
 
-- 接口路径：/v3/test/model/update
+- API Path: /v3/test/model/update
 
-- 请求方法：PUT
+- Request Method: PUT
 
-- 请求参数：
+- Request Parameters:
 
 ```
-//只支持修改名字
+//Only supports modifying name
 {
-	"registration_id"：string //极光生成的设备唯一标识
-	"device_name"：string //开发者自定义的设备名称
+	"registration_id": string //JPush-generated unique device identifier
+	"device_name": string //Developer-defined device name
 }
 
 ```
 
-- 返回参数
+- Response Parameters
 
 ```
-// 正常返回
-无（未出现错误不返回参数）
+// Normal Response
+None (No parameters returned if no error occurs)
 
-// 错误返回
+// Error Response
 {
 	"error": {
 		"code":int,
@@ -675,106 +675,106 @@ page_size：每页记录条数，int类型
 
 
 
-## 调用返回
+## Call Return
 
 
-### 业务返回码
+### Business Return Codes
 
 <div class="table-d" align="center" >
   <table border="1" width = "100%">
     <tr  bgcolor="#D3D3D3" >
       <th >Code</th>
-      <th >描述</th>
-      <th style="t;" >详细解释</th>
+      <th >Description</th>
+      <th style="t;" >Detailed Explanation</th>
       <th >HTTP Status Code</th>
     </tr>
     <tr >
       <td>7000</td>
-      <td>内部错误</td>
-      <td>系统内部错误</a></td>
+      <td>Internal error</td>
+      <td>System internal error</a></td>
       <td>500</td>
     </tr>
     <tr >
       <td>7001</td>
-      <td>校验信息为空</td>
-      <td><a href="/jpush/server/push/server_overview#鉴权方式">调用验证</a>中的 Appkey 与 MasterSecret 为空</td>
+      <td>Authentication information empty</td>
+      <td>Appkey and MasterSecret in <a href="/jpush/server/push/server_overview#鉴权方式">Authentication</a> are empty</td>
       <td>401</td>
     </tr>
     <tr >
       <td>7002</td>
-      <td>请求参数非法</td>
-      <td>1. 请检查是否有设备满足 audience 的目标条件；</br>2. 推送目标超过 255 天不活跃，被排除在推送目标之外。</td>
+      <td>Invalid request parameter</td>
+      <td>1. Please check if there are devices that meet the target conditions of audience;</br>2. Push targets that are inactive for more than 255 days are excluded from push targets.</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7004</td>
-      <td>校验失败</td>
-      <td>检查<a href="/jpush/server/push/server_overview#鉴权方式">调用验证</a>中的 Appkey 与 MasterSecret 是否正确</td>
+      <td>Authentication failed</td>
+      <td>Check if the Appkey and MasterSecret in <a href="/jpush/server/push/server_overview#鉴权方式">Authentication</a> are correct</td>
       <td>401</td>
     </tr>
     <tr >
       <td>7008</td>
-      <td>appkey 不存在</td>
-      <td>检查工程填写的 Appkey 是否与官网应用一致</td>
+      <td>appkey does not exist</td>
+      <td>Check if the Appkey in the project matches the one on the official website</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7010</td>
-      <td>接口请求地址/路径错误</td>
-      <td>检查接口请求地址</td>
+      <td>Interface request address/path error</td>
+      <td>Check interface request address</td>
       <td>404</td>
     </tr>
     <tr >
       <td>7013</td>
-      <td>部分请求参数非法</td>
-      <td>需严格遵守文档参数类型与值说明</td>
+      <td>Partial request parameter invalid</td>
+      <td>Must strictly follow parameter type and value descriptions in the documentation</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7014</td>
-      <td>请求非法</td>
-      <td>检测到tag/alias值短时间内累计操作用户量过大，超过合理的使用范围，需要检查业务逻辑。</td>
+      <td>Invalid request</td>
+      <td>Detected that the cumulative operation user volume for tag/alias values in a short period of time is too large, exceeding reasonable usage range, business logic needs to be checked.</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7015</td>
-      <td>别名绑定设备数超过限制</td>
-      <td>极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备，如需更高上限，请联系商务。</td>
+      <td>Number of devices bound to alias exceeds limit</td>
+      <td>JPush limited the upper limit of "alias setting" to 10 bound devices as of 2020/03/10. For higher limits, please contact sales.</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7016</td>
-      <td>设备绑定标签数超过限制</td>
-      <td>一个设备最多允许绑定 1000 个标签</td>
+      <td>Number of tags bound to device exceeds limit</td>
+      <td>A device can bind up to 1000 tags</td>
       <td>400</td>
     </tr>
     <tr >
       <td>7030</td>
-      <td>系统繁忙，稍后重试</td>
-      <td>系统繁忙，稍后重试</td>
+      <td>System busy, retry later</td>
+      <td>System busy, retry later</td>
       <td>400</td>
     </tr>
     <tr >
       <td>8002</td>
-      <td>参数错误</td>
-      <td>测试设备管理相关API接口请求参数出错，可能原因：<li>registration_id非法、device_name长度非法、registration_id 或者 device_name 已经存在、device_name 或者registration_id参数缺失等</li></td>
+      <td>Parameter error</td>
+      <td>Test device management related API interface request parameter error, possible reasons: <li>Invalid registration_id, illegal device_name length, registration_id or device_name already exists, device_name or registration_id parameter missing, etc.</li></td>
       <td>400</td>
     </tr>
     <tr >
       <td>8003</td>
-      <td>无权限</td>
-      <td>测试设备管理相关API接口仅支持VIP客户使用，可<a href="https://www.jiguang.cn/accounts/business_contact?fromPage=push">联系商务咨询</a></td>
+      <td>No permission</td>
+      <td>Test device management related API interfaces only support VIP customers, can <a href="https://www.jiguang.cn/accounts/business_contact?fromPage=push">contact sales for consultation</a></td>
       <td>403</td>
     </tr>
     <tr >
       <td>8004</td>
-      <td>设备超限</td>
-      <td>测试设备最多支持添加200个</td>
+      <td>Device limit exceeded</td>
+      <td>Up to 200 test devices can be added</td>
       <td>400</td>
     </tr>
   </table>
 </div>
 
-### 参考
-参考文档：[Http-Status-Code](../push/http_status_code)
+### Reference
+Reference documentation: [Http-Status-Code](../push/http_status_code)
 

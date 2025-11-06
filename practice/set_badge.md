@@ -1,53 +1,53 @@
-# 如何实现数字角标
-## 通道支持说明
-由于不同手机系统的限制，仅部分通道支持角标展示，支持情况如下：
-| 手机类型 | 极光通道 | 厂商通道 | 是否需要配置 |
+# How to Implement Badge Number
+## Channel Support Description
+Due to limitations of different phone systems, only some channels support badge display, support situation as follows:
+| Phone Type | JiGuang Channel | Vendor Channel | Need Configuration |
 | --- | --- | --- | --- |
-| iOS | - | 支持 | 是 |
-| 华为 | 支持​ | 支持 | 是 |
-| 荣耀 | 支持​ | 支持 | 是 |
-| 小米 | 支持 | 支持 | 否 |
-| vivo | 支持 | 支持 | 是 |
-| OPPO | 不支持 | 支持 | 是 |
-| 魅族 | 不支持 | 不支持 | - |
+| iOS | - | Support | Yes |
+| Huawei | Support​ | Support | Yes |
+| Honor | Support​ | Support | Yes |
+| Xiaomi | Support | Support | No |
+| vivo | Support | Support | Yes |
+| OPPO | Not support | Support | Yes |
+| Meizu | Not support | Not support | - |
 
-> 注意：仅 JPush SDK 4.4.0 及以上版本支持 vivo 角标。
+> Note: Only JPush SDK 4.4.0 and above versions support vivo badge.
 
-## iOS 角标
- JPush 封装 badge 功能，允许应用上传 badge 值至 JPush 服务器，由 JPush 后台帮助管理每个用户所对应的推送 badge 值，简化了设置推送 badge 的操作。
-### 支持的版本
-开始支持的版本：1.7.4
-### 上传本地角标值
-设置 JPush 服务器中存储的 badge 值，接口如下：
+## iOS Badge
+ JPush encapsulates badge function, allows application to upload badge value to JPush server, JPush backend helps manage push badge value corresponding to each user, simplifying push badge setting operation.
+### Supported Versions
+Start supporting version: 1.7.4
+### Upload Local Badge Value
+Set badge value stored in JPush server, interface as follows:
 ```
 + (BOOL)setBadge:(int)value
 ```
 
-- value 取值范围：[0,99999]
-- 本地仍须调用 `[application setApplicationIconBadgeNumber:0] `函数设置图标上显示的 badge 值。
+- value value range: [0,99999]
+- Locally still need to call `[application setApplicationIconBadgeNumber:0] ` function to set badge value displayed on icon.
 
-### 服务端设置
-服务端推送时需要在 ios 字段下设置 badge 值。
+### Server Side Settings
+Server side needs to set badge value under ios field when pushing.
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| badge | int | 可选 | <div style="width: 50pt">应用角标</div> | <li>可设置为 N、+N、-N，N 的取值范围为 [0,99]。若上传的角标值 value 为 10，表示角标会设置为 N、10+N、10-N（值小于 0 时默认清除角标）。<li>为 0 或空字符串，则表示清除角标。<li>如果不填，表示不改变角标数字。<li>JPush 官方服务端 SDK 会默认填充 badge 值为 "+1"，详情参考：<a href="https://community.jiguang.cn/article/464967">badge +1</a>。 |
+| badge | int | Optional | <div style="width: 50pt">Application Badge</div> | <li>Can be set to N, +N, -N, N value range is [0,99]. If uploaded badge value value is 10, indicates badge will be set to N, 10+N, 10-N (value defaults to clear badge when less than 0).<li>Is 0 or empty string, indicates clear badge.<li>If not filled, indicates not change badge number.<li>JPush official server-side SDK will default fill badge value as "+1", details refer to: <a href="https://community.jiguang.cn/article/464967">badge +1</a>. |
 
 ```
-//服务端发送 json 消息串
+//Server side sends json message string
 {
     "notification": {
         "ios": {
             "alert": "hello, JPush!",
-            "badge": "+1" //可传值为N，+N，-N， 0表示清除。
+            "badge": "+1" //Can pass value N, +N, -N, 0 indicates clear.
         }
     }
 }
 ```
 
 
-### 清除角标
-1.点击通知时，客户端需要调用原生接口 `setApplicationIconBadgeNumber` 清除本地角标显示值。
+### Clear Badge
+1.When clicking notification, client needs to call native interface `setApplicationIconBadgeNumber` to clear local badge display value.
 
 ```
 - (void)applicationWillEnterForeground:(UIApplication *)application {
@@ -56,47 +56,47 @@
 }
 ```
 
-2.清空 JPush 服务器中存储的 badge 值，即` [setBadge:0]`，接口如下：
+2.Clear badge value stored in JPush server, that is` [setBadge:0]`, interface as follows:
 
 ```
 + (void)resetBadge
 ```
 
-## 华为/荣耀角标
-### 支持的版本
-华为开始支持的版本：3.3.6
-荣耀开始支持的版本：4.7.0
-### 客户端配置
-华为设备 EMUI 8.0 及以上、荣耀设备 Magic UI 5.0+ 支持数字角标展示，需要在 AndroidManifest.xml 里配置指定的权限 ：
+## Huawei/Honor Badge
+### Supported Versions
+Huawei start supporting version: 3.3.6
+Honor start supporting version: 4.7.0
+### Client Configuration
+Huawei devices EMUI 8.0 and above, Honor devices Magic UI 5.0+ support badge number display, need to configure specified permission in AndroidManifest.xml:
 
 ```
 <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE "/>
 <uses-permission android:name="com.hihonor.android.launcher.permission.CHANGE_BADGE" />
 ```
 
-### 控制台设置
-若集成了厂商通道，需要在【消息推送】-【推送设置】-【集成设置】-【华为/荣耀】点击编辑配置应用入口 Activity 类。注意必须是应用入口 Activity 类，且荣耀和华为厂商配置一致，否则无法显示角标。<br />![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16444801314570.jpg)
+### Console Settings
+If integrated vendor channel, need to go to [Message Push]-[Push Settings]-[Integration Settings]-[Huawei/Honor] click edit to configure application entry Activity class. Note must be application entry Activity class, and Honor and Huawei vendor configuration must be consistent, otherwise cannot display badge.<br />![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16444801314570.jpg)
 
-### 服务端设置
-完成客户端和控制台配置后，服务端推送时在 android 字段下配置 badge_class、badge_add_num 或 badge_set_num 字段，则可显示角标。
->- badge_add_num 表示设置角标数字累加值，在原角标的基础上进行累加。
->- badge_set_num 表示设置角标数字固定值。
+### Server Side Settings
+After completing client and console configuration, when server side pushes, configure badge_class, badge_add_num or badge_set_num fields under android field, then can display badge.
+>- badge_add_num indicates setting badge number cumulative value, cumulate on basis of original badge.
+>- badge_set_num indicates setting badge number fixed value.
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| badge_add_num | int | 可选 | 设置角标数字累加值，在原角标的基础上进行累加 |<li> 此属性目前仅针对华为 EMUI 8.0 及以上、小米 MIUI 6 及以上、vivo、荣耀设备生效。 <li> 此字段如果不填，表示不改变角标数字。 <li> 取值范围为：1-99，若设置了取值范围内的数字，下一条通知栏消息配置的 badge_add_num 数据会和原角标数量进行相加，建议取值为 1。<br/> 举例：badge_add_num 取值为 1，原角标数为 2，发送此角标消息后，应用角标数显示为 3。<li> 针对华为 / 荣耀通道，如果 badge_set_num 与 badge_add_num 同时存在，则以 badge_set_num 为准。|
-| badge_set_num | int | 可选 | 设置角标数字固定值 |<li> 此属性目前仅针对华为 EMUI 8.0 及以上、荣耀设备走厂商通道时生效，如果 badge_set_num 与 badge_add_num 同时存在，则以 badge_set_num 为准。  <li> 取值范围为：0-99，若设置了取值范围内的数字，对应下一条通知栏消息配置的 badge_set_num 数字则为角标数值，举例：badge_set_num 取值为 1，无论应用之前角标数为多少，发送此角标消息后，应用角标数均显示为 1。 |
-| badge_class | string | 可选 | <div style="width: 60pt"> 桌面图标对应的应用入口 Activity 类， 比如“com.test.badge.MainActivity”</div> | <li>仅华为和荣耀通道推送时生效，此值如果填写非主 Activity 类，以厂商限制逻辑为准。<li>若需要实现角标累加功能，需配合 badge_add_num 使用，二者需要共存，缺少其一不可。<li>若需要实现角标固定值功能，需配合 badge_set_num 使用，二者需要共存，缺少其一不可。</td> |
+| badge_add_num | int | Optional | Set badge number cumulative value, cumulate on basis of original badge |<li> This property currently only takes effect for Huawei EMUI 8.0 and above, Xiaomi MIUI 6 and above, vivo, Honor devices. <li> If this field is not filled, indicates not change badge number. <li> Value range is: 1-99, if set number within value range, badge_add_num data configured for next notification bar message will be added to original badge quantity, suggest setting value to 1.<br/> Example: badge_add_num value is 1, original badge number is 2, after sending this badge message, application badge number displays as 3.<li> For Huawei / Honor channel, if badge_set_num and badge_add_num both exist, use badge_set_num as standard.|
+| badge_set_num | int | Optional | Set badge number fixed value |<li> This property currently only takes effect for Huawei EMUI 8.0 and above, Honor devices when using vendor channel. If badge_set_num and badge_add_num both exist, use badge_set_num as standard.  <li> Value range is: 0-99, if set number within value range, badge_set_num number configured for corresponding next notification bar message is badge value. Example: badge_set_num value is 1, regardless of application's previous badge number, after sending this badge message, application badge number all displays as 1. |
+| badge_class | string | Optional | <div style="width: 60pt"> Application entry Activity class corresponding to desktop icon, such as "com.test.badge.MainActivity"</div> | <li>Only takes effect when Huawei and Honor channel push, if this value fills in non-main Activity class, follows vendor limitation logic.<li>If need to implement badge cumulative function, need to use with badge_add_num, both need to coexist, missing one will not work.<li>If need to implement badge fixed value function, need to use with badge_set_num, both need to coexist, missing one will not work.</td> |
 
 ```
-//服务端发送 json 消息串
+//Server side sends json message string
 {
     "notification": {
         "android": {
             "alert": "hello, JPush!",
-            "badge_add_num": 1, //角标增加值，取值范围1-99
-            "badge_set_num": 1, //角标固定值，取值范围0-99
-            "badge_class": "com.test.badge.MainActivity", //默认为 APP 的主 Activity
+            "badge_add_num": 1, //Badge increase value, value range 1-99
+            "badge_set_num": 1, //Badge fixed value, value range 0-99
+            "badge_class": "com.test.badge.MainActivity", //Default is APP's main Activity
         }
     }
 }
@@ -104,80 +104,80 @@
 
 
 
-### 清除角标
-点击通知时，客户端需要手动清除角标数：
-#### 接口定义
+### Clear Badge
+When clicking notification, client needs to manually clear badge number:
+#### Interface Definition
 
 ```java
 public static void setBadgeNumber(Context context, int num)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- num 新的角标数字，传入负数将会修正为0
+- context is application's ApplicationContext
+- num new badge number, passing negative number will be corrected to 0
 
-示例如下：
+Example as follows:
 
 ```
 JPushInterface.setBadgeNumber(this,0);
 ```
 
-## 小米角标
-小米 MIUI 6 及以上设备支持数字角标，小米系统自动处理数字角标展示功能，默认收到通知+1处理，打开 App 清零。
-## vivo 角标
-> vivo 设备仅支持走极光通道时可以显示角标。
+## Xiaomi Badge
+Xiaomi MIUI 6 and above devices support badge number, Xiaomi system automatically handles badge number display function, default receives notification +1 processing, opens App to clear.
+## vivo Badge
+> vivo devices only support displaying badge when using JiGuang channel.
 
-### 支持版本
-开始支持的版本：4.4.5
-### 客户端配置
-1.vivo 需要在 AndroidManifest.xml 里配置指定的权限：
+### Supported Versions
+Start supporting version: 4.4.5
+### Client Configuration
+1.vivo needs to configure specified permission in AndroidManifest.xml:
 
 ```
 <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON" /> />
 ```
 
-2.“桌面图标角标”默认关闭，需要用户手动开启。
+2."Desktop Icon Badge" defaults to closed, requires user to manually open.
 
-- 开启路径：“设置”-“通知与状态栏”-“应用通知管理”-应用名称-“桌面图标角标”。
-- 未成功接入“桌面图标角标”的应用，无“桌面图标角标”选项。
-- 视OS版本差异，“桌面图标角标”名称可能为“应用图标标记”或“桌面角标”。
+- Open path: "Settings"-"Notification and Status Bar"-"Application Notification Management"-Application Name-"Desktop Icon Badge".
+- Applications that haven't successfully accessed "Desktop Icon Badge" have no "Desktop Icon Badge" option.
+- Depending on OS version differences, "Desktop Icon Badge" name may be "Application Icon Mark" or "Desktop Badge".
 
-3.只有走极光通道，有 `onNotifyMessageArrived`  回调的前提下，角标才可生效。
-### 服务端设置
-完成客户端配置后，服务端推送时在 android 字段下配置 badge_add_num 和 badge_class 字段，则可显示角标。
+3.Only when using JiGuang channel, with `onNotifyMessageArrived` callback premise, badge can take effect.
+### Server Side Settings
+After completing client configuration, when server side pushes, configure badge_add_num and badge_class fields under android field, then can display badge.
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| badge_add_num | int | 可选 | 角标数字，取值范围1-99 | <li> 此字段如果不填，表示不改变角标数字； <li> 若设置了取值范围内的数字，下一条通知栏消息配置的 badge_add_num 数据会和之前角标数量进行增加。<br/>建议 badge_add_num 配置为1； 举例：badge_add_num 配置1，应用之前角标数为2，发送此角标消息后，应用角标数显示为3。 |
+| badge_add_num | int | Optional | Badge number, value range 1-99 | <li> If this field is not filled, indicates not change badge number; <li> If set number within value range, badge_add_num data configured for next notification bar message will increase with previous badge quantity.<br/>Suggest badge_add_num configure as 1; Example: badge_add_num configure 1, application's previous badge number is 2, after sending this badge message, application badge number displays as 3. |
 
 ```
-//服务端发送 json 消息串
+//Server side sends json message string
 {
     "notification": {
         "android": {
             "alert": "hello, JPush!",
-            "badge_add_num": 1, //角标增加值，取值范围1-99
-            "badge_class": "com.test.badge.MainActivity", //默认为 APP 的主 Activity
+            "badge_add_num": 1, //Badge increase value, value range 1-99
+            "badge_class": "com.test.badge.MainActivity", //Default is APP's main Activity
         }
     }
 }
 ```
 
-### 清除角标
-点击通知时，客户端需要手动清除角标数：
-#### 接口定义
+### Clear Badge
+When clicking notification, client needs to manually clear badge number:
+#### Interface Definition
 
 ```java
 public static void setBadgeNumber(Context context, int num)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- num 新的角标数字，传入负数将会修正为0
+- context is application's ApplicationContext
+- num new badge number, passing negative number will be corrected to 0
 
-示例如下：
+Example as follows:
 
 ```
 JPushInterface.setBadgeNumber(this,0);

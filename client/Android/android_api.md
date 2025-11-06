@@ -1,621 +1,621 @@
 # Android SDK API
 
-## 统一推送服务标准接口
+## Unified Push Service Standard Interface
 
 
-统一推送服务（Unified Push Service，简称 UPS）技术标准，旨在为国内的消息推送服务建立统一的标准，为终端用户提供更好的手机使用体验，为应用开发者更好的解决消息推送需求。
+The Unified Push Service (UPS) technical standard aims to establish unified standards for domestic message push services, providing end users with a better mobile phone experience and better solving message push needs for application developers.
 
-从 JPush 3.5.8 版本开始，新增 cn.jpush.android.ups.JPushUPSManager 类，该类提供符合 UPS 标准的接口。
+Starting from JPush version 3.5.8, the cn.jpush.android.ups.JPushUPSManager class has been added, which provides interfaces that comply with UPS standards.
 
-### 注册接口
+### Register Interface
 
-注 1：该接口与 JPushInterface.init 接口不建议混用，可直接使用该接口代替 JPushInterface.init 接口。
+Note 1: This interface is not recommended to be mixed with the JPushInterface.init interface, you can directly use this interface instead of the JPushInterface.init interface.
 
-注 2：manifest 中配置的 appkey 与该接口传入 appkey 建议保持一致，如不一致则以 manifest 中配置的接口为准。
+Note 2: The appkey configured in manifest should be consistent with the appkey passed to this interface. If inconsistent, the interface configured in manifest shall prevail.
 
-注 3：如果 manifest 中 appkey 配置为空，则以该接口传入的 appkey 为准。
+Note 3: If the appkey configuration in manifest is empty, the appkey passed to this interface shall prevail.
 
-#### 接口定义
+#### Interface Definition
 
 ```
  public static void registerToken (Context context, String appID,String appKey, String appSecret, UPSRegisterCallBack callback);
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context: 应用上下文
-- appId: 在极光官网注册应用时生成的 APPKEY
-- appKey: 填 null 即可
-- appSecret: 填空即可
-- callback: 该接口的结果回调，状态码为 0 则说明调用成功，其它值均为失败
+- context: Application context
+- appId: APPKEY generated when registering the application on the JiGuang official website
+- appKey: Fill in null
+- appSecret: Fill in empty string
+- callback: Result callback for this interface, status code 0 indicates successful call, other values indicate failure
 
-#### 使用说明
+#### Usage Instructions
 
-- 开发者如果主动调用了 registerToken 方法或者其它带 context 参数的方法，都会完成SDK注册，并开启JPush推送服务
-- >**特别提醒：** 考虑 APP 上线合规，开发者必须在 APP 用户同意了隐私政策，并且开发者确定为App用户开始提供推送服务后，再调用注册接口使用极光服务。
-- > 关于 APP 隐私政策建议和说明，具体可以参考 [极光推送SDK合规指引](/jpush/client/jghgzy_a_i_h)。
+- If developers actively call the registerToken method or other methods with context parameters, SDK registration will be completed and JPush push service will be enabled
+- >**Special Reminder:** Considering APP online compliance, developers must call the registration interface to use JiGuang services only after APP users have agreed to the privacy policy and developers have determined to start providing push services to App users.
+- > For APP privacy policy recommendations and instructions, please refer to [JPush SDK Compliance Guide](/jpush/client/jghgzy_a_i_h).
 
-### 反注册接口
+### Unregister Interface
 
-> 注：调用此接口后，会停用所有 Push SDK 提供的功能。需通过 registerToken 接口或者重新安装应用才可恢复。
+> Note: After calling this interface, all functions provided by Push SDK will be disabled. It can only be restored through the registerToken interface or by reinstalling the application.
 
-#### 接口定义
+#### Interface Definition
 
 ```
  public static void unRegisterToken (Context context, UPSUnRegisterCallBack callback);
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context: 应用上下文
-- callback：反注册结果。状态码为 0 则说明调用成功，其它值均为失败
+- context: Application context
+- callback: Unregistration result. Status code 0 indicates successful call, other values indicate failure
 
-### 停止推送服务
+### Stop Push Service
 
-调用了本 API 后，JPush 推送服务完全被停止。具体表现为：
+After calling this API, JPush push service will be completely stopped. Specifically:
 
-- 收不到推送消息
-- 极光推送所有的其他 API 调用都无效，需要调用 cn.jpush.android.ups.JPushUPSManager.turnOnPush 恢复。
+- Cannot receive push messages
+- All other JiGuang Push API calls are invalid, need to call cn.jpush.android.ups.JPushUPSManager.turnOnPush to restore.
 
-#### 接口定义
+#### Interface Definition
 
 ```
  public static void turnOffPush (Context context, UPSTurnCallBack callback);
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context: 应用上下文
-- callback：关闭服务结果。状态码为 0 则说明调用成功，其它值均为失败
+- context: Application context
+- callback: Service stop result. Status code 0 indicates successful call, other values indicate failure
 
-### 恢复推送服务
+### Resume Push Service
 
-调用了此 API 后，极光推送完全恢复正常工作。
+After calling this API, JiGuang Push is fully restored to normal operation.
 
-#### 接口定义
+#### Interface Definition
 
 ```
  public static void turnOnPush (Context context, UPSTurnCallBack callback);
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context: 应用上下文
-- callback：恢复服务结果。状态码为 0 则说明调用成功，其它值均为失败
+- context: Application context
+- callback: Service resume result. Status code 0 indicates successful call, other values indicate failure
 
-## 设置调试模式 API
+## Set Debug Mode API
 
-### 功能说明
+### Feature Description
 
-注：该接口需在 init 接口之前调用，避免出现部分日志没打印的情况。多进程情况下建议在自定义的 Application 中 onCreate 中调用。
+Note: This interface needs to be called before the init interface to avoid some logs not being printed. In multi-process situations, it is recommended to call in onCreate of custom Application.
 
-### 接口定义
+### Interface Definition
 
     public static void setDebugMode(boolean debug);
 
-### 参数说明
+### Parameter Description
 
-- debug 为 true 则会打印 debug 级别的日志，false 则只会打印 warning 级别以上的日志
+- debug is true will print debug level logs, false will only print warning level and above logs
 
-## 开启推送业务功能 API
+## Enable Push Business Function API
 
-### 功能说明
-极光推送服务，调用了本 API 后，开启JPush 推送服务，将会开始收集上报SDK业务功能所必要的用户个人信息。建议在自定义的 Application 中的 onCreate 中调用。
-该 API 支持动态设置极光 AppKey 与各厂商 AppId。
-注：如使用该接口配置 AppKey 进行推送业务启用，则 build.gradle 文件中 JPUSH_APPKEY 则不需再配置，即 JPUSH_APPKEY  : ""。
+### Feature Description
+JiGuang Push service, after calling this API, enables JPush push service and will start collecting and reporting user personal information necessary for SDK business functions. It is recommended to call in onCreate of custom Application.
+This API supports dynamically setting JiGuang AppKey and vendor AppIds.
+Note: If using this interface to configure AppKey to enable push business, then JPUSH_APPKEY in build.gradle file does not need to be configured, i.e., JPUSH_APPKEY  : "".
 
-### 接口定义
+### Interface Definition
 ```
 public static void init(Context context, JPushConfig config); 
 ```
-### 参数说明
+### Parameter Description
 
-* context 应用的 ApplicationContext
+* context Application's ApplicationContext
 
-* config 配置对象，具体参考 JPushConfig 类的说明。
+* config Configuration object, please refer to the description of JPushConfig class for details.
 
-### 接口使用说明
+### Interface Usage Instructions
 
-- 开发者如果主动调用了 init 方法或者其它带 context 参数的方法，都会开启JPush推送服务。
-- >**特别提醒：** 考虑 APP 上线合规，开发者必须在 APP 用户同意了隐私政策，并且开发者确定为App用户开始提供推送服务后，再调用注册接口使用极光服务。
-- > 关于 APP 隐私政策建议和说明，具体可以参考 [极光推送SDK合规指引](/jpush/client/jghgzy_a_i_h)。
+- If developers actively call the init method or other methods with context parameters, JPush push service will be enabled.
+- >**Special Reminder:** Considering APP online compliance, developers must call the registration interface to use JiGuang services only after APP users have agreed to the privacy policy and developers have determined to start providing push services to App users.
+- > For APP privacy policy recommendations and instructions, please refer to [JPush SDK Compliance Guide](/jpush/client/jghgzy_a_i_h).
 
-### 代码示例
+### Code Example
 
 ```java
 
-boolean isPrivacyReady; // app根据是否已弹窗获取隐私授权来赋值
+boolean isPrivacyReady; // app assigns value based on whether privacy authorization has been obtained via popup
 if(!isPrivacyReady){
-    //用户同意隐私政策前，不要调用任何极光API接口
+    //Do not call any JiGuang API interfaces before users agree to privacy policy
 }else{
-    //App用户同意了隐私政策授权，并且开发者确定要开启推送业务功能后调用
+    //Call after App users have agreed to privacy policy authorization and developers have determined to enable push business function
     JPushInterface.init()
 }
 
 ```
 
-## 停止与恢复推送服务 API
+## Stop and Resume Push Service API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.3.3
+Start supporting version: JPush Android SDK v1.3.3
 
-### 功能说明
+### Feature Description
 
-JPush SDK 提供的推送服务是默认开启的。
+The push service provided by JPush SDK is enabled by default.
 
-开发者 App 可以通过调用停止推送服务 API 来停止极光推送服务。当又需要使用极光推送服务时，则必须要调用恢复推送服务 API。
+Developer Apps can stop JiGuang push service by calling the stop push service API. When JiGuang push service is needed again, the resume push service API must be called.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p> 注意：此接口效果根据您集成的 SDK 版本不同而不同。</p>
+<p> Note: The effect of this interface varies depending on the SDK version you integrated.</p>
 <ul style="margin-bottom: 0;">
-<li> SDK ≥ v5.0.0 版本，停止推送服务的状态会保存到服务器上；<br/>停止推送服务期间推送的消息会被直接丢弃，即使后续回复推送服务，也不会再收到停止服务期间的推送消息。</li><br/>
-<li> SDK < v5.0.0 版本，停止推送服务的状态不会保存到服务器上;<br/>功能行为类似于网络中断的效果，即：推送服务停止期间推送的消息，恢复推送服务后，如果推送的消息还在保留的时长范围内，则客户端是会收到离线消息。</li>
+<li> SDK ≥ v5.0.0 version, the status of stopped push service will be saved to the server;<br/>Messages pushed during the stopped push service period will be directly discarded, and even if push service is subsequently restored, messages from the stopped service period will not be received again.</li><br/>
+<li> SDK < v5.0.0 version, the status of stopped push service will not be saved to the server;<br/>Function behavior is similar to network interruption effect, that is: messages pushed during the stopped push service period, after restoring push service, if the pushed messages are still within the retention duration, the client will receive offline messages.</li>
 </ul>
 </div>
 
-### 停止推送服务
+### Stop Push Service
 
-调用了本 API 后，JPush 推送服务完全被停止。具体表现为：
+After calling this API, JPush push service is completely stopped. Specifically:
 
-- 极光推送所有的其他 API 调用都无效，不能通过 JPushInterface.init 恢复，需要调用 resumePush 恢复。
+- All other JiGuang Push API calls are invalid, cannot be restored through JPushInterface.init, need to call resumePush to restore.
 
-#### 接口定义
+#### Interface Definition
 
     public static void stopPush(Context context);
 
-#### 参数说明
+#### Parameter Description
 
-- context 应用的 ApplicationContext
+- context Application's ApplicationContext
 
-### 恢复推送服务
+### Resume Push Service
 
-恢复推送服务。
+Resume push service.
 
-调用了此 API 后，极光推送完全恢复正常工作。
+After calling this API, JiGuang Push is fully restored to normal operation.
 
-#### 接口定义
+#### Interface Definition
 
     public static void resumePush(Context context);
 
-#### 参数说明
+#### Parameter Description
 
-    context 应用的 ApplicationContext
+    context Application's ApplicationContext
 
-### 检查推送是否被停止
+### Check If Push Is Stopped
 
-- JPush Android SDK v1.5.2 以上版本支持。
+- JPush Android SDK v1.5.2 and above versions support.
 
-#### 接口定义
+#### Interface Definition
 
     public static boolean isPushStopped(Context context);
 
-#### 参数说明
+#### Parameter Description
 
-- context 应用的 ApplicationContext
+- context Application's ApplicationContext
 
-#### 代码示例
+#### Code Example
 
-以下代码来自于 JPush Android Example。
+The following code is from JPush Android Example.
 
     public class MainActivity extends InstrumentedActivity implements OnClickListener {
-        private Button mStopPush;
-        private Button mResumePush;
-         
-        @Override
-        public void onCreate(Bundle savedInstanceState) {super.onCreate(savedInstanceState);
-            setContentView(R.layout.main);
-            initView();}
-         
-        // 初始化按钮
-        private void initView() {mStopPush = (Button)findViewById(R.id.stopPush);
-            mStopPush.setOnClickListener(this);
-             
-            mResumePush = (Button)findViewById(R.id.resumePush);
-            mResumePush.setOnClickListener(this);
-        }
-     
-        @Override
-        public void onClick(View v) {switch (v.getId()) {
-     
-            // 点击停止按钮后，极光推送服务会被停止掉
-            case R.id.stopPush:
-                JPushInterface.stopPush(getApplicationContext());
-                break;
-     
-            // 点击恢复按钮后，极光推送服务会恢复正常工作
-            case R.id.resumePush:
-                JPushInterface.resumePush(getApplicationContext());
-                break;
-            }
-        }
+        private Button mStopPush;
+        private Button mResumePush;
+         
+        @Override
+        public void onCreate(Bundle savedInstanceState) {super.onCreate(savedInstanceState);
+            setContentView(R.layout.main);
+            initView();}
+         
+        // Initialize buttons
+        private void initView() {mStopPush = (Button)findViewById(R.id.stopPush);
+            mStopPush.setOnClickListener(this);
+             
+            mResumePush = (Button)findViewById(R.id.resumePush);
+            mResumePush.setOnClickListener(this);
+        }
+     
+        @Override
+        public void onClick(View v) {switch (v.getId()) {
+     
+            // After clicking stop button, JiGuang push service will be stopped
+            case R.id.stopPush:
+                JPushInterface.stopPush(getApplicationContext());
+                break;
+     
+            // After clicking resume button, JiGuang push service will be restored to normal operation
+            case R.id.resumePush:
+                JPushInterface.resumePush(getApplicationContext());
+                break;
+            }
+        }
     }
 
 
 
-## 申请必须权限接口（ Android 6.0 及以上）
+## Request Required Permissions Interface (Android 6.0 and Above)
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v4.9.0
+Start supporting version: JPush Android SDK v4.9.0
 
-### 功能说明
+### Feature Description
 
-在 Android 6.0 及以上的系统上，需要去请求JPush SDK 必须用到的权限。具体如下：
+On Android 6.0 and above systems, you need to request permissions that JPush SDK must use. Specifically:
  
     "android.permission.POST_NOTIFICATIONS"
 
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
     public static void requestRequiredPermission(Activity activity);
 
-#### 参数说明
+#### Parameter Description
 
-- activity 当前应用的 Activity 的上下文。
+- activity The context of the current application's Activity.
 
 
-## 申请可选权限接口（ Android 6.0 及以上）
+## Request Optional Permissions Interface (Android 6.0 and Above)
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v2.1.0
+Start supporting version: JPush Android SDK v2.1.0
 
-### 功能说明
+### Feature Description
 
-在 Android 6.0 及以上的系统上，需要去请求一些用到的权限，JPush SDK 用到的一些需要请求如下权限，因为需要这些权限使统计更加精准，功能更加丰富，建议开发者调用。
+On Android 6.0 and above systems, you need to request some permissions used. Some permissions that JPush SDK uses need to be requested as follows, because these permissions are needed to make statistics more accurate and functions richer, it is recommended that developers call.
 
     "android.permission.READ_PHONE_STATE"
     "android.permission.WRITE_EXTERNAL_STORAGE"
     "android.permission.READ_EXTERNAL_STORAGE"
     "android.permission.ACCESS_FINE_LOCATION"
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
     public static void requestPermission(Context context);
 
-#### 参数说明
+#### Parameter Description
 
-- context 当前应用的 Activity 的上下文
+- context The context of the current application's Activity
 
 
-### 标签操作回调
+### Tag Operation Callback
 
-tag 增删查改的操作会在此方法中回调结果。
+Tag create, delete, check, and update operations will callback results in this method.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public void onTagOperatorResult(Context context, JPushMessage jPushMessage);
 
-#### 参数定义
+#### Parameter Definition
 
 - jPushMessage
-  - tag 相关操作返回的消息结果体，具体参考 JPushMessage 类的说明。
+  - The message result body returned from tag-related operations, please refer to the description of JPushMessage class for details.
 
-### 查询标签绑定状态回调
+### Query Tag Binding Status Callback
 
 Method - onCheckTagOperatorResult
 
-查询某个 tag 与当前用户的绑定状态的操作会在此方法中回调结果。
+The operation to query the binding status of a tag with the current user will callback results in this method.
 
-#### 接口定义
+#### Interface Definition
 
     public void onCheckTagOperatorResult(Context context, JPushMessage jPushMessage);
 
-#### 参数定义
+#### Parameter Definition
 
 - jPushMessage
-  - check tag 与当前用户绑定状态的操作返回的消息结果体，具体参考 JPushMessage 类的说明。
+  - The message result body returned from checking tag binding status with current user, please refer to the description of JPushMessage class for details.
 
-### 别名操作回调
+### Alias Operation Callback
 
-alias 相关的操作会在此方法中回调结果。
+Alias-related operations will callback results in this method.
 
-#### 方法定义
+#### Method Definition
 
     public void onAliasOperatorResult(Context context, JPushMessage jPushMessage);
 
-#### 参数定义
+#### Parameter Definition
 
 - jPushMessage
-  - alias 相关操作返回的消息结果体，具体参考 JPushMessage 类的说明。
+  - The message result body returned from alias-related operations, please refer to the description of JPushMessage class for details.
 
-### 设置手机号码回调
+### Set Mobile Number Callback
 
-设置手机号码会在此方法中回调结果。
+Setting mobile number will callback results in this method.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.1.1
+Start supporting version: JPush Android SDK v3.1.1
 
-#### 方法定义
+#### Method Definition
 
      public void onMobileNumberOperatorResult(Context context, JPushMessage jPushMessage)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - jPushMessage
-  - 设置手机号码返回的消息结果体，具体参考 JPushMessage 类的说明。
+  - The message result body returned from setting mobile number, please refer to the description of JPushMessage class for details.
 
-### 自定义消息回调
+### Custom Message Callback
 
-同时是应用内提醒回调。
+Also serves as in-app reminder callback.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0  
-**说明：**
-如果需要在旧版本的 Receiver 接收 cn.jpush.android.intent.MESSAGE_RECEIVED 广播  
-可以不重写此方法，或者重写此方法且调用 super.onMessage  
-如果重写此方法，没有调用 super，则不会发送广播到旧版本 Receiver
+Start supporting version: JPush Android SDK v3.3.0  
+**Description:**
+If you need to receive cn.jpush.android.intent.MESSAGE_RECEIVED broadcast in the old version of Receiver  
+You can either not override this method, or override this method and call super.onMessage  
+If you override this method without calling super, the broadcast will not be sent to the old version Receiver
 
-#### 方法定义
+#### Method Definition
 
      public void onMessage(Context context, CustomMessage customMessage)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - CustomMessage
-  - 接收自定义消息内容
+  - Receive custom message content
 
-### 收到通知回调
+### Notification Received Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0  
-**说明：**
-如果需要在旧版本的 Receiver 接收 cn.jpush.android.intent.NOTIFICATION_RECEIVED 广播  
-可以不重写此方法，或者重写此方法且调用 super.onNotifyMessageArrived  
-如果重写此方法，没有调用 super，则不会发送广播到旧版本 Receiver
+Start supporting version: JPush Android SDK v3.3.0  
+**Description:**
+If you need to receive cn.jpush.android.intent.NOTIFICATION_RECEIVED broadcast in the old version of Receiver  
+You can either not override this method, or override this method and call super.onNotifyMessageArrived  
+If you override this method without calling super, the broadcast will not be sent to the old version Receiver
 
-#### 方法定义
+#### Method Definition
 
     public void onNotifyMessageArrived(Context context, NotificationMessage message)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 接收到的通知内容
+  - Received notification content
 
-### 点击通知回调
+### Notification Clicked Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0  
-**说明：**
-如果需要在旧版本的 Receiver 接收 cn.jpush.android.intent.NOTIFICATION_OPENED 广播  
-可以不重写此方法，或者重写此方法且调用 super.onNotifyMessageOpened  
-如果重写此方法，没有调用 super，则不会发送广播到旧版本 Receiver
+Start supporting version: JPush Android SDK v3.3.0  
+**Description:**
+If you need to receive cn.jpush.android.intent.NOTIFICATION_OPENED broadcast in the old version of Receiver  
+You can either not override this method, or override this method and call super.onNotifyMessageOpened  
+If you override this method without calling super, the broadcast will not be sent to the old version Receiver
 
-#### 方法定义
+#### Method Definition
 
     public void onNotifyMessageOpened(Context context, NotificationMessage message)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 点击的通知内容
+  - Clicked notification content
 
-### 点击通知按钮回调
+### Notification Button Click Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v5.9.0  
+Start supporting version: JPush Android SDK v5.9.0  
 
-#### 方法定义
+#### Method Definition
 
     public void onNotifyButtonClick(Context context, NotificationCustomButton notificationCustomButton)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationCustomButton
-  - 点击的自定义通知按钮内容，包含按钮名称、动作类型、动作内容等信息
+  - Clicked custom notification button content, including button name, action type, action content, etc.
 
-### 清除通知回调
+### Clear Notification Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0
+Start supporting version: JPush Android SDK v3.3.0
 
-说明:
+Description:
 
-1. 同时删除多条通知，可能不会多次触发清除通知的回调
+1. Deleting multiple notifications simultaneously may not trigger the clear notification callback multiple times
 
-2. 只有用户手动清除才有回调，调接口清除不会有回调
+2. Only user manual clearing has callback, clearing via interface does not have callback
 
-#### 方法定义
+#### Method Definition
 
     public void onNotifyMessageDismiss(Context context, NotificationMessage message)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 清除的通知内容
+  - Cleared notification content
 
-### 通知未展示回调
+### Notification Not Displayed Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.5.8
+Start supporting version: JPush Android SDK v3.5.8
 
-说明:
+Description:
 
-1.3.5.8 之后支持推送时指定前台不展示功能，当通知未展示时，会回调该接口
+1. After 3.5.8, supports specifying not to display in foreground when pushing. When notification is not displayed, this interface will be called back
 
-#### 方法定义
+#### Method Definition
 
     public void onNotifyMessageUnShow(Context context, NotificationMessage message)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 未展示的通知内容
+  - Not displayed notification content
 
-### 注册成功回调
+### Registration Success Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0
+Start supporting version: JPush Android SDK v3.3.0
 
-#### 方法定义
+#### Method Definition
 
     public void onRegister(Context context, String registrationId)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - registrationId
-  - 注册 id
+  - Registration id
 
-### 长连接状态回调
+### Long Connection Status Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0
+Start supporting version: JPush Android SDK v3.3.0
 
-#### 方法定义
+#### Method Definition
 
     public void onConnected(Context context, boolean isConnected)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - isConnected
-  - 长连接状态
+  - Long connection status
 
-### 交互事件回调
+### Interactive Event Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.0
+Start supporting version: JPush Android SDK v3.3.0
 
-#### 方法定义
+#### Method Definition
 
     public void onCommandResult(Context context, CmdMessage cmdMessage)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
 
-  - 应用的 Application Context。
+  - Application's Application Context.
 
 - CmdMessage
-  - 交互事件回调信息。
+  - Interactive event callback information.
 
 |  cmd  | errorCode |           msg           | DESCRIPTION                                      |
 | :--- | :------- | :--------------------- |:-------------------------------------------------|
-|   0   | 失败 code |        失败信息         | 注册失败                                             |
-| 1000  |     0     |        错误信息         | 自定义消息展示错误                                        |
-| 2003  |   0 / 1   |   not stop / stopped    | isPushStopped 异步回调                               |
-| 2004  |   0 / 1   | connected / not connect | getConnectionState 异步回调                          |
-| 2005  |     0     |        对应 rid         | getRegistrationID 异步回调                           |
-| 2006  |     0     |       set success       | onResume 设置回调                                    |
-| 2007  |     0     |       set success       | onStop 设置回调                                      |
-| 2008  |     0     |       success       | 应用冷启动后，SDK 首次启动推送业务功能成功的回调(只回调一次)                |
-| 10000 |     0     |           无            | 厂商 token 注册回调，通过 extra 可获取对应 platform 和 token 信息 |
+|   0   | Failure code |        Failure message         | Registration failed                                             |
+| 1000  |     0     |        Error message         | Custom message display error                                        |
+| 2003  |   0 / 1   |   not stop / stopped    | isPushStopped async callback                               |
+| 2004  |   0 / 1   | connected / not connect | getConnectionState async callback                          |
+| 2005  |     0     |        Corresponding rid         | getRegistrationID async callback                           |
+| 2006  |     0     |       set success       | onResume set callback                                    |
+| 2007  |     0     |       set success       | onStop set callback                                      |
+| 2008  |     0     |       success       | After cold start of app, SDK first successful start of push business function callback (only called once)                |
+| 10000 |     0     |           None            | Vendor token registration callback, corresponding platform and token information can be obtained through extra |
 
-### 通知的 MultiAction 回调
+### Notification MultiAction Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.2  
-**说明：**
-如果需要在旧版本的 Receiver 接收 cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION 广播  
-可以不重写此方法，或者重写此方法且调用 super.onMultiActionClicked  
-如果重写此方法，没有调用 super，则不会发送广播到旧版本 Receiver
+Start supporting version: JPush Android SDK v3.3.2  
+**Description:**
+If you need to receive cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION broadcast in the old version of Receiver  
+You can either not override this method, or override this method and call super.onMultiActionClicked  
+If you override this method without calling super, the broadcast will not be sent to the old version Receiver
 
-#### 方法定义
+#### Method Definition
 
      public void onMultiActionClicked(Context context,Intent intent)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - intent
-  - 点击后触发的 Intent
+  - Intent triggered after clicking
 
-**说明：**注意这个方法里面禁止再调 super.onMultiActionClicked, 因为会导致逻辑混乱
+**Description:** Note that calling super.onMultiActionClicked is prohibited in this method, as it will cause logic confusion
 
-### 通知开关状态回调
+### Notification Switch Status Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.5.0  
-**说明：**
+Start supporting version: JPush Android SDK v3.5.0  
+**Description:**
 
-该方法会在以下情况触发时回调。
+This method will be called back when the following situations trigger.
 
-1.sdk 每次启动后都会检查通知开关状态并通过该方法回调给开发者。
-2.当 sdk 检查到通知状态变更时会通过该方法回调给开发者。
+1. The SDK checks notification switch status every time it starts and calls back to developers through this method.
+2. When the SDK detects notification status change, it calls back to developers through this method.
 
-#### 方法定义
+#### Method Definition
 
      public void onNotificationSettingsCheck(Context context,boolean isOn,int source)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - isOn
-  - 通知开关状态
+  - Notification switch status
 - source
-  - 触发场景，0 为 sdk 启动，1 为检测到通知开关状态变更
+  - Trigger scenario, 0 for SDK startup, 1 for detecting notification switch status change
 
-**说明:** sdk 内部检测通知开关状态的方法因系统差异，在少部分机型上可能存在兼容问题(判断不准确)。
+**Description:** Due to system differences, the SDK's internal method for detecting notification switch status may have compatibility issues (inaccurate judgment) on a small number of device models.
 
-### 拉取围栏列表回调
+### Pull Geofence List Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v4.0.7
+Start supporting version: JPush Android SDK v4.0.7
 
-#### 方法定义
+#### Method Definition
 
     public void onGeofenceReceived(Context context, String geofences)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - geofences
-  - 地理围栏列表，返回围栏列表为空时，表示当前状态无围栏业务。
+  - Geofence list, when returned geofence list is empty, it indicates that there is no geofence business in current status.
 
-#### 围栏数组
+#### Geofence Array
 
-透传请求后台返回的围栏 json 数组
+Pass-through of geofence json array returned by backend
 
-一个围栏数组示例：
+An example of geofence array:
 
 ```json
 [
   {
     "geofenceid": "a4e6cec303",
-    "name": "回调围栏 3",
+    "name": "Callback geofence 3",
     "center": {
       "lon": "113.87500970263449",
       "lat": "22.777723585199613"
@@ -627,12 +627,12 @@ alias 相关的操作会在此方法中回调结果。
     "repeat_day_num": 0,
     "repeat_time": 0,
     "expiration": 1635581786,
-    "type": 2, //2 标识回调类型
+    "type": 2, //2 indicates callback type
     "create_time": 1600330718
   },
   {
     "geofenceid": "26349557cd",
-    "name": "回调类型",
+    "name": "Callback type",
     "center": {
       "lon": "113.90311563111466",
       "lat": "22.55477581705612"
@@ -650,32 +650,32 @@ alias 相关的操作会在此方法中回调结果。
 ]
 ```
 
-### 触发围栏回调
+### Trigger Geofence Callback
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v4.0.7
+Start supporting version: JPush Android SDK v4.0.7
 
-#### 方法定义
+#### Method Definition
 
     public void onGeofenceRegion(Context context, String geofence, double longitude, double latitude)
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - geofence
-  - 触发围栏详情
+  - Triggered geofence details
 - longitude
-  - 触发时经度
+  - Longitude when triggered
 - latitude
-  - 触发时维度
+  - Latitude when triggered
 
-#### 触发围栏详情
+#### Triggered Geofence Details
 
-String 触发围栏详情 json，经过 SDK 处理，会增加一些本地状态
+String triggered geofence details json, after SDK processing, will add some local status
 
-一个触发围栏详情示例：
+An example of triggered geofence details:
 
 ```json
 {
@@ -692,276 +692,277 @@ String 触发围栏详情 json，经过 SDK 处理，会增加一些本地状态
   "type": 2,
   "lon": 113.9544839625204,
   "lat": 22.84907665318461,
-  "lastTime": 1617896526398, // 当前触发时间
-  "lastTimeWeek": "2021-15", // 自然周
-  "weekNum": 3, // 当周触发次数
-  "lastTimeDay": "2021-098", // 自然天
-  "dayNum": 3, // 当天触发次数
-  "lastGeoStatus": "in" // 当前是在圈内圈外
+  "lastTime": 1617896526398, // Current trigger time
+  "lastTimeWeek": "2021-15", // Natural week
+  "weekNum": 3, // Number of triggers this week
+  "lastTimeDay": "2021-098", // Natural day
+  "dayNum": 3, // Number of triggers this day
+  "lastGeoStatus": "in" // Current status whether inside or outside the circle
 }
 ```
 
   
-### 应用内消息展示回调
+### In-App Message Display Callback
 
-应用内消息成功展示，会在此方法中回调结果。
+In-app message successfully displayed will callback results in this method.
 
-#### 支持的版本
 
-开始支持的版本：JPush Android SDK v5.0.0
+#### Supported Versions
 
-#### 接口定义
+Start supporting version: JPush Android SDK v5.0.0
+
+#### Interface Definition
 
     public void onInAppMessageShow(Context context, NotificationMessage message);
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 应用内消息展示的内容
+  - In-app message display content
 
-### 应用内消息点击回调
+### In-App Message Click Callback
 
-应用内消息被用户点击，会在此方法中回调结果。
+In-app message clicked by user will callback results in this method.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v5.0.0
+Start supporting version: JPush Android SDK v5.0.0
 
-#### 接口定义
+#### Interface Definition
 
     public void onInAppMessageClick(Context context, NotificationMessage message);
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 Application Context。
+  - Application's Application Context.
 - NotificationMessage
-  - 应用内消息点击的内容
+  - In-app message click content
 
 
 
-## JPushMessageReceiver 回调类
-### 支持版本
-此方式是 3.0.7 版本之后新增的回调方式(5.2.0--5.3.1 之间版本修改为JPushMessageService方式），5.4.0 版本后恢复JPushMessageReceiver方式
-### 功能说明
+## JPushMessageReceiver Callback Class
+### Supported Versions
+This method is a new callback method added after version 3.0.7 (modified to JPushMessageService method between versions 5.2.0--5.3.1), JPushMessageReceiver method restored after version 5.4.0
+### Feature Description
 
 Class - cn.jpush.android.service.JPushMessageReceiver
 
-1. 新的消息回调方式中相关回调类。
-2. 新的 tag 与 alias 操作回调会在开发者定义的该类的子类中触发。
-3. 手机号码设置的回调会在开发者定义的该类的子类中触发。
-4. 新回调方式与旧的自定义 Receiver 兼容：  
-   配置了此 Receiver 以后，默认是也会发广播给旧 Receiver 的  
-   对于 onMessage、onNotifyMessageArrived、onNotifyMessageOpened、onMultiActionClicked  
-   如果重写了这些方法，则需要调用 super 才会发给旧 Receiver
+1. Related callback class in new message callback method.
+2. New tag and alias operation callbacks will be triggered in subclasses of this class defined by developers.
+3. Mobile number setting callbacks will be triggered in subclasses of this class defined by developers.
+4. New callback method is compatible with old custom Receiver:  
+   After configuring this Receiver, broadcasts will be sent to old Receiver by default  
+   For onMessage, onNotifyMessageArrived, onNotifyMessageOpened, onMultiActionClicked  
+   If these methods are overridden, need to call super to send to old Receiver
 
-该类为回调父类，开发者需要继承该类并 [在 Manifest 中配置](/jpush/client/Android/android_guide#配置-androidmanifestxml) 您对应实现的类，接口操作的结果会在您配置的类中的如下方法中回调。
+This class is the callback parent class, developers need to inherit this class and [configure in Manifest](/jpush/client/Android/android_guide#configure-androidmanifestxml) your corresponding implementation class, interface operation results will be called back in the following methods in your configured class.
 
-**注意： 该回调类虽然基于 BroadcastReceiver, 但为了加快回调速度，在 sdk 内部会判断进程，当触发进程与组件配置的进程一致时，内部采用 java 对象的回调方式，所以并不会产生 android 组件的生命周期，所以不建议在该类中声明 Handler 属性**
+**Note: Although this callback class is based on BroadcastReceiver, in order to speed up callback, the SDK will determine the process internally. When the trigger process is consistent with the component's configured process, the callback method of java object is used internally, so it will not produce the lifecycle of android components, so it is not recommended to declare Handler properties in this class**
 
-**JPushMessageService方式：如果想使用Service方式，需要：**
-   * 支持版本区间：5.2.0--5.3.1
-   * 继承类从：JPushMessageReceiver 修改为 JPushMessageService 
-   * 清单文件中:cn.jpush.android.intent.RECEIVER_MESSAGE-->cn.jpush.android.intent.SERVICE_MESSAGE  
+**JPushMessageService method: If you want to use Service method, you need:**
+   * Supported version range: 5.2.0--5.3.1
+   * Inherited class from: Change JPushMessageReceiver to JPushMessageService 
+   * In manifest file: cn.jpush.android.intent.RECEIVER_MESSAGE-->cn.jpush.android.intent.SERVICE_MESSAGE  
    
 
 
-## 消息回调说明（已废弃）
+## Message Callback Description (Deprecated)
 
-### 支持的版本
+### Supported Versions
 
-开始的版本：最初。
+Initial version: From the beginning.
 
-### 功能说明
+### Feature Description
 
-JPush SDK 收到推送，通过广播的方式，转发给开发者 App，这样开发者就可以灵活地进行处理。
+JPush SDK receives push and forwards it to developer App through broadcast, so developers can handle it flexibly.
 
-这个动作不是必须的。用户有需要才定义 Receiver 类来处理 SDK 过来的广播。
+This action is not necessary. Users only need to define Receiver class to handle broadcasts from SDK when needed.
 
-如果不做这个动作，即不写自定义 Receiver，也不在 AndroidManifest.xml 里配置这个 Receiver，则默认的行为是：
+If you don't do this action, that is, don't write custom Receiver and don't configure this Receiver in AndroidManifest.xml, the default behavior is:
 
-- 接收到推送的自定义消息，则没有被处理
-- 可以正常收到通知，用户点击打开应用主界面
+- Received custom messages are not handled
+- Can normally receive notifications, users click to open the application main interface
 
-**如使用 JPush Android SDK v3.3.0 及之后版本，通知点击默认行为变更如下：**
+**If using JPush Android SDK v3.3.0 and later versions, notification click default behavior is changed as follows:**
 
-- 如果重写了 onNotifyMessageOpened 则回调到该方法
-- 如果未重写 onNotifyMessageOpened 则回调到配置了 cn.jpush.android.intent.NOTIFICATION_OPENED 广播的 receiver 中
-- 不重写 onNotifyMessageOpened 也没有配置 action 则点击无反应
+- If onNotifyMessageOpened is overridden, it will callback to this method
+- If onNotifyMessageOpened is not overridden, it will callback to the receiver configured with cn.jpush.android.intent.NOTIFICATION_OPENED broadcast
+- If onNotifyMessageOpened is not overridden and action is not configured, clicking has no response
 
 
-**如使用 JPush Android SDK v3.5.0 及之后版本，通知点击默认行为变更如下：**
+**If using JPush Android SDK v3.5.0 and later versions, notification click default behavior is changed as follows:**
 
-- 不重写 onNotifyMessageOpened 也没有配置 action 点击跳转到首页
+- If onNotifyMessageOpened is not overridden and action is not configured, clicking will jump to homepage
 
-**如使用 JPush Android SDK v4.6.0 及之后版本，通知点击默认行为变更如下：**
-- 有通知跳转目标地址时，不再广播 extras 参数，若无通知跳转目标地址，则广播 extras 参数(onNotifyMessageOpened 方法)
+**If using JPush Android SDK v4.6.0 and later versions, notification click default behavior is changed as follows:**
+- When there is notification jump target address, extras parameters are no longer broadcast. If there is no notification jump target address, extras parameters are broadcast (onNotifyMessageOpened method)
 
-### 接收广播
+### Receiving Broadcast
 
-如果全部类型的广播都接收，则需要在 AndroidManifest.xml 里添加如下的配置信息：
+If receiving all types of broadcasts, you need to add the following configuration in AndroidManifest.xml:
 
     <receiver
-        android:name="Your Receiver"
-        android:enabled="true"
-        android:exported="false">
-        <intent-filter>
-            <action android:name="cn.jpush.android.intent.REGISTRATION" />
-            <action android:name="cn.jpush.android.intent.MESSAGE_RECEIVED" />
-            <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED" />
-            <action android:name="cn.jpush.android.intent.NOTIFICATION_OPENED" />
-            <action android:name="cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION" />
-            <action android:name="cn.jpush.android.intent.CONNECTION" />
-            <category android:name="You package Name" />
-        </intent-filter>
+        android:name="Your Receiver"
+        android:enabled="true"
+        android:exported="false">
+        <intent-filter>
+            <action android:name="cn.jpush.android.intent.REGISTRATION" />
+            <action android:name="cn.jpush.android.intent.MESSAGE_RECEIVED" />
+            <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED" />
+            <action android:name="cn.jpush.android.intent.NOTIFICATION_OPENED" />
+            <action android:name="cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION" />
+            <action android:name="cn.jpush.android.intent.CONNECTION" />
+            <category android:name="You package Name" />
+        </intent-filter>
     </receiver>
 
-每个 Receiver action 详细解释如下。
+Detailed explanations for each Receiver action are as follows.
 
 #### Action - JPushInterface.ACTION_REGISTRATION_ID
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.REGISTRATION"
 
- #### 功能描述
+ #### Feature Description
 
-SDK 向 JPush Server 注册所得到的注册 ID。
+Registration ID obtained from SDK registering to JPush Server.
 
-一般来说，可不处理此广播信息。
+Generally speaking, this broadcast information does not need to be handled.
 
-要深入地集成极光推送，开发者想要自己保存 App 用户与 JPush 用户关系时，则接受此广播，取得 Registration ID 并保存与 App uid 的关系到开发者自己的应用服务器上。
+To deeply integrate JiGuang Push, when developers want to save the relationship between App users and JPush users themselves, accept this broadcast, obtain Registration ID and save the relationship with App uid to developer's own application server.
 
-使用极光推送提供的别名与标签功能，是更加简单轻便的绑定 App 用户与 JPush 用户的方式，请参考文档：[别名与标签使用教程。](android_senior/#_1)
+Using the alias and tag functions provided by JiGuang Push is a simpler and lighter way to bind App users with JPush users, please refer to the document: [Alias and Tag Usage Tutorial.](android_senior/#_1)
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_REGISTRATION_ID
 
-  - SDK 向 JPush Server 注册所得到的注册 全局唯一的 ID ，可以通过此 ID 向对应的客户端发送消息和通知。
+  - The globally unique Registration ID obtained from SDK registering to JPush Server, messages and notifications can be sent to corresponding clients through this ID.
 
           Bundle bundle = intent.getExtras();
           String title = bundle.getString(JPushInterface.EXTRA_REGISTRATION_ID);
 
 #### Action - JPushInterface.ACTION_MESSAGE_RECEIVED
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.MESSAGE_RECEIVED"
 
- #### 功能描述
+ #### Feature Description
 
-收到了自定义消息 Push。
+Received custom message Push.
 
-SDK 对自定义消息，只是传递，不会有任何界面上的展示。
+SDK only passes custom messages without any interface display.
 
-如果开发者想推送自定义消息 Push，则需要在 AndroidManifest.xml 里配置此 Receiver action，并且在自己写的 BroadcastReceiver 里接收处理。
+If developers want to push custom message Push, they need to configure this Receiver action in AndroidManifest.xml and receive and handle it in their own BroadcastReceiver.
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_TITLE
 
-  - 保存服务器推送下来的消息的标题。
-  - 对应 API 消息内容的 title 字段。
+  - Saves the title of message pushed down from server.
+  - Corresponds to title field of API message content.
 
-    - Portal 推送消息界上不作展示
+    - Not displayed on Portal push message interface
 
       Bundle bundle = intent.getExtras();
       String title = bundle.getString(JPushInterface.EXTRA_TITLE);
 
 - JPushInterface.EXTRA_MESSAGE
 
-  - 保存服务器推送下来的消息内容。
-  - 对应 API 消息内容的 message 字段。
-  - 对应 Portal 推送消息界面上的“自定义消息内容”字段。
+  - Saves message content pushed down from server.
+  - Corresponds to message field of API message content.
+  - Corresponds to "Custom Message Content" field on Portal push message interface.
 
         Bundle bundle = intent.getExtras();
         String message = bundle.getString(JPushInterface.EXTRA_MESSAGE);
 
 - JPushInterface.EXTRA_EXTRA
 
-  - 保存服务器推送下来的附加字段。这是个 JSON 字符串。
-  - 对应 API 消息内容的 extras 字段。
-  - 对应 Portal 推送消息界面上的“可选设置”里的附加字段。
+  - Saves additional fields pushed down from server. This is a JSON string.
+  - Corresponds to extras field of API message content.
+  - Corresponds to additional field in "Optional Settings" on Portal push message interface.
 
         Bundle bundle = intent.getExtras();
         String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
 
 - JPushInterface.EXTRA_MSG_ID
 
-  - JPush Android SDK v1.6.1 以上版本支持。
-  - 唯一标识消息的 ID, 可用于上报统计等。
+  - JPush Android SDK v1.6.1 and above versions support.
+  - ID that uniquely identifies message, can be used for reporting statistics, etc.
 
         Bundle bundle = intent.getExtras();
         String file = bundle.getString(JPushInterface.EXTRA_MSG_ID);
 
 #### Action - JPushInterface.ACTION_NOTIFICATION_RECEIVED
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.NOTIFICATION_RECEIVED"
 
- #### 功能描述
+ #### Feature Description
 
-收到了通知 Push。
+Received notification Push.
 
-如果通知的内容为空，则在通知栏上不会展示通知。
+If notification content is empty, the notification will not be displayed in the notification bar.
 
-但是，这个广播 Intent 还是会有。开发者可以取到通知内容外的其他信息。
+However, this broadcast Intent will still exist. Developers can get other information besides notification content.
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_NOTIFICATION_TITLE
 
-  - 保存服务器推送下来的通知的标题。
-  - 对应 API 通知内容的 title 字段。
-  - 对应 Portal 推送通知界面上的“通知标题”字段。
+  - Saves notification title pushed down from server.
+  - Corresponds to title field of API notification content.
+  - Corresponds to "Notification Title" field on Portal push notification interface.
 
         Bundle bundle = intent.getExtras();
         String title = bundle.getString(JPushInterface.EXTRA_NOTIFICATION_TITLE);
 
 - JPushInterface.EXTRA_ALERT
 
-  - 保存服务器推送下来的通知内容。
-  - 对应 API 通知内容的 alert 字段。
-  - 对应 Portal 推送通知界面上的“通知内容”字段。
+  - Saves notification content pushed down from server.
+  - Corresponds to alert field of API notification content.
+  - Corresponds to "Notification Content" field on Portal push notification interface.
 
         Bundle bundle = intent.getExtras();
         String content = bundle.getString(JPushInterface.EXTRA_ALERT);
 
 - JPushInterface.EXTRA_EXTRA
 
-  - JPush Android SDK v1.2.9 以上版本支持。
-  - 保存服务器推送下来的附加字段。这是个 JSON 字符串。
-  - 对应 API 通知内容的 extras 字段。
-  - 对应 Portal 推送消息界面上的“可选设置”里的附加字段。
+  - JPush Android SDK v1.2.9 and above versions support.
+  - Saves additional fields pushed down from server. This is a JSON string.
+  - Corresponds to extras field of API notification content.
+  - Corresponds to additional field in "Optional Settings" on Portal push message interface.
 
         Bundle bundle = intent.getExtras();
         String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
 
 - JPushInterface.EXTRA_NOTIFICATION_ID
 
-  - JPush Android SDK v1.3.5 以上版本支持。
-  - 通知栏的 Notification ID，可以用于清除 Notification
-  - 如果服务端内容（alert）字段为空，则 Notification ID 为 0
+  - JPush Android SDK v1.3.5 and above versions support.
+  - Notification bar Notification ID, can be used to clear Notification
+  - If server content (alert) field is empty, Notification ID is 0
 
         Bundle bundle = intent.getExtras();
         int notificationId = bundle.getInt(JPushInterface.EXTRA_NOTIFICATION_ID);
 
 - JPushInterface.EXTRA_RICHPUSH_HTML_PATH
 
-  - JPush Android SDK v1.4.0 以上版本支持。
-  - 富媒体通知推送下载的 HTML 的文件路径，用于展现 WebView。
+  - JPush Android SDK v1.4.0 and above versions support.
+  - Rich media notification push downloaded HTML file path, used to display WebView.
 
         Bundle bundle = intent.getExtras();
         String fileHtml = bundle.getString(JPushInterface.EXTRA_RICHPUSH_HTML_PATH);
 
 - JPushInterface.EXTRA_RICHPUSH_HTML_RES
 
-  - JPush Android SDK v1.4.0 以上版本支持。
-  - 富媒体通知推送下载的图片资源的文件名，多个文件名用 “，” 分开。与 “JPushInterface.EXTRA_RICHPUSH_HTML_PATH” 位于同一个路径。
+  - JPush Android SDK v1.4.0 and above versions support.
+  - Rich media notification push downloaded image resource file names, multiple file names separated by ",". Located in the same path as "JPushInterface.EXTRA_RICHPUSH_HTML_PATH".
 
         Bundle bundle = intent.getExtras();
         String fileStr = bundle.getString(JPushInterface.EXTRA_RICHPUSH_HTML_RES);
@@ -969,16 +970,16 @@ SDK 对自定义消息，只是传递，不会有任何界面上的展示。
 
 - JPushInterface.EXTRA_MSG_ID
 
-  - JPush Android SDK v1.6.1 以上版本支持。
-  - 唯一标识通知消息的 ID，可用于上报统计等。
+  - JPush Android SDK v1.6.1 and above versions support.
+  - ID that uniquely identifies notification message, can be used for reporting statistics, etc.
 
         Bundle bundle = intent.getExtras();
         String file = bundle.getString(JPushInterface.EXTRA_MSG_ID);
 
 - JPushInterface.EXTRA_BIG_TEXT
 
-  - JPush Android SDK v3.0.0 以上版本支持，支持 api 16 以上的 rom。
-  - 大文本通知样式中大文本的内容。
+  - JPush Android SDK v3.0.0 and above versions support, supports api 16 and above rom.
+  - Big text content in big text notification style.
 
         Bundle bundle = intent.getExtras();
         String bigText = bundle.getString(JPushInterface.EXTRA_BIG_TEXT);
@@ -986,120 +987,120 @@ SDK 对自定义消息，只是传递，不会有任何界面上的展示。
 
 - JPushInterface.EXTRA_BIG_PIC_PATH
 
-  - JPush Android SDK v3.0.0 以上版本支持，支持 api 16 以上的 rom。
-  - 可支持本地图片的路径，或者填网络图片地址。
-  - 大图片通知样式中大图片的路径 / 地址。
+  - JPush Android SDK v3.0.0 and above versions support, supports api 16 and above rom.
+  - Can support local image path or fill in network image address.
+  - Big image path / address in big image notification style.
 
         Bundle bundle = intent.getExtras();
         String bigPicPath = bundle.getString(JPushInterface.EXTRA_BIG_PIC_PATH);
 
 - JPushInterface.EXTRA_INBOX
 
-  - JPush Android SDK v3.0.0 以上版本支持，支持 api 16 以上的 rom。
-  - 获取的是一个 JSONObject，json 的每个 key 对应的 value 会被当作文本条目逐条展示。
-  - 收件箱通知样式中收件箱的内容。
+  - JPush Android SDK v3.0.0 and above versions support, supports api 16 and above rom.
+  - Gets a JSONObject, each key's corresponding value in json will be displayed as text items line by line.
+  - Inbox content in inbox notification style.
 
         Bundle bundle = intent.getExtras();
         String inboxJson = bundle.getString(JPushInterface.EXTRA_INBOX);
 
 - JPushInterface.EXTRA_NOTI_PRIORITY
 
-  - JPush Android SDK v3.0.0 以上版本支持，支持 api 16 以上的 rom。
-  - 默认为 0，范围为 -2 ～ 2，其他值将会被忽略而采用默认。
-  - 通知的优先级。
+  - JPush Android SDK v3.0.0 and above versions support, supports api 16 and above rom.
+  - Default is 0, range is -2 ~ 2, other values will be ignored and default will be used.
+  - Notification priority.
 
         Bundle bundle = intent.getExtras();
         String prio = bundle.getString(JPushInterface.EXTRA_NOTI_PRIORITY);
 
 - JPushInterface.EXTRA_NOTI_CATEGORY
 
-  - JPush Android SDK v3.0.0 以上版本支持，支持 api 21 以上的 rom。
-  - 完全依赖 rom 厂商对每个 category 的处理策略，比如通知栏的排序。
-  - 通知分类。
+  - JPush Android SDK v3.0.0 and above versions support, supports api 21 and above rom.
+  - Completely depends on rom manufacturer's handling strategy for each category, such as notification bar sorting.
+  - Notification category.
 
         Bundle bundle = intent.getExtras();
         String prio = bundle.getString(JPushInterface.EXTRA_NOTI_CATEGORY);
 
 #### Action - JPushInterface.ACTION_NOTIFICATION_OPENED
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.NOTIFICATION_OPENED"
 
- #### 功能描述
+ #### Feature Description
 
-用户点击了通知。
-一般情况下，用户不需要配置此 receiver action。
+User clicked notification.
+Generally, users do not need to configure this receiver action.
 
-如果开发者在 AndroidManifest.xml 里未配置此 receiver action，那么，SDK 会默认打开应用程序的主 Activity，相当于用户点击桌面图标的效果。
+If developer does not configure this receiver action in AndroidManifest.xml, then SDK will open the application's main Activity by default, equivalent to user clicking desktop icon effect.
 
-如果开发者在 AndroidManifest.xml 里配置了此 receiver action，那么，当用户点击通知时，SDK 不会做动作。开发者应该在自己写的 BroadcastReceiver 类里处理，比如打开某 Activity 。
+If developer configured this receiver action in AndroidManifest.xml, then when user clicks notification, SDK will not take action. Developer should handle it in their own BroadcastReceiver class, such as opening某个Activity.
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_NOTIFICATION_TITLE
 
-  - 保存服务器推送下来的通知的标题。
-  - 对应 API 通知内容的 title 字段。
-  - 对应 Portal 推送通知界面上的“通知标题”字段。
+  - Saves notification title pushed down from server.
+  - Corresponds to title field of API notification content.
+  - Corresponds to "Notification Title" field on Portal push notification interface.
 
         Bundle bundle = intent.getExtras();
         String title = bundle.getString(JPushInterface.EXTRA_NOTIFICATION_TITLE);
 
 - JPushInterface.EXTRA_ALERT
 
-  - 保存服务器推送下来的通知内容。
-  - 对应 API 通知内容的 alert 字段。
-  - 对应 Portal 推送通知界面上的“通知内容”字段。
+  - Saves notification content pushed down from server.
+  - Corresponds to alert field of API notification content.
+  - Corresponds to "Notification Content" field on Portal push notification interface.
 
         Bundle bundle = intent.getExtras();
         String content = bundle.getString(JPushInterface.EXTRA_ALERT);
 
 - JPushInterface.EXTRA_EXTRA
 
-  - JPush Android SDK v1.2.9 以上版本支持。
-  - 保存服务器推送下来的附加字段。这是个 JSON 字符串。
-  - 对应 API 消息内容的 extras 字段。
-  - 对应 Portal 推送消息界面上的“可选设置”里的附加字段。
+  - JPush Android SDK v1.2.9 and above versions support.
+  - Saves additional fields pushed down from server. This is a JSON string.
+  - Corresponds to extras field of API message content.
+  - Corresponds to additional field in "Optional Settings" on Portal push message interface.
 
         Bundle bundle = intent.getExtras();
         String type = bundle.getString(JPushInterface.EXTRA_EXTRA);
 
 - JPushInterface.EXTRA_NOTIFICATION_ID
 
-  - JPush Android SDK v1.3.5 以上版本支持。
-  - 通知栏的 Notification ID，可以用于清除 Notification
+  - JPush Android SDK v1.3.5 and above versions support.
+  - Notification bar Notification ID, can be used to clear Notification
 
         Bundle bundle = intent.getExtras();
         int notificationId = bundle.getInt(JPushInterface.EXTRA_NOTIFICATION_ID);
 
 - JPushInterface.EXTRA_MSG_ID
 
-  - JPush Android SDK v1.6.1 以上版本支持。
-  - 唯一标识调整消息的 ID，可用于上报统计等。
+  - JPush Android SDK v1.6.1 and above versions support.
+  - ID that uniquely identifies notification message, can be used for reporting statistics, etc.
 
         Bundle bundle = intent.getExtras();
         String file = bundle.getString(JPushInterface.EXTRA_MSG_ID);
 
 #### Action - JPushInterface.ACTION_NOTIFICATION_CLICK_ACTION
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.NOTIFICATION_CLICK_ACTION"
 
- #### 功能描述
+ #### Feature Description
 
-用户点击了通知栏中自定义的按钮。（JPush Android SDK v3.0.0 以上版本支持）
+User clicked custom button in notification bar. (JPush Android SDK v3.0.0 and above versions support)
 
-使用普通通知的开发者不需要配置此 receiver action。只有开发者使用了 MultiActionsNotificationBuilder 构建携带按钮的通知栏的通知时，可通过该 action 捕获到用户点击通知栏按钮的操作，并自行处理。
+Developers using normal notifications do not need to configure this receiver action. Only when developers use MultiActionsNotificationBuilder to build notifications with buttons in notification bar, this action can capture user clicking notification bar buttons and handle it themselves.
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_NOTIFICATION_ACTION_EXTRA
 
-  - SDK 3.0.0 以上版本支持。
-  - 获取通知栏按钮点击事件携带的附加信息。
-  - 对应使用 MultiActionsNotificationBuilder.addJPushAction 添加的按钮信息。
+  - SDK 3.0.0 and above versions support.
+  - Get additional information carried by notification bar button click event.
+  - Corresponds to button information added using MultiActionsNotificationBuilder.addJPushAction.
 
         private void setAddActionsStyle() {MultiActionsNotificationBuilder builder = new MultiActionsNotificationBuilder(PushSetActivity.this);
         		builder.addJPushAction(R.drawable.jpush_ic_richpush_actionbar_back, "first", "my_extra1");
@@ -1109,183 +1110,183 @@ SDK 对自定义消息，只是传递，不会有任何界面上的展示。
 
         		Toast.makeText(PushSetActivity.this, "AddActions Builder - 10", Toast.LENGTH_SHORT).show();}
 
-  - 获取到对应的附加信息，确定是哪个按钮后自行处理。
+  - Get corresponding additional information, determine which button it is and handle it yourself.
 
-        else if (JPushInterface.ACTION_NOTIFICATION_CLICK_ACTION.equals(intent.getAction())){Log.d(TAG, "[MyReceiver] 用户点击了通知栏按钮");
+        else if (JPushInterface.ACTION_NOTIFICATION_CLICK_ACTION.equals(intent.getAction())){Log.d(TAG, "[MyReceiver] User clicked notification bar button");
         	String nActionExtra = intent.getExtras().getString(JPushInterface.EXTRA_NOTIFICATION_ACTION_EXTRA);
 
-        	// 开发者根据不同 Action 携带的 extra 字段来分配不同的动作。
+        	// Developer assigns different actions based on extra field carried by different Action.
         	if(nActionExtra==null){Log.d(TAG,"ACTION_NOTIFICATION_CLICK_ACTION nActionExtra is null");
         		return;
         	}
-        	if (nActionExtra.equals("my_extra1")) {Log.d(TAG, "[MyReceiver] 用户点击通知栏按钮一");} else if (nActionExtra.equals("my_extra2")) {Log.d(TAG, "[MyReceiver] 用户点击通知栏按钮二");} else if (nActionExtra.equals("my_extra3")) {Log.d(TAG, "[MyReceiver] 用户点击通知栏按钮三");} else {Log.d(TAG, "[MyReceiver] 用户点击通知栏按钮未定义");}
+        	if (nActionExtra.equals("my_extra1")) {Log.d(TAG, "[MyReceiver] User clicked notification bar button 1");} else if (nActionExtra.equals("my_extra2")) {Log.d(TAG, "[MyReceiver] User clicked notification bar button 2");} else if (nActionExtra.equals("my_extra3")) {Log.d(TAG, "[MyReceiver] User clicked notification bar button 3");} else {Log.d(TAG, "[MyReceiver] User clicked undefined notification bar button");}
         }
 
 #### Action - JPushInterface.ACTION_CONNECTION_CHANGE
 
- #### 字符串值
+ #### String Value
 
     "cn.jpush.android.intent.CONNECTION"
 
- #### 功能描述
+ #### Feature Description
 
-JPush 服务的连接状态发生变化。（注：不是指 Android 系统的网络连接状态。）
+JPush service connection status has changed. (Note: Not referring to Android system network connection status.)
 
- #### Intent 参数
+ #### Intent Parameters
 
 - JPushInterface.EXTRA_CONNECTION_CHANGE
 
-  - JPush Android SDK v1.6.3 以上版本支持。
-  - 获取当前 JPush 服务的连接状态。
+  - JPush Android SDK v1.6.3 and above versions support.
+  - Get current JPush service connection status.
 
         Bundle bundle = intent.getExtras();
         boolean connected = bundle.getBooleanExtra(JPushInterface.EXTRA_CONNECTION_CHANGE, false);
 
     ​
 
-### 开发者自定义 Receiver 代码示例
+### Developer Custom Receiver Code Example
 
     public void onReceive(Context context, Intent intent) {Bundle bundle = intent.getExtras();
-        Log.d(TAG, "onReceive -" + intent.getAction());
+        Log.d(TAG, "onReceive -" + intent.getAction());
 
-        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {String regId = bundle.getString(JPushInterface.EXTRA_REGISTRATION_ID);
-            Log.d(TAG, "[MyReceiver] 接收 Registration Id :" + regId);}else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {Log.d(TAG, "收到了自定义消息。消息内容是：" + bundle.getString(JPushInterface.EXTRA_MESSAGE));
-            // 自定义消息不会展示在通知栏，完全要开发者写代码去处理
-        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {Log.d(TAG, "收到了通知");
-            // 在这里可以做些统计，或者做些其他工作
-        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {Log.d(TAG, "用户点击打开了通知");
-            // 在这里可以自己写代码去定义用户点击后的行为
-            Intent i = new Intent(context, TestActivity.class);  // 自定义打开的界面
-            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(i);
-        } else {Log.d(TAG, "Unhandled intent -" + intent.getAction());
-        }
+        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {String regId = bundle.getString(JPushInterface.EXTRA_REGISTRATION_ID);
+            Log.d(TAG, "[MyReceiver] Receive Registration Id :" + regId);}else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {Log.d(TAG, "Received custom message. Message content is:" + bundle.getString(JPushInterface.EXTRA_MESSAGE));
+            // Custom messages will not be displayed in notification bar, developers need to write code to handle it completely
+        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {Log.d(TAG, "Received notification");
+            // Can do some statistics here, or do some other work
+        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {Log.d(TAG, "User clicked to open notification");
+            // Can write code here to define user's behavior after clicking
+            Intent i = new Intent(context, TestActivity.class);  // Custom open interface
+            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(i);
+        } else {Log.d(TAG, "Unhandled intent -" + intent.getAction());
+        }
     }
 
-更多示例代码请参考 [Android SDK 压缩包](https://docs.jiguang.cn/jpush/resources/) 中的 example 工程。
+For more example code, please refer to the example project in [Android SDK compressed package](https://docs.jiguang.cn/jpush/resources/).
 
 
-## JPushMessage 结果类（新回调）
-### 支持版本
-JPush Android SDK v3.0.7 版本之后新增的回调方式。
-### 功能说明
+## JPushMessage Result Class (New Callback)
+### Supported Versions
+New callback method added after JPush Android SDK v3.0.7 version.
+### Feature Description
 
 Class - cn.jpush.android.api.JPushMessage
 
-1. 新的消息回调方式中相关回调的结果类，使用该类对象可获取对应的操作结果。
-2. 当前仅仅新的 tag 与 alias 操作回调会涉及到该类。
+1. Result class for related callbacks in new message callback method, use this class object to get corresponding operation results.
+2. Currently only new tag and alias operation callbacks involve this class.
 
-### 查询别名
+### Query Alias
 
-开发者传或查询得到的 alias。
+Alias passed or queried by developer.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public String getAlias();
     
 
-### 查询标签
+### Query Tags
 
-开发者传或查询得到的 tags。
+Tags passed or queried by developer.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public Set<String> getTags();
 
-### 获取操作返回码
+### Get Operation Return Code
 
-对应操作的返回码，0 为成功，其他返回码请参考错误码定义。
+Return code for corresponding operation, 0 for success, refer to error code definition for other return codes.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public int getErrorCode();
 
-### 获取 Sequence
+### Get Sequence
 
-开发者调用接口时传入的 sequence，通过该 sequence 开发者可以从开发者自己缓存中获取到对应的操作。
+Sequence passed in when developer calls interface, through this sequence developer can get corresponding operation from developer's own cache.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public int getSequence();
 
-### 查询标签的绑定状态
+### Query Tag Binding Status
 
-开发者想要查询的 tag 与当前用户绑定的状态。
+Binding status of tag developer wants to query with current user.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public boolean getTagCheckStateResult();
 
-### 查询绑定状态的标签
+### Query Tag of Binding Status
 
-开发者想要查询绑定状态的 tag。
+Tag that developer wants to query binding status for.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 方法定义
+#### Method Definition
 
     public String getCheckTag();
 
-### 获取手机号码
+### Get Mobile Number
 
-开发者调用设置接口时传入的手机号码。
+Mobile number passed in when developer calls setting interface.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.1.1
+Start supporting version: JPush Android SDK v3.1.1
 
-#### 方法定义
+#### Method Definition
 
     public String getMobileNumber();
 
 
 
-## NotificationChannel 配置
+## NotificationChannel Configuration
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.4
+Start supporting version: JPush Android SDK v3.3.4
 
-### 功能说明
+### Feature Description
 
-Android8.0 以后通知都走 NotificationChannel 了。开发者可以自行定义 NotificationChannel，然后在 API 推送的时候可以指定 channelId 推送；
-在 Android8.0 及以上的机型，通知会先查找对应 channelId 的 channel，通知的重要等级、声音、震动、呼吸灯由 channel 决定；
-如果没有找到 channelId，或者处于静默时间内，则走默认的极光 channel。
+After Android 8.0, notifications all go through NotificationChannel. Developers can define NotificationChannel themselves, and then specify channelId when pushing via API;
+On Android 8.0 and above devices, notifications will first search for channel with corresponding channelId. Notification's importance level, sound, vibration, breathing light are determined by channel;
+If channelId is not found, or within silent time, default JiGuang channel will be used.
 
-自定义 NotificationChannel 示例
+Custom NotificationChannel example
 
 ```
     private void initChannel(){if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            if (nm != null){NotificationChannelGroup notificationChannelGroup = new NotificationChannelGroup("MyGroupId", "自定义通知组");
+            if (nm != null){NotificationChannelGroup notificationChannelGroup = new NotificationChannelGroup("MyGroupId", "Custom notification group");
                 nm.createNotificationChannelGroup(notificationChannelGroup);
 
-                NotificationChannel notificationChannel = new NotificationChannel("MyChannelId", "自定义通知", NotificationManager.IMPORTANCE_HIGH);
+                NotificationChannel notificationChannel = new NotificationChannel("MyChannelId", "Custom notification", NotificationManager.IMPORTANCE_HIGH);
                 notificationChannel.setGroup("MyGroupId");
                 notificationChannel.enableLights(true);
                 notificationChannel.enableVibration(true);
-                notificationChannel.setSound("android.resource:// 包名 /raw/ 铃声文件", null);    // 设置自定义铃声
+                notificationChannel.setSound("android.resource:// package name /raw/ ringtone file", null);    // Set custom ringtone
 
                 nm.createNotificationChannel(notificationChannel);
             }
@@ -1293,572 +1294,573 @@ Android8.0 以后通知都走 NotificationChannel 了。开发者可以自行定
     }
 ```
 
-## 自定义铃声配置
+## Custom Ringtone Configuration
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.8
+Start supporting version: JPush Android SDK v3.3.8
 
-### 功能说明
+### Feature Description
 
-此功能实现用户收到推送通知时响起自定义铃声。
+This function implements custom ringtone when user receives push notification.
 
-- 铃声文件需要放置在应用工程的 /res/raw/ 目录下
-- 在 portal 端填写自定义铃声的文件名，注意不需要前面的目录，也不需要后缀名
-- 注意如果推送指定了 [channel_id](/jpush/server/push/rest_api_v3_push#android)， 则铃声效果由手机已有的 channel 的铃声效果为准。由于不同机型和厂商通道存在一定兼容问题，因此我们建议开发者创建自定义 channel，在 channel 里配置自定义铃声（如上节示例那样），这样可以有更好的管控。
-- 注意如果指定了静默推送时间，则静默时间内收到的通知，即使设置了自定义铃声，实际效果还是没有铃声。
-
-
-## 别名与标签 API
-
-新别名与标签接口支持增删改查的功能，从 3.0.7 版本开始支持，老版本别名与标签的接口从 3.0.7 版本开始不再维护。
-
-**注意：极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备。如需更高上限，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)，详情请阅读 [公告](https://community.jiguang.cn/notice/197)。**
-
-- JPush Android v3.5.8 及以上、JPush iOS v3.3.2 及以上版本将返回错误码：6027。
-
-- JPush Android v3.5.8 以下、JPush iOS v3.3.2 以下版本将会返回错误码：6017。
-
-- 如果您使用的依旧是老版本已经过时别名与标签接口，如 JPushInterface. setAliasAndTags 及 JPushInterface.setAlias 接口，后台检测到设置超出限制，则会通过接口回调错误码 5。
+- Ringtone file needs to be placed in /res/raw/ directory of application project
+- Fill in custom ringtone file name on portal side, note no need for preceding directory or file extension
+- Note if push specifies [channel_id](/jpush/server/push/rest_api_v3_push#android), ringtone effect is based on existing channel ringtone effect on phone. Due to certain compatibility issues with different device models and vendor channels, we recommend developers create custom channel and configure custom ringtone in channel (like example in previous section), so there can be better control.
+- Note if silent push time is specified, notifications received during silent time will have no ringtone even if custom ringtone is set.
 
 
-### 功能说明
+## Alias and Tag API
+
+New alias and tag interface supports create, delete, update, query functions, supported starting from version 3.0.7, old version alias and tag interface is no longer maintained starting from version 3.0.7.
+
+**Note: JiGuang limited「Alias Setting」upper limit on 2020/03/10, maximum 10 devices allowed to bind. If higher limit is needed, please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push), for details please read [announcement](https://community.jiguang.cn/notice/197).**
+
+- JPush Android v3.5.8 and above, JPush iOS v3.3.2 and above versions will return error code: 6027.
+
+- JPush Android v3.5.8 and below, JPush iOS v3.3.2 and below versions will return error code: 6017.
+
+- If you are still using outdated old version alias and tag interfaces, such as JPushInterface.setAliasAndTags and JPushInterface.setAlias interfaces, when backend detects setting exceeds limit, it will callback error code 5 through interface.
+
+
+### Feature Description
 
 ```
-温馨提示，设置标签别名请注意处理 call back 结果，只有设置成功才可以向目标推送，否则服务器 API 会返回 1011 错误。
-从 3.0.7 版本开始，别名和标签是异步回调，注意在 Androidmanifest 里面配置自定义广播接收器
+Friendly reminder, when setting tag alias please pay attention to handling call back result, only when setting is successful can push to target, otherwise server API will return 1011 error.
+Starting from version 3.0.7, alias and tags are asynchronous callbacks, note to configure custom broadcast receiver in Androidmanifest
 ```
 
-#### 别名 alias
+#### Alias alias
 
-为安装了应用程序的用户，取个别名来标识。以后给该用户 Push 消息时，就可以用此别名来指定。
+For users who have installed the application, give an alias to identify. Later when pushing messages to this user, you can use this alias to specify.
 
-每个用户只能指定一个别名。
+Each user can only specify one alias.
 
-同一个应用程序内，对不同的用户，建议取不同的别名。这样，尽可能根据别名来唯一确定用户。
+Within the same application, it is recommended to use different aliases for different users. This way, users can be uniquely determined based on alias as much as possible.
 
-系统不限定一个别名只能指定一个用户。如果一个别名被指定到了多个用户，当给指定这个别名发消息时，[服务器端 API](../../server/push/rest_api_v3_push) 会同时给这多个用户发送消息。
+System does not limit one alias to only specify one user. If one alias is specified to multiple users, when sending message to this alias specified, [Server-side API](../../server/push/rest_api_v3_push) will send message to these multiple users simultaneously.
 
-举例：在一个用户要登录的游戏中，可能设置别名为 userid。游戏运营时，发现该用户 3 天没有玩游戏了，则根据 userid 调用 [服务器端 API](../../server/push/rest_api_v3_push) 发通知到客户端提醒用户。
+Example: In a game where users need to log in, alias might be set to userid. When game is operating, if found this user hasn't played game for 3 days, then call [Server-side API](../../server/push/rest_api_v3_push) based on userid to send notification to client to remind user.
 
-**注意：极光于 2020/03/10 对「别名设置」的上限进行限制，最多允许绑定 10 个设备。如需更高上限，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push)，详情请阅读 [公告](https://community.jiguang.cn/notice/197)。**
+**Note: JiGuang limited「Alias Setting」upper limit on 2020/03/10, maximum 10 devices allowed to bind. If higher limit is needed, please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push), for details please read [announcement](https://community.jiguang.cn/notice/197).**
 
-- JPush Android v3.5.8 及以上、JPush iOS v3.3.2 及以上版本将返回错误码：6027。
+- JPush Android v3.5.8 and above, JPush iOS v3.3.2 and above versions will return error code: 6027.
 
-- JPush Android v3.5.8 以下、JPush iOS v3.3.2 以下版本将会返回错误码：6017。
+- JPush Android v3.5.8 and below, JPush iOS v3.3.2 and below versions will return error code: 6017.
 
-#### 标签 tag
+#### Tag tag
 
-为安装了应用程序的用户，打上标签。其目的主要是方便开发者根据标签，来批量下发 Push 消息。
+For users who have installed the application, tag them. The main purpose is to facilitate developers to batch send Push messages based on tags.
 
-可为每个用户打多个标签。
+Can tag multiple tags for each user.
 
-举例： game, old_page, women
+Example: game, old_page, women
 
 
-### 回调说明
+### Callback Description
 
-新别名 alias 与标签 tag 接口回调触发 cn.jpush.android.service.JPushMessageReceiver，详细的回调方法请参考 [新的消息回调方式说明](/jpush/client/Android/android_api#jpushmessagereceiver-回调类)。
+New alias alias and tag tag interface callback triggers cn.jpush.android.service.JPushMessageReceiver, for detailed callback methods please refer to [New Message Callback Method Description](/jpush/client/Android/android_api#jpushmessagereceiver-callback-class).
 
-### 筛选有效标签
+### Filter Valid Tags
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p>使用建议</p>
+<p>Usage Recommendation</p>
  <br>
- <p>设置 tags 时，如果其中一个 tag 无效，则整个设置过程失败。</p>
+ <p>When setting tags, if one tag is invalid, the entire setting process fails.</p>
  <br>
- <p>如果 App 的 tags 会在运行过程中动态设置，并且存在对 JPush SDK tag 规定的无效字符，</p>
- <p>则有可能一个 tag 无效导致这次调用里所有的 tags 更新失败。</p>
+ <p>If App's tags are dynamically set during runtime, and there are invalid characters specified by JPush SDK tag rules,</p>
+ <p>then one invalid tag might cause all tags in this call to fail updating.</p>
  <br>
- <p>这时你可以调用本方法 filterValidTags 来过滤掉无效的 tags，得到有效的 tags，</p>
- <p>再调用 JPush SDK 的 set tags / alias 方法。</p>
+ <p>At this time you can call this method filterValidTags to filter out invalid tags and get valid tags,</p>
+ <p>then call JPush SDK's set tags / alias method.</p>
 </div>
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.5.0
+Start supporting version: JPush Android SDK v1.5.0
 
-#### 接口的定义
+#### Interface Definition
 
     public static Set<String> filterValidTags(Set<String> tags);
 
-#### 接口返回
+#### Interface Return
 
-有效的 tag 集合。
+Valid tag set.
 
 
 
-### 设置别名
+### Set Alias
 
-调用此 API 来设置别名。
+Call this API to set alias.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is override logic, not incremental logic. That is, new call will override previous settings.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void setAlias(Context context, int sequence, String alias);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
 
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性，推荐每次都用不同的数字序号。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation, recommended to use different number sequence each time.
 
 - alias
 
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - Each call sets valid alias, overriding previous settings.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|.
+  - Limit: alias naming length limit is 40 bytes. (Length judgment needs to use UTF-8 encoding)
 
-#### 结果回调 
-详见 [onAliasOperatorResult](/jpush/client/Android/android_api#别名操作回调) 方法。
+
+#### Result Callback 
+See [onAliasOperatorResult](/jpush/client/Android/android_api#alias-operation-callback) method for details.
        
-#### 注意事项
+#### Precautions
 
-- init 后直接 set 操作有极大可能导致失败，可能会在回调里拿到 6022,6002 等，测试的时候可以做个 7、8 秒的延时，正式业务里一般配合用户注册使用，延时基本上够用
-- 当目标 alias 下已经有 10 个设备时，再去尝试绑定可能会报 6002,6022，可以尝试下后台调用我们的 [服务器删除接口](/jpush/server/push/rest_api_v3_device) 清除下全部绑定关系。
+- Set operation immediately after init has a high probability of failure, may get 6022,6002 etc. in callback. Can add 7-8 seconds delay for testing, in actual business usually used with user registration, delay is basically sufficient
+- When target alias already has 10 devices bound, trying to bind again may report 6002,6022, can try calling our [server delete interface](/jpush/server/push/rest_api_v3_device) from backend to clear all binding relationships.
 
-### 删除别名
+### Delete Alias
 
-调用此 API 来删除别名。
+Call this API to delete alias.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void deleteAlias(Context context,int sequence);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
-#### 结果回调 
-详见 [onAliasOperatorResult](/jpush/client/Android/android_api#别名操作回调) 方法。
+#### Result Callback 
+See [onAliasOperatorResult](/jpush/client/Android/android_api#alias-operation-callback) method for details.
 
-#### 注意事项
+#### Precautions
 
-- 此接口只能清除当前设备与目标 alias 的绑定关系，如果你想清除目标 alias 与所有设备的绑定关系，请调 [服务器删除接口](/jpush/server/push/rest_api_v3_device)。
+- This interface can only clear the binding relationship between current device and target alias. If you want to clear binding relationship between target alias and all devices, please call [server delete interface](/jpush/server/push/rest_api_v3_device).
 
-### 查询别名
+### Query Alias
 
-调用此 API 来查询别名。
+Call this API to query alias.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void getAlias(Context context,int sequence);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
-#### 结果回调 
-详见 [onAliasOperatorResult](/jpush/client/Android/android_api#别名操作回调) 方法。
+#### Result Callback 
+See [onAliasOperatorResult](/jpush/client/Android/android_api#alias-operation-callback) method for details.
 
-### 设置标签
+### Set Tags
 
-调用此 API 来设置标签。
+Call this API to set tags.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is override logic, not incremental logic. That is, new call will override previous settings.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void setTags(Context context, int sequence,Set<String> tags);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
 
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
 - tags
 
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-    - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Each call sets at least one tag, overriding previous settings, not adding.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|.
+  - Limit: Each tag naming length limit is 40 bytes, maximum support for setting 1000 tags, and single operation total length must not exceed 5000 bytes. (Length judgment needs to use UTF-8 encoding)
+    - Single device maximum supports setting 1000 tags. App global tag number has no limit.
 
-#### 结果回调 
-详见 [onTagOperatorResult](/jpush/client/Android/android_api#标签操作回调) 方法。
+#### Result Callback 
+See [onTagOperatorResult](/jpush/client/Android/android_api#tag-operation-callback) method for details.
 
-### 新增标签
+### Add Tags
 
-调用此 API 来新增标签。
+Call this API to add tags.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void addTags(Context context, int sequence,Set<String> tags);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
 
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
 - tags
 
-  - 每次调用至少新增一个 tag。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-    - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Each call adds at least one tag.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|.
+  - Limit: Each tag naming length limit is 40 bytes, maximum support for setting 1000 tags, and single operation total length must not exceed 5000 bytes. (Length judgment needs to use UTF-8 encoding)
+    - Single device maximum supports setting 1000 tags. App global tag number has no limit.
 
-#### 结果回调 
-详见 [onTagOperatorResult](/jpush/client/Android/android_api#标签操作回调) 方法。
+#### Result Callback 
+See [onTagOperatorResult](/jpush/client/Android/android_api#tag-operation-callback) method for details.
 
 
-### 删除标签
+### Delete Tags
 
-调用此 API 来删除指定标签。
+Call this API to delete specified tags.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void deleteTags(Context context, int sequence,Set<String> tags);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
 
-  - 用户自定义的操作序列号, 同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
 - tags
 
-  - 每次调用至少删除一个 tag。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符 @!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 5000 字节。（判断长度需采用 UTF-8 编码）
-    - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Each call deletes at least one tag.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters @!#$&\*+=.|.
+  - Limit: Each tag naming length limit is 40 bytes, maximum support for setting 1000 tags, and single operation total length must not exceed 5000 bytes. (Length judgment needs to use UTF-8 encoding)
+    - Single device maximum supports setting 1000 tags. App global tag number has no limit.
     
-#### 结果回调 
-详见 [onTagOperatorResult](/jpush/client/Android/android_api#标签操作回调) 方法。
+#### Result Callback 
+See [onTagOperatorResult](/jpush/client/Android/android_api#tag-operation-callback) method for details.
      
-### 清除所有标签
+### Clear All Tags
 
-调用此 API 来清除所有标签。
+Call this API to clear all tags.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void cleanTags(Context context, int sequence);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
   
-#### 结果回调 
-详见 [onTagOperatorResult](/jpush/client/Android/android_api#标签操作回调) 方法。
+#### Result Callback 
+See [onTagOperatorResult](/jpush/client/Android/android_api#tag-operation-callback) method for details.
 
-### 查询所有标签
+### Query All Tags
 
-调用此 API 来查询所有标签。
+Call this API to query all tags.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void getAllTags(Context context, int sequence);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
   
-#### 结果回调 
-详见 [onTagOperatorResult](/jpush/client/Android/android_api#标签操作回调) 方法。
+#### Result Callback 
+See [onTagOperatorResult](/jpush/client/Android/android_api#tag-operation-callback) method for details.
 
-### 查询指定标签的绑定状态
+### Query Specified Tag Binding Status
 
-调用此 API 来查询指定 tag 与当前用户绑定的状态。
+Call this API to query binding status of specified tag with current user.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.7
+Start supporting version: JPush Android SDK v3.0.7
 
-#### 接口定义
+#### Interface Definition
 
     public static void checkTagBindState(Context context,int sequence,String tag);
 
-#### 参数定义
+#### Parameter Definition
 
 - sequence
 
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 
 - tag
 
-  - 被查询的 tag
+  - Queried tag
 
-#### 结果回调 
-详见 [onCheckTagOperatorResult](/jpush/client/Android/android_api#查询标签绑定状态回调) 方法。
+#### Result Callback 
+See [onCheckTagOperatorResult](/jpush/client/Android/android_api#query-tag-binding-status-callback) method for details.
 
 
 
-## 别名与标签 API(旧)
+## Alias and Tag API (Old)
 
-1.5.0 ～ 3.0.6 版本提供的别名与标签接口都是覆盖的逻辑，从 3.0.7 版本开始不再维护（但仍会继续保留）。建议开发者使用 3.0.7 开始提供的新 tag、alias 接口。
+Alias and tag interfaces provided in versions 1.5.0 ~ 3.0.6 are all override logic, no longer maintained starting from version 3.0.7 (but will continue to be retained). It is recommended that developers use the new tag and alias interfaces provided starting from 3.0.7.
 
-### 设置别名与标签 (with Callback)
+### Set Alias and Tags (with Callback)
 
-调用此 API 来同时设置别名与标签。
+Call this API to set alias and tags simultaneously.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is override logic, not incremental logic. That is, new call will override previous settings.
 
-在之前调用过后，如果需要再次改变别名与标签，只需要重新调用此 API 即可。
+After previous call, if you need to change alias and tags again, just call this API again.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.5.0
+Start supporting version: JPush Android SDK v1.5.0
 
-#### 接口定义
+#### Interface Definition
 
     public static void setAliasAndTags(Context context,
                                        String alias,
                                        Set<String> tags,
                                        TagAliasCallback callback);
 
-#### 参数定义
+#### Parameter Definition
 
 - alias
 
-  - null 此次调用不设置此值。（注：不是指的字符串 "null" ）
-  - ""（空字符串）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.6 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - null This call does not set this value. (Note: Not referring to string "null")
+  - "" (empty string) means cancel previous settings.
+  - Each call sets valid alias, overriding previous settings.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.6 support) @!#$&\*+=.|.
+  - Limit: alias naming length limit is 40 bytes. (Length judgment needs to use UTF-8 encoding)
 
 - tags
 
-  - null 此次调用不设置此值。（注：不是指的字符串 "null" ）
-  - 空数组或列表表示取消之前的设置。
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.6 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 7000 字节。（判断长度需采用 UTF-8 编码）
+  - null This call does not set this value. (Note: Not referring to string "null")
+  - Empty array or list means cancel previous settings.
+  - Each call sets at least one tag, overriding previous settings, not adding.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.6 support) @!#$&\*+=.|.
+  - Limit: Each tag naming length limit is 40 bytes, maximum support for setting 1000 tags, and single operation total length must not exceed 7000 bytes. (Length judgment needs to use UTF-8 encoding)
 
 - callback
 
-  - 在 TagAliasCallback 的 gotResult 方法，返回对应的参数 alias、tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
+  - In gotResult method of TagAliasCallback, returns corresponding parameters alias, tags. And returns corresponding status code: 0 for success, refer to error code definition for other return codes.
 
-### 设置别名
+### Set Alias
 
-调用此 API 来设置别名。
+Call this API to set alias.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。也就是说一个设备只能有一个别名。
+Need to understand that this interface is override logic, not incremental logic. That is, new call will override previous settings. In other words, a device can only have one alias.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.5.0
+Start supporting version: JPush Android SDK v1.5.0
 
-#### 接口定义
+#### Interface Definition
 
     public static void setAlias(Context context, String alias, TagAliasCallback callback)
 
-参数定义
+Parameter Definition
 
 - alias
 
-  - ""（空字符串）表示取消之前的设置。
-  - 每次调用设置有效的别名，覆盖之前的设置。
-  - 有效的别名组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.6 支持）@!#$&\*+=.|。
-  - 限制：alias 命名长度限制为 40 字节。（判断长度需采用 UTF-8 编码）
+  - "" (empty string) means cancel previous settings.
+  - Each call sets valid alias, overriding previous settings.
+  - Valid alias composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.6 support) @!#$&\*+=.|.
+  - Limit: alias naming length limit is 40 bytes. (Length judgment needs to use UTF-8 encoding)
 
 - callback
 
-  - 在 TagAliasCallback 的 gotResult 方法，返回对应的参数 alias、tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
+  - In gotResult method of TagAliasCallback, returns corresponding parameters alias, tags. And returns corresponding status code: 0 for success, refer to error code definition for other return codes.
 
-### 设置标签
+### Set Tags
 
-调用此 API 来设置标签。
+Call this API to set tags.
 
-需要理解的是，这个接口是覆盖逻辑，而不是增量逻辑。即新的调用会覆盖之前的设置。
+Need to understand that this interface is override logic, not incremental logic. That is, new call will override previous settings.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p>使用建议</p>
+<p>Usage Recommendation</p>
  <br>
- <p>如果待设置的 alias / tags 是动态的，有可能在调用 setAliasAndTags 时因为 alias / tags 无效而整调用失败。</p>
+ <p>If alias / tags to be set are dynamic, there is a possibility that when calling setAliasAndTags, the entire call fails because alias / tags are invalid.</p>
  <br>
- <p>调用此方法只设置 tags，可以排除可能无效的 alias 对本次调用的影响。</p>
+ <p>Calling this method to only set tags can exclude the impact of potentially invalid alias on this call.</p>
 </div>
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.5.0
+Start supporting version: JPush Android SDK v1.5.0
 
-#### 接口定义
+#### Interface Definition
 
     public static void setTags(Context context, Set<String> tags, TagAliasCallback callback)
 
-#### 参数定义
+#### Parameter Definition
 
 - tags
 
-  - 空数组或列表表示取消之前的设置。
-  - 每次调用至少设置一个 tag，覆盖之前的设置，不是新增。
-  - 有效的标签组成：字母（区分大小写）、数字、下划线、汉字、特殊字符（2.1.6 支持）@!#$&\*+=.|。
-  - 限制：每个 tag 命名长度限制为 40 字节，最多支持设置 1000 个 tag，且单次操作总长度不得超过 7000 字节。（判断长度需采用 UTF-8 编码）
-    - 单个设备最多支持设置 1000 个 tag。App 全局 tag 数量无限制。
+  - Empty array or list means cancel previous settings.
+  - Each call sets at least one tag, overriding previous settings, not adding.
+  - Valid tag composition: letters (case sensitive), numbers, underscores, Chinese characters, special characters (2.1.6 support) @!#$&\*+=.|.
+  - Limit: Each tag naming length limit is 40 bytes, maximum support for setting 1000 tags, and single operation total length must not exceed 7000 bytes. (Length judgment needs to use UTF-8 encoding)
+    - Single device maximum supports setting 1000 tags. App global tag number has no limit.
 
 - callback
 
-  - 在 TagAliasCallback 的 gotResult 方法，返回对应的参数 alias, tags。并返回对应的状态码：0 为成功，其他返回码请参考错误码定义。
+  - In gotResult method of TagAliasCallback, returns corresponding parameters alias, tags. And returns corresponding status code: 0 for success, refer to error code definition for other return codes.
 
-### 设置别名与标签方法的回调类
+### Callback Class for Set Alias and Tags Method
 
 Class - TagAliasCallback
 
-设置别名与标签方法的回调类，可在 gotResult 方法上得到回调的结果。回调 responseCode = 0，则确认设置成功。
+Callback class for set alias and tags method, can get callback result in gotResult method. When callback responseCode = 0, confirm setting is successful.
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.5.0
+Start supporting version: JPush Android SDK v1.5.0
 
-#### 接口定义
+#### Interface Definition
 
     public void gotResult(int responseCode, String alias, Set<String> tags);
 
-#### 参数定义
+#### Parameter Definition
 
 - responseCode
-  - 0 表示调用成功。
-  - 其他返回码请参考错误码定义。
+  - 0 indicates successful call.
+  - Refer to error code definition for other return codes.
 - alias
-  - 原设置的别名
+  - Originally set alias
 - tags
-  - 原设置的标签
+  - Originally set tags
 
-### 错误码定义
+### Error Code Definition
 
-请跳转至 [错误码定义列表](/jpush/client/Android/android_code)
+Please jump to [Error Code Definition List](/jpush/client/Android/android_code)
 
-### 相关文档
+### Related Documents
 
-- [Android SDK 标签与别名 API](/jpush/client/Android/android_api#别名与标签-api)
-- [iOS SDK 标签与别名 API](/jpush/client/iOS/ios_api/#api-ios)
-
-
-
-## 获取 RegistrationID API
-
-### 支持的版本
-
-开始支持的版本：JPush Android SDK v1.6.0
-
-### 功能说明
-
-#### RegistrationID 定义
-
-集成了 JPush SDK 的应用程序在第一次成功注册到 JPush 服务器时，JPush 服务器会给客户端返回一个唯一的该设备的标识 - RegistrationID。JPush SDK 会以广播的形式发送 RegistrationID 到应用程序。
-
-应用程序可以把此 RegistrationID 保存以自己的应用服务器上，然后就可以根据 RegistrationID 来向设备推送消息或者通知。
-
-### 实现方法
-
-调用此 API 来取得应用程序对应的 RegistrationID。**只有当应用程序成功注册到 JPush 的服务器时才返回对应的值，否则返回空字符串。**
-
-注：v3.3.0 版本开始，可以在新的回调 (onRegister 方法) 里面监听到 RegistrationID。
-
-#### 支持的版本
-
-开始支持的版本：JPush Android SDK v1.6.0
-
-#### 接口定义
-
-    SDK 初次注册成功后，开发者通过在自定义的 Receiver 里监听 Action - cn.jpush.android.intent.REGISTRATION 来获取对应的 RegistrationID。
-    注册成功后，也可以通过函数 public static String getRegistrationID(Context context) 获取
-
-### 附加说明
-
-#### 通过 RegistrationID 进行点对点推送
-
-可以通过 RegistrationID 来推送消息和通知，参考文档 Push API v3，[设置 Audience](/jpush/server/push/rest_api_v3_push#推送目标) 为 RegistrationID 时即可根据 RegistrationID 推送。
-
-注：要使用此功能，客户端 App 一定要集成有 1.6.0 及以上版本的 JPush Android SDK。
-
-## 设置手机号码 API
+- [Android SDK Tag and Alias API](/jpush/client/Android/android_api#alias-and-tag-api)
+- [iOS SDK Tag and Alias API](/jpush/client/iOS/ios_api/#api-ios)
 
 
-### 支持的版本
 
-开始支持的版本：JPush Android SDK v3.1.1
+## Get RegistrationID API
 
-### 功能说明
+### Supported Versions
 
-调用此 API 设置手机号码，用于 [短信补充功能](/jpush/practice/push-SMS-intro)。该接口会控制调用频率，频率为 10s 之内最多 3 次。
+Start supporting version: JPush Android SDK v1.6.0
+
+### Feature Description
+
+#### RegistrationID Definition
+
+When an application integrated with JPush SDK successfully registers to JPush server for the first time, JPush server will return a unique identifier for that device - RegistrationID. JPush SDK will send RegistrationID to the application in broadcast form.
+
+The application can save this RegistrationID to its own application server, and then can push messages or notifications to devices based on RegistrationID.
+
+### Implementation Method
+
+Call this API to get the RegistrationID corresponding to the application. **Only returns corresponding value when application successfully registers to JPush server, otherwise returns empty string.**
+
+Note: Starting from v3.3.0 version, you can listen to RegistrationID in new callback (onRegister method).
+
+#### Supported Versions
+
+Start supporting version: JPush Android SDK v1.6.0
+
+#### Interface Definition
+
+    After SDK initial successful registration, developers can listen to Action - cn.jpush.android.intent.REGISTRATION in custom Receiver to get corresponding RegistrationID.
+    After successful registration, can also get through function public static String getRegistrationID(Context context)
+
+### Additional Notes
+
+#### Point-to-Point Push through RegistrationID
+
+Can push messages and notifications through RegistrationID, refer to document Push API v3, [Set Audience](/jpush/server/push/rest_api_v3_push#push-target) to RegistrationID can push based on RegistrationID.
+
+Note: To use this feature, client App must integrate JPush Android SDK version 1.6.0 or above.
+
+## Set Mobile Number API
+
+
+### Supported Versions
+
+Start supporting version: JPush Android SDK v3.1.1
+
+### Feature Description
+
+Call this API to set mobile number, used for [SMS supplement function](/jpush/practice/push-SMS-intro). This interface will control call frequency, frequency is maximum 3 times within 10s.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p>注：短信补充仅支持国内业务，号码格式为 11 位数字，有无 +86 前缀皆可。</p>
+<p>Note: SMS supplement only supports domestic business, number format is 11 digits, with or without +86 prefix.</p>
 </div>
 
-### 实现方法
-#### 接口定义
+### Implementation Method
+#### Interface Definition
 
     public static void setMobileNumber(Context context,int sequence, String mobileNumber);
 
-#### 参数定义
+#### Parameter Definition
 
 - context
-  - 应用的 ApplicationContext。
+  - Application's ApplicationContext.
 - sequence
-  - 用户自定义的操作序列号，同操作结果一起返回，用来标识一次操作的唯一性。
+  - User-defined operation sequence number, returned together with operation result, used to identify uniqueness of one operation.
 - mobileNumber
-  - 手机号码。如果传 null 或空串则为解除号码绑定操作。
-  - 限制：只能以 “+” 或者 数字开头；后面的内容只能包含 “-” 和数字。
+  - Mobile number. If pass null or empty string, it means unbinding number operation.
+  - Limit: Can only start with "+" or digits; following content can only contain "-" and digits.
 
-### 回调说明
+### Callback Description
 
-接口回调触发 cn.jpush.android.service.JPushMessageReceiver，详细的回调方法请参考 [新的消息回调方式说明](/jpush/client/Android/android_api#设置手机号码回调)。
+Interface callback triggers cn.jpush.android.service.JPushMessageReceiver, for detailed callback methods please refer to [New Message Callback Method Description](/jpush/client/Android/android_api#set-mobile-number-callback).
 
 
 
-## 厂商通道 Token 回调说明
+## Vendor Channel Token Callback Description
 
-在国内 Android 生态中，推送通道都是由终端与云端之间的长链接来维持，严重依赖于应用进程的存活状态。如今一些手机厂家会在自家 rom 中做系统级别的推送通道，再由系统分发给各个 app，以此提高在自家 rom 上的推送送达率。各个 rom 均提供了不同的回调 token 的接口，JPush SDK 提供了统一的回调接口。
+In domestic Android ecology, push channels are maintained by long connections between terminal and cloud, heavily dependent on app process survival status. Now some phone manufacturers will make system-level push channels in their own rom, then distributed by system to each app, to improve push delivery rate on their own rom. Each rom provides different token callback interfaces, JPush SDK provides unified callback interface.
 
-### 示例代码
+### Example Code
 
     @Override
     public void onCommandResult(Context context, CmdMessage cmdMessage) {
-        // 注册失败 + 三方厂商注册回调
+        // Registration failure + third-party vendor registration callback
         Log.e(TAG,"[onCommandResult]"+cmdMessage);
-        //cmd 为 10000 时说明为厂商 token 回调
+        //When cmd is 10000, it means vendor token callback
         if(cmdMessage!=null&&cmdMessage.cmd==10000&&cmdMessage.extra!=null){String token = cmdMessage.extra.getString("token");
             int platform = cmdMessage.extra.getInt("platform");
             String deviceName = "unkown";
             switch (platform){
                 case 1:
-                    deviceName = "小米";
+                    deviceName = "Xiaomi";
                     break;
                 case 2:
-                    deviceName = "华为";
+                    deviceName = "Huawei";
                     break;
                 case 3:
-                    deviceName = "魅族";
+                    deviceName = "Meizu";
                     break;
                 case 4:
                     deviceName = "OPPO";
@@ -1870,7 +1872,7 @@ Class - TagAliasCallback
                     deviceName = "ASUS";
                     break;
                 case 7:
-                    deviceName = "荣耀";
+                    deviceName = "Honor";
                     break;                    
                 case 8:
                     deviceName = "FCM";
@@ -1879,79 +1881,79 @@ Class - TagAliasCallback
                     deviceName = "NIO";
                     break;
             }
-        Log.e(TAG,"获取到"+deviceName+"的 token:"+token);
+        Log.e(TAG,"Got "+deviceName+" token:"+token);
     	}
     }
 
-### 回调时机
+### Callback Timing
 
-在 sdk 绑定 token 成功时回调, 当 sdk 版本存在变更时会再次触发回调。
+Callback when sdk successfully binds token, will trigger callback again when sdk version has changes.
 
-存在回调时 token 为 null 的情况: 1. 当集成存在问题会回调 null。 2. 因为厂商服务等问题获取不到厂商 token 时。
+Cases where token is null in callback: 1. When integration has problems, will callback null. 2. When vendor token cannot be obtained due to vendor service issues.
 
 
-## 配置下载渠道 API
+## Configure Download Channel API
 
-### 功能说明
+### Feature Description
 
-动态配置 channel（程序包下载渠道），优先级比 AndroidManifest 里配置的高
+Dynamically configure channel (program package download channel), higher priority than configured in AndroidManifest
 
-- channel 指明应用程序包的下载渠道，为方便分渠道统计，具体值由你自行定义，如华为应用市场、小米应用商店等。
-- JPush Android SDK v3.1.5 以上版本支持。
+- channel specifies download channel of application program package, for convenient channel statistics, specific value is defined by yourself, such as Huawei App Market, Xiaomi App Store, etc.
+- JPush Android SDK v3.1.5 and above versions support.
 
-### 接口定义
+### Interface Definition
 
     public static void setChannel(Context context, String channel);
 
-### 参数说明
+### Parameter Description
 
-- context 应用的 ApplicationContext
-- channel 希望配置的 channel（程序包下载渠道），传 null 表示依然使用 AndroidManifest 里配置的 channel
+- context Application's ApplicationContext
+- channel Desired configured channel (program package download channel), pass null means still use channel configured in AndroidManifest
 
-### 代码示例
+### Code Example
 
-    JPushInterface.setChannel(this, "华为应用市场");
+    JPushInterface.setChannel(this, "Huawei App Market");
 
 
 
-## 应用内消息页面获取和切换
+## In-App Message Page Get and Switch
 
-### 页面生命周期监听
-   应用内消息展示需要依赖页面，因此需要监听页面的生命周期
+### Page Lifecycle Monitoring
+   In-app message display depends on page, so need to monitor page lifecycle
 
-#### Activity方式
-   极光SDK内部会对Activity的生命周期监听，进行动态控制处理，开发者无需特殊处理
+#### Activity Method
+   JiGuang SDK will internally monitor Activity lifecycle and perform dynamic control processing, developers do not need special handling
 
-#### Fragment方式
-   Fragment需要开发者主动调用接口类JPushInterface 以下两个接口进行动态控制
+#### Fragment Method
+   Fragment requires developers to actively call JPushInterface class following two interfaces for dynamic control
    
     
     /**
-    * 进入Fragment页面，调用该接口
+    * Enter Fragment page, call this interface
     * @param context ApplicationContext
-    * @param fragmentName Fragment页面完整类名（this.getClass().getCanonicalName()）
+    * @param fragmentName Fragment page full class name (this.getClass().getCanonicalName())
     */
     public static void onFragmentResume(Context context, String fragmentName)
      
      
     /**
-    * 退出Fragment页面，调用该接口
+    * Exit Fragment page, call this interface
     * @param context
-    * @param fragmentName Fragment页面完整类名（this.getClass().getCanonicalName()）
+    * @param fragmentName Fragment page full class name (this.getClass().getCanonicalName())
     */
     public static void onFragmentPause(Context context, String fragmentName)
-**使用说明：** 因为 Android 添加 Fragment 方式共有四种，而每种不同的添加方式，需要对Fragment的处理方式也有不一样。下面就针对 Fragment 的四种方式，指定在指定 Fragment 展示 in app 控制方式，分别进行说明。
+**Usage Instructions:** Because Android has four ways to add Fragment, and each different addition method requires different handling of Fragment. Below are instructions for specifying in-app display control methods in specified Fragment for Fragment's four methods.
 
-| fragment使用方式               | 是否可以监听到Fragment生命周期                                                    | 极光动态指定展示页面接口调用方式                                |
+| Fragment usage method               | Can monitor Fragment lifecycle                                                    | JiGuang dynamic specified display page interface call method                                |
 | :----------------------------- | ---------------------------------------------------- | ---------------------------------------- |
-| 方式一：add/show/hide   | 无法监听生命周期                                | Fragment 内的 onFragmentResume 与 onHiddenChaned 回调调用 
-| 方式二：ViewPager   | 无法监听生命周期                                | Fragment 内的 setUserVisibleHint 回调调用 |
-| 方式三：replace    | 可以监听生命周期                                | Fragment 内的生命周期回调 onResume与onPause 调用 |
-| 方式四：attach/detach   | 可以监听生命周期                                | Fragment 内的生命周期回调 onResume 与 onPause 调用 |
+| Method 1: add/show/hide   | Cannot monitor lifecycle                                | Call onFragmentResume and onHiddenChaned callback in Fragment 
+| Method 2: ViewPager   | Cannot monitor lifecycle                                | Call setUserVisibleHint callback in Fragment |
+| Method 3: replace    | Can monitor lifecycle                                | Call lifecycle callbacks onResume and onPause in Fragment |
+| Method 4: attach/detach   | Can monitor lifecycle                                | Call lifecycle callbacks onResume and onPause in Fragment |
 
-- add/show/hide方式
+- add/show/hide method
 
-      1）在 Fragment的onCreateView 回调函数中调用动态控制接口，并要求传入参数。
+      1) Call dynamic control interface in Fragment's onCreateView callback function, and pass required parameters.
   
       @Override
       public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
@@ -1960,12 +1962,12 @@ Class - TagAliasCallback
           return inflater.inflate(R.layout.black_fragment, container, false);
       }  
 
-      2）在 Fragment 的 onHiddenChaned 回调接口中，调用动态控制接口，并按要求传入参数。
+      2) Call dynamic control interface in Fragment's onHiddenChaned callback interface, and pass required parameters.
    
       @Override
       public void onHiddenChanged(boolean hidden) {
           String classname = this.getClass().getCanonicalName();
-          if(!hidden){//context传application context
+          if(!hidden){//context pass application context
               JPushInterface.onFragmentResumed(MyApplication.gContext, classname);
           }else{//hide
               JPushInterface.onFragmentPaused(MyApplication.gContext, classname);  
@@ -1974,15 +1976,15 @@ Class - TagAliasCallback
           super.onHiddenChanged(hidden);
       }  
 
-- ViewPager方式 
+- ViewPager method 
 
-      1）在 Fragment 的 setUserVisibleHint 回调接口中，调用动态控制接口，并按要求传入参数。
+      1) Call dynamic control interface in Fragment's setUserVisibleHint callback interface, and pass required parameters.
 
       @Override
       public void setUserVisibleHint(boolean isVisibleToUser) {
           String classname = this.getClass().getCanonicalName();
           if(isVisibleToUser){
-              //传application context
+              //pass application context
               JPushInterface.onFragmentResumed(MyApplication.gContext, classname);
           }else{//hide
               JPushInterface.onFragmentPause(MyApplication.gContext, classname);  
@@ -1991,12 +1993,12 @@ Class - TagAliasCallback
           super.setUserVisibleHint(isVisibleToUser);
       }    
 
-- replace 方式或 attach/detach 方式
+- replace method or attach/detach method
 
-      在添加Fragment内的生命周期回调接口中，调用动态页面配置接口。
+      Call dynamic page configuration interface in Fragment lifecycle callback interface.
 
       @Override
-      public void onResume() {//传application context
+      public void onResume() {//pass application context
           String classname = this.getClass().getCanonicalName();
           JPushInterface.onFragmentResumed(MyApplication.gContext, classname);
           super.onResume();
@@ -2009,120 +2011,121 @@ Class - TagAliasCallback
           super.onPause();
       }
 
-### 上报通知打开事件
+### Report Notification Open Event
 
-#### 开始版本
+#### Start Version
 
 - JPush Android SDK v1.6.1
 
-#### 功能说明
+#### Feature Description
 
-- 用于上报用户的通知栏被打开，或者用于上报用户自定义消息被展示等客户端需要统计的事件。
+- Used to report that user's notification bar has been opened, or to report events that client needs to statistically track such as user custom message display.
 
-#### 接口定义
+#### Interface Definition
 
     public static void reportNotificationOpened(Context context, String msgId)
 
-参数说明
+Parameter Description
 
-- context：应用的 ApplicationContext
-- msgId：推送每一条消息和通知对应的唯一 ID。（ msgId 来源于发送消息和通知的 Extra 字段 JPushInterface.EXTRA_MSG_ID，参考 接收推送消息 Receiver ）
+- context: Application's ApplicationContext
+- msgId: Unique ID corresponding to each push message and notification. (msgId comes from Extra field JPushInterface.EXTRA_MSG_ID for sending messages and notifications, refer to Receive Push Message Receiver)
 
-#### 代码示例
+#### Code Example
 
-       JPushInterface.reportNotificationOpened(context,bundle.getString(JPushInterface.EXTRA_MSG_ID));
+       JPushInterface.reportNotificationOpened(context,bundle.getString(JPushInterface.EXTRA_MSG_ID));
 
-## 扩展业务相关设置
+## Extended Business Related Settings
 
-### 可选个人信息设置
+### Optional Personal Information Settings
 
-调用此 API 来配置可选个人信息采集
+Call this API to configure optional personal information collection
 
-#### 支持的版本
+#### Supported Versions
 
-建议使用版本：JPush Android SDK v5.3.1，需要配合JCore Android SDK v4.6.0及以上版本
+Recommended version: JPush Android SDK v5.3.1, needs to work with JCore Android SDK v4.6.0 and above versions
 
-#### 接口定义
+#### Interface Definition
 
     JPushInterface.setCollectControl(Context context,JPushCollectControl control);
 
-#### 参数定义
+#### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - JPushCollectControl
 
-  - 采集控制项配置类
+  - Collection control item configuration class
 
 
 
-#### JPushCollectControl 控制类
+#### JPushCollectControl Control Class
 
 
-#### IMEI采集开关
+#### IMEI Collection Switch
 
     public Build imei(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置IMEI信息采集开关，默认为true，false-不允许采集
+Configure IMEI information collection switch, default is true, false-not allowed to collect
 
 
-#### IMSI采集开关
+#### IMSI Collection Switch
 
     public Build imsi(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置IMSI信息采集开关，默认为true，false-不允许采集
+Configure IMSI information collection switch, default is true, false-not allowed to collect
 
 
-#### MAC采集开关
+#### MAC Collection Switch
 
     public Build mac(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置MAC信息采集开关，默认为true，false-不允许采集
+Configure MAC information collection switch, default is true, false-not allowed to collect
 
 
-#### SSID采集开关
+#### SSID Collection Switch
 
     public Build ssid(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置SSID信息采集开关，默认为true，false-不允许采集
+Configure SSID information collection switch, default is true, false-not allowed to collect
 
-#### BSSID采集开关
+#### BSSID Collection Switch
 
     public Build bssid(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置BSSID信息采集开关，默认为true，false-不允许采集
+Configure BSSID information collection switch, default is true, false-not allowed to collect
 
-#### 基站信息采集开关
+#### Cell Tower Information Collection Switch
 
     public Build cell(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置基站信息采集开关，默认为true，false-不允许采集
+Configure cell tower information collection switch, default is true, false-not allowed to collect
 
-#### WIFI列表信息采集开关
+#### WIFI List Information Collection Switch
 
     public Build wifi(boolean enable)
         
-##### 方法说明
+##### Method Description
 
-配置WIFI列表信息采集开关，默认为true，false-不允许采集
+Configure WIFI list information collection switch, default is true, false-not allowed to collect
 
 
 ```
-完整示例：
+
+Complete example:
 public class MyApplication extends Application {
     @Override
     public void onCreate() {
@@ -2135,346 +2138,346 @@ public class MyApplication extends Application {
 
 ```
 
-### 扩展业务功能设置
+### Extended Business Function Settings
 
-调用此 API 来配置扩展业务功能
+Call this API to configure extended business functions
 
-#### 支持的版本
+#### Supported Versions
 
-建议使用版本：JPush Android SDK v5.3.0，需要配合JCore Android SDK v4.6.0及以上版本
+Recommended version: JPush Android SDK v5.3.0, needs to work with JCore Android SDK v4.6.0 and above versions
 
-#### 用户分群推送
+#### User Segmented Push
 
     JPushInterface.setSmartPushEnable(Context context,boolean isSmartPushEnable);
 
-##### 参数定义
+##### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - isSmartPushEnable
 
-  - 用户分群推送开关，默认为true，false-代表关闭
+  - User segmented push switch, default is true, false-means close
 
-#### 地理围栏推送
+#### Geofence Push
 
     JPushInterface.setGeofenceEnable(Context context,boolean isGeoPushEnable);
      
-##### 参数定义
+##### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - isGeoPushEnable
 
-  - 地理围栏推送开关，默认为true，false-代表关闭
-##### 注意
+  - Geofence push switch, default is true, false-means close
+##### Note
 
-JPushInterface.setLbsEnable(Context context,boolean isGeoPushEnable) 从5.4.0版本开始废弃
+JPushInterface.setLbsEnable(Context context,boolean isGeoPushEnable) deprecated starting from version 5.4.0
 
-#### 应用自启动
+#### Application Auto-Start
 
     JCollectionAuth.enableAutoWakeup(Context context,boolean isAutoWakeupEnable);
 
-##### 参数定义
+##### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - isAutoWakeupEnable
 
-  - 应用自启动开关，默认为true，false-代表关闭
+  - Application auto-start switch, default is true, false-means close
 
 
-#### 链路调节器
+#### Link Regulator
 
     JPushInterface.setLinkMergeEnable(Context context,boolean isLinkMergeEnable);
 
-##### 参数定义
+##### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - isLinkMergeEnable
 
-  - 链路调节器开关，默认为true，false-代表关闭
+  - Link regulator switch, default is true, false-means close
 
-#### 应用活跃时长统计
+#### Application Active Duration Statistics
 
     JCollectionAuth.enableAppTerminate(Context context,boolean enable);
 
-##### 参数定义
+##### Parameter Definition
 
 - context
 
-  - 应用上下文
+  - Application context
 
 - enable
 
-  - 应用活跃时长统计开关，默认为true，false-代表关闭
+  - Application active duration statistics switch, default is true, false-means close
 
 
-## 通知开关 API
+## Notification Switch API
 
-### 通知开启状态
+### Notification Enable Status
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.5.0
+Start supporting version: JPush Android SDK v3.5.0
 
-#### 功能说明
+#### Feature Description
 
-- 检查当前应用的通知开关是否开启
+- Check if current application's notification switch is enabled
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static int isNotificationEnabled(Context context)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- 返回结果：1 表示开启，0 表示关闭，-1 表示检测失败
+- context is Application's ApplicationContext
+- Return result: 1 means enabled, 0 means disabled, -1 means detection failed
 
-### 跳转至应用通知设置页
+### Jump to Application Notification Settings Page
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.5.0
+Start supporting version: JPush Android SDK v3.5.0
 
-#### 功能说明
+#### Feature Description
 
-- 跳转手机的应用通知设置页，可由用户操作开启通知开关
+- Jump to phone's application notification settings page, user can operate to enable notification switch
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void goToAppNotificationSettings(Context context)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
+- context is Application's ApplicationContext
 
-### 触发通知状态检查
+### Trigger Notification State Check
 
-#### 支持的版本
+#### Supported Versions
 
-开始支持的版本：JPush Android SDK v5.9.0
+Start supporting version: JPush Android SDK v5.9.0
 
-#### 功能说明
+#### Feature Description
 
-- 主动触发通知状态检查，用于检测当前应用的通知开关状态，如果有变化上报
+- Actively trigger notification state check, used to detect current application's notification switch status, report if changed
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void triggerNotificationStateCheck(Context context)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
+- context is Application's ApplicationContext
 
-#### 使用说明
+#### Usage Instructions
 
-- 此方法会主动检查当前应用的通知开关状态,如果有变化上报
+- This method will actively check current application's notification switch status, report if changed
 
-#### 代码示例
+#### Code Example
 
 ```java
-// 触发通知状态检查，如果有变化上报
+// Trigger notification state check, report if changed
 JPushInterface.triggerNotificationStateCheck(context);
 ```
 
-## 设置是否开启省电模式
+## Set Power Saving Mode
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.0.9
+Start supporting version: JPush Android SDK v3.0.9
 
-### 功能说明
+### Feature Description
 
-JPush SDK 开启和关闭省电模式，默认为关闭。
+JPush SDK enable and disable power saving mode, default is disabled.
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
     public static void setPowerSaveMode(Context context,boolean enable);
 
-#### 参数说明
+#### Parameter Description
 
-- context 当前应用的 Activity 的上下文
-- enable 是否需要开启或关闭，true 为开启，false 为关闭
+- context The context of current application's Activity
+- enable Whether need to enable or disable, true to enable, false to disable
 
-## 通知栏样式定制 API
+## Notification Bar Style Customization API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：最初
+Start supporting version: Initial
 
-### 功能说明
+### Feature Description
 
-大多数情况下，开发者不需要调用这里的定制通知栏 API 来自定义通知栏样式，只需要使用 SDK 默认的即可。
+In most cases, developers do not need to call these customization notification bar APIs to customize notification bar style, just use SDK default.
 
-如果您想：
+If you want to:
 
-- 改变 Notification 里的铃声、震动、显示与消失行为
-- 自定义通知栏显示样式
-- 不同的 Push 通知，Notification 样式不同
+- Change ringtone, vibration, display and dismiss behavior in Notification
+- Customize notification bar display style
+- Different Push notifications with different Notification styles
 
-则请使用本通知栏定制 API 提供的能力。
+Then please use the capabilities provided by this notification bar customization API.
 
-### 教程与代码示例
+### Tutorial and Code Example
 
-请参考文档：[自定义通知栏样式教程](android_senior/#_8)
+Please refer to document: [Custom Notification Bar Style Tutorial](android_senior/#_8)
 
-### 设置默认通知栏样式构建类
+### Set Default Notification Bar Style Builder Class
 
     public static void setDefaultPushNotificationBuilder(DefaultPushNotificationBuilder builder)
 
-当用户需要定制默认的通知栏样式时，则可调用此方法。
+When users need to customize default notification bar style, can call this method.
 
-极光 Push SDK 提供了 3 个用于定制通知栏样式的构建类：
+JiGuang Push SDK provides 3 builder classes for customizing notification bar style:
 
 - BasicPushNotificationBuilder
-  - Basic 用于定制 Android Notification 里的 defaults / flags / icon 等基础样式（行为）
+  - Basic is used to customize basic styles (behaviors) like defaults / flags / icon in Android Notification
 - CustomPushNotificationBuilder
-  - 继承 Basic 进一步让开发者定制 Notification Layout
+  - Inherits Basic to further let developers customize Notification Layout
 - MultiActionsNotificationBuilder
-  - 继承 DefaultPushNotificationBuilder 进一步让开发者定制 Notification Layout
+  - Inherits DefaultPushNotificationBuilder to further let developers customize Notification Layout
 
-如果不调用此方法定制，则极光 Push SDK 默认的通知栏样式是：Android 标准的通知栏提示。
+If this method is not called for customization, JiGuang Push SDK's default notification bar style is: Android standard notification bar prompt.
 
-### 设置某编号的通知栏样式构建类
+### Set Notification Bar Style Builder Class for Certain Number
 
     public static void setPushNotificationBuilder(Integer notificationBuilderId, BasicPushNotificationBuilder builder)
 
-当开发者需要为不同的通知，指定不同的通知栏样式（行为）时，则需要调用此方法设置多个通知栏构建类。
+When developers need to specify different notification bar styles (behaviors) for different notifications, need to call this method to set multiple notification bar builder classes.
 
-3.0.0 版本新增 MultiActionsNotificationBuilder，即带按钮的通知栏构建类，可通过该 api 设置。
+Version 3.0.0 adds MultiActionsNotificationBuilder, which is notification bar builder class with buttons, can be set through this api.
 
-设置时，开发者自己维护 notificationBuilderId 这个编号，下发通知时使用 [builder_id](/jpush/server/push/rest_api_v3_push#android)指定该编号，从而 Push SDK 会调用开发者应用程序里设置过的指定编号的通知栏构建类，来定制通知栏样式。
+When setting, developers maintain notificationBuilderId number themselves, use [builder_id](/jpush/server/push/rest_api_v3_push#android) to specify this number when sending notification, so Push SDK will call the notification bar builder class with specified number set in developer's application to customize notification bar style.
 
-## 设置保留最近通知条数 API
+## Set Keep Recent Notification Count API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.3.0
+Start supporting version: JPush Android SDK v1.3.0
 
-### 功能说明
+### Feature Description
 
-通过极光推送，推送了很多通知到客户端时，如果用户不去处理，就会有很多保留在那里。
+When pushing many notifications to client through JiGuang Push, if users don't handle them, there will be many retained there.
 
-从 JPush Android SDK v1.3.0 版本开始 SDK 增加此功能，限制保留的通知条数。默认为保留最近 5 条通知。
+Starting from JPush Android SDK v1.3.0 version, SDK adds this function to limit retained notification count. Default is to keep recent 5 notifications.
 
-开发者可通过调用此 API 来定义为不同的数量。
+Developers can call this API to define different count.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
- <p>仅对通知有效。所谓保留最近的，意思是，如果有新的通知到达，之前列表里最老的那条会被移除。</p>
+ <p>Only valid for notifications. By keeping recent ones, it means if there is a new notification arrival, the oldest one in the previous list will be removed.</p>
  <br>
- <p>例如，设置为保留最近 5 条通知。假设已经有 5 条显示在通知栏，当第 6 条到达时，第 1 条将会被移除。</p>
+ <p>For example, set to keep recent 5 notifications. Suppose there are already 5 displayed in notification bar, when the 6th arrives, the 1st will be removed.</p>
 </div>
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
     public static void setLatestNotificationNumber(Context context, int maxNum)
 
-#### 参数说明
+#### Parameter Description
 
-- context 应用的 ApplicationContext
-- maxNum 最多显示的条数
+- context Application's ApplicationContext
+- maxNum Maximum number to display
 
-#### 调用说明
+#### Call Instructions
 
-本接口可以在 JPushInterface.init 之后任何地方调用。可以调用多次。SDK 使用最后调用的数值。
+This interface can be called anywhere after JPushInterface.init. Can be called multiple times. SDK uses the value from last call.
 
-#### 代码示例
+#### Code Example
 
 ```
 JPushInterface.setLatestNotificationNumber(context, 3);
 ```
 
-## CrashLog 收集并上报
+## CrashLog Collection and Report
 
-### 支持的版本
+### Supported Versions
 
-- JPush Android SDK v2.1.8 及以后版本，默认为开启状态，并增加 stopCrashHandler 接口。
+- JPush Android SDK v2.1.8 and later versions, default is enabled, and adds stopCrashHandler interface.
 
-### 功能说明
+### Feature Description
 
-SDK 通过 Thread.UncaughtExceptionHandler 捕获程序崩溃日志，并在程序奔溃时实时上报如果实时上报失败则会在程序下次启动时发送到服务器。如需要程序崩溃日志功能可调用此方法。
+SDK captures program crash logs through Thread.UncaughtExceptionHandler and reports in real-time when program crashes. If real-time report fails, it will send to server next time program starts. Can call this method if program crash log function is needed.
 
-### 关闭 CrashLog 上报
+### Close CrashLog Report
 
-#### 接口定义
+#### Interface Definition
 
     public static void stopCrashHandler(Context context)
 
-#### 参数说明
+#### Parameter Description
 
-- Context 应用的 Applicationcontext
+- Context Application's Applicationcontext
 
-### 开启 CrashLog 上报
+### Enable CrashLog Report
 
-#### 接口定义
+#### Interface Definition
 
     public static void initCrashHandler(Context context);
 
-#### 参数说明
+#### Parameter Description
 
-- Context 应用的 Applicationcontext
+- Context Application's Applicationcontext
 
-## 获取推送连接状态
+## Get Push Connection State
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.6.3
+Start supporting version: JPush Android SDK v1.6.3
 
-### 功能说明
+### Feature Description
 
-开发者可以使用此功能获取当前 Push 服务的连接状态
+Developers can use this function to get current Push service connection status
 
-当连接状态发生变化时（连接，断开），会发出一个广播，开发者可以在自定义的 Receiver 监听 cn.jpush.android.intent.CONNECTION 获取变化的状态，也可通过 API 主动获取。
+When connection status changes (connected, disconnected), will send out a broadcast, developers can listen to cn.jpush.android.intent.CONNECTION in custom Receiver to get changed status, can also actively get through API.
 
-### 实现方法
+### Implementation Method
 
-#### 功能说明
+#### Feature Description
 
-获取当前连接状态
+Get current connection state
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static boolean getConnectionState(Context context);
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 应用的 ApplicationContext
+- context Application's ApplicationContext
 
 #### ACTION cn.jpush.android.intent.CONNECTION
 
- #### intent 参数
+ #### intent Parameters
 
 JPushInterface.EXTRA_CONNECTION_CHANGE
-Push 连接状态变化广播传过来的值
+Value passed by Push connection status change broadcast
 
 ```
 boolean connected = bundle.getBooleanExtra(JPushInterface.EXTRA_CONNECTION_CHANGE, false);
 ```
 
- #### 示例代码
+ #### Example Code
 
-在 JPush Demo 的 MyReceiver onReceive 方法添加下面代码：
+Add following code in JPush Demo's MyReceiver onReceive method:
 
 ```
 else if(JPushInterface.ACTION_CONNECTION_CHANGE.equals(intent.getAction())) {boolean connected = intent.getBooleanExtra(JPushInterface.EXTRA_CONNECTION_CHANGE, false);
@@ -2482,111 +2485,111 @@ else if(JPushInterface.ACTION_CONNECTION_CHANGE.equals(intent.getAction())) {boo
         }
 ```
 
-## 本地通知 API
+## Local Notification API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.6.4
+Start supporting version: JPush Android SDK v1.6.4
 
-### 功能说明
+### Feature Description
 
-通过极光推送的 SDK，开发者只需要简单调用几个接口，便可以在应用中定时发送本地通知
+Through JiGuang Push SDK, developers only need to simply call a few interfaces to send local notifications on schedule in application
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;">
-<p>本地通知 API 不依赖于网络，无网条件下依旧可以触发</p>
+<p>Local notification API does not depend on network, can still trigger under no network condition</p>
 <br>
-<p>本地通知与网络推送的通知是相互独立的，不受保留最近通知条数上限的限制</p>
+<p>Local notifications and network push notifications are independent of each other, not subject to the limit of keeping recent notification count</p>
 <br>
-<p>本地通知的定时时间是自发送时算起的，不受中间关机等操作的影响</p>
+<p>Local notification scheduled time is calculated from sending time, not affected by operations like shutdown in between</p>
 </div>
 
-### 添加一个本地通知
+### Add a Local Notification
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void addLocalNotification(Context context, JPushLocalNotification notification)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- notification 是本地通知对象；建议 notificationId 设置为正整数，为 0 或者负数时会导致本地通知无法清除。
-- 注意华为分类，需要priority和category配合，只需设置priority，sdk会把priority与importance转换上，对应关系如下：
-  - PRIORITY_MIN = -2 对应 IMPORTANCE_MIN = 1;
-  - PRIORITY_LOW = -1; 对应 IMPORTANCE_LOW = 2;
-  - PRIORITY_DEFAULT = 0; 对应 IMPORTANCE_DEFAULT = 3;
-  - PRIORITY_HIGH = 1; 对应 IMPORTANCE_HIGH = 4;
-  - PRIORITY_MAX = 2; 对应 IMPORTANCE_MAX = 5;
+- context is Application's ApplicationContext
+- notification is local notification object; recommend setting notificationId as positive integer, setting to 0 or negative number will cause local notification unable to clear.
+- Note Huawei classification needs priority and category cooperation, only need to set priority, sdk will convert priority to importance, corresponding relationship as follows:
+  - PRIORITY_MIN = -2 corresponds to IMPORTANCE_MIN = 1;
+  - PRIORITY_LOW = -1; corresponds to IMPORTANCE_LOW = 2;
+  - PRIORITY_DEFAULT = 0; corresponds to IMPORTANCE_DEFAULT = 3;
+  - PRIORITY_HIGH = 1; corresponds to IMPORTANCE_HIGH = 4;
+  - PRIORITY_MAX = 2; corresponds to IMPORTANCE_MAX = 5;
 
-#### 调用说明
+#### Call Instructions
 
-本接口可以在 JPushInterface.init 之后任何地方调用
+This interface can be called anywhere after JPushInterface.init
 
-### 移除指定的本地通知
+### Remove Specified Local Notification
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void removeLocalNotification(Context context, long notificationId)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- notificationId 是要移除的本地通知的 ID，注意 notificationId 为 0 或者负数的通知无法移除
+- context is Application's ApplicationContext
+- notificationId is ID of local notification to remove, note notifications with notificationId 0 or negative numbers cannot be removed
 
-#### 调用说明
+#### Call Instructions
 
-本接口可以在 JPushInterface.init 之后任何地方调用
+This interface can be called anywhere after JPushInterface.init
 
-### 移除所有的本地通知
-> 注意 notificationId 为 0 或者负数时通知无法移除.
+### Remove All Local Notifications
+> Note notifications with notificationId 0 or negative numbers cannot be removed.
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void clearLocalNotifications(Context context)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
+- context is Application's ApplicationContext
 
-#### 调用说明
+#### Call Instructions
 
-本接口可以在 JPushInterface.init 之后任何地方调用
+This interface can be called anywhere after JPushInterface.init
 
-### 本地通知相关设置
+### Local Notification Related Settings
 
 ```
-// 设置本地通知类别，5.2.0 版本开始支持
+// Set local notification category, supported starting from version 5.2.0
 public void setCategory(String category)
 
-// 设置本地通知优先级
+// Set local notification priority
 public void setPriority(int priority)
 
-// 设置本地通知样式，5.2.0 版本开始支持
+// Set local notification style, supported starting from version 5.2.0
 
 public void setBuilderId(long)
 
-// 设置本地通知的 title
+// Set local notification title
 
 public void setTitle(String paramString)
 
-// 设置本地通知的 content
+// Set local notification content
 
 public void setContent(String paramString)
 
-// 设置额外的数据信息 extras 为 json 字符串
+// Set additional data information extras as json string
 
 public void setExtras(String extras)
 
-// 设置本地通知的 ID
+// Set local notification ID
 
 public void setNotificationId(long notificationId)
 
-// 设置本地通知触发时间
+// Set local notification trigger time
 
 public void setBroadcastTime(long broadCastTime)
 
@@ -2595,7 +2598,7 @@ public void setBroadcastTime(Date date)
 public void setBroadcastTime(int year, int month, int day, int hour, int minute, int second)
 ```
 
-### 示例代码
+### Example Code
 
 ```
 JPushLocalNotification ln = new JPushLocalNotification();
@@ -2605,16 +2608,16 @@ ln.setTitle("ln");
 ln.setNotificationId(11111111) ;
 ln.setBroadcastTime(System.currentTimeMillis() + 1000 * 60 * 10);
 
-//分类处理 5.2.0 版本开始支持
+//Classification handling supported starting from version 5.2.0
 ln.setCategory(Notification.CATEGORY_ALARM);
 ln.setPriority(Notification.PRIORITY_DEFAULT);
-//PRIORITY与IMPORTANCE 相互转换关系
-//PRIORITY_MIN = -2 对应 IMPORTANCE_MIN = 1;
-//PRIORITY_LOW = -1; 对应 IMPORTANCE_LOW = 2;
-//PRIORITY_DEFAULT = 0; 对应 IMPORTANCE_DEFAULT = 3;
-//PRIORITY_HIGH = 1; 对应 IMPORTANCE_HIGH = 4;
-// PRIORITY_MAX = 2; 对应 IMPORTANCE_MAX = 5;
-//分类处理
+//PRIORITY and IMPORTANCE conversion relationship
+//PRIORITY_MIN = -2 corresponds to IMPORTANCE_MIN = 1;
+//PRIORITY_LOW = -1; corresponds to IMPORTANCE_LOW = 2;
+//PRIORITY_DEFAULT = 0; corresponds to IMPORTANCE_DEFAULT = 3;
+//PRIORITY_HIGH = 1; corresponds to IMPORTANCE_HIGH = 4;
+// PRIORITY_MAX = 2; corresponds to IMPORTANCE_MAX = 5;
+//Classification handling
 
 Map<String , Object> map = new HashMap<String, Object>() ;
 map.put("name", "jpush") ;
@@ -2625,168 +2628,168 @@ JPushInterface.addLocalNotification(getApplicationContext(), ln);
 ```
 
 
-## 地理围栏 API
+## Geofence API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.1.8
+Start supporting version: JPush Android SDK v3.1.8
 
-### 功能说明
+### Feature Description
 
-JPush SDK 提供地理围栏功能，当设备进入或离开相应的地理区域才触发通知或自定义消息。开发者可以通过此功能对 SDK 提供的地理围栏功能进行设置。
+JPush SDK provides geofence function, trigger notification or custom message only when device enters or leaves corresponding geographic area. Developers can use this function to set geofence function provided by SDK.
 
-### 设置地理围栏监控周期
+### Set Geofence Monitoring Period
 
-#### 功能说明
+#### Feature Description
 
-设置地理围栏监控周期，最小 3 分钟，最大 1 天。默认为 15 分钟，当距离地理围栏边界小于 1000 米周期自动调整为 3 分钟。设置成功后一直使用设置周期，不会进行调整。
+Set geofence monitoring period, minimum 3 minutes, maximum 1 day. Default is 15 minutes, when distance to geofence boundary is less than 1000 meters, period automatically adjusts to 3 minutes. After successful setting, always use set period, will not adjust.
 
-#### 接口定义
+#### Interface Definition
 
 ```
  public static void setGeofenceInterval(Context context, long interval)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- interval 监控周期，单位是毫秒。
+- context is Application's ApplicationContext
+- interval Monitoring period, unit is milliseconds.
 
-### 设置允许保存的最大地理围栏个数
+### Set Maximum Number of Geofences Allowed to Save
 
-#### 功能说明
+#### Feature Description
 
-设置最多允许保存的地理围栏数量，超过最大限制后，如果继续创建先删除最早创建的地理围栏。默认数量为 10 个，允许设置最小 1 个，最大 100 个。
+Set maximum number of geofences allowed to save, if exceeding maximum limit and continuing to create, will delete earliest created geofence. Default number is 10, allow setting minimum 1, maximum 100.
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void setMaxGeofenceNumber(Context context, int maxNumber)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- maxNumber 最多允许保存的地理围栏个数
+- context is Application's ApplicationContext
+- maxNumber Maximum number of geofences allowed to save
 
-### 删除地理围栏
+### Delete Geofence
 
-#### 功能说明
+#### Feature Description
 
-删除指定 id 的地理围栏
+Delete geofence with specified id
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void deleteGeofence(Context context, String geofenceid)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- geofenceid 地理围栏的 id
+- context is Application's ApplicationContext
+- geofenceid Geofence id
 
-## 角标 API
+## Badge API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v3.3.6
+Start supporting version: JPush Android SDK v3.3.6
 
-### 设置角标数字
+### Set Badge Number
 
-#### 功能说明
+#### Feature Description
 
-- 设置角标数字(目前仅支持华为手机)
-- 如果需要调用这个接口，还需要在 AndroidManifest.xml 里配置华为指定的权限
+- Set badge number (currently only supports Huawei phones)
+- If need to call this interface, also need to configure Huawei specified permissions in AndroidManifest.xml
 
   ```
     <uses-permission
         android:name="com.huawei.android.launcher.permission.CHANGE_BADGE"/>
   ```
 
-#### 接口定义
+#### Interface Definition
 
 ```
 public static void setBadgeNumber(Context context, int num)
 ```
 
-#### 参数说明
+#### Parameter Description
 
-- context 是应用的 ApplicationContext
-- num 新的角标数字，传入负数将会修正为 0
+- context is Application's ApplicationContext
+- num New badge number, passing negative number will be corrected to 0
 
 
-## 清除通知 API
+## Clear Notification API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.3.5
+Start supporting version: JPush Android SDK v1.3.5
 
-### 功能说明
+### Feature Description
 
-推送通知到客户端时，由 JPush SDK 展现通知到通知栏上。
+When pushing notifications to client, displayed to notification bar by JPush SDK.
 
-此 API 提供清除通知的功能，包括：清除所有 JPush 展现的通知（不包括非 JPush SDK 展现的）；清除指定某个通知。
+This API provides function to clear notifications, including: clear all notifications displayed by JPush (not including non-JPush SDK displayed); clear specific notification.
 
-### 清除所有通知
+### Clear All Notifications
 
- #### 接口定义
+ #### Interface Definition
 
     public static void clearAllNotifications(Context context);
 
- #### 参数说明
+ #### Parameter Description
 
-- Context context： 应用的 ApplicationContext
+- Context context: Application's ApplicationContext
 
-### 清除通知
+### Clear Notification
 
- #### 接口定义
+ #### Interface Definition
 
     public static void clearNotificationById(Context context, int notificationId);
 
- #### 参数说明
+ #### Parameter Description
 
-    + Context context：应用的 ApplicationContext
-    + int notificationId：通知 ID
-
-```
-此 notificationId 来源于 intent 参数 JPushInterface.EXTRA_NOTIFICATION_ID，可参考文档：接收推送消息 Receiver
-```
-
-## 设置允许推送时间 API
-
-### 支持的版本
-
-开始的版本：最初
-
-### 功能说明
-
-默认情况下用户在任何时间都允许推送。即任何时候有推送下来，客户端都会收到，并展示。
-
-开发者可以调用此 API 来设置允许推送的时间。
-
-如果不在该时间段内收到消息，SDK 的处理是：**推送到的通知会被扔掉。**
+    + Context context: Application's ApplicationContext
+    + int notificationId: Notification ID
 
 ```
- 这是一个纯粹客户端的实现，所以与客户端时间是否准确、时区等这些，都没有关系。
- 而且该接口仅对通知有效，自定义消息不受影响。
+This notificationId comes from intent parameter JPushInterface.EXTRA_NOTIFICATION_ID, can refer to document: Receive Push Message Receiver
 ```
 
-### 实现方法
+## Set Allowed Push Time API
 
- #### 接口定义
+### Supported Versions
+
+Start version: Initial
+
+### Feature Description
+
+By default users allow push at any time. That is, whenever there is push down, client will receive and display.
+
+Developers can call this API to set allowed push time.
+
+If receiving message not within this time period, SDK handling is: **Pushed notification will be discarded.**
+
+```
+ This is a purely client-side implementation, so has nothing to do with whether client time is accurate, time zone, etc.
+ And this interface is only valid for notifications, custom messages are not affected.
+```
+
+### Implementation Method
+
+ #### Interface Definition
 
     public static void setPushTime(Context context, Set<Integer> weekDays, int startHour, int endHour)
 
- #### 参数说明
+ #### Parameter Description
 
-- Context context 应用的 ApplicationContext
-- Set<Integer> days 0 表示星期天，1 表示星期一，以此类推。 （ 7 天制，Set 集合里面的 int 范围为 0 到 6 ）
-  - set 的值为 null，则任何时间都可以收到通知，set 的 size 为 0，则表示任何时间都收不到通知。
-- int startHour 允许推送的开始时间 （ 24 小时制：startHour 的范围为 0 到 23 ）
-- int endHour 允许推送的结束时间 （ 24 小时制：endHour 的范围为 0 到 23 ）
+- Context context Application's ApplicationContext
+- Set<Integer> days 0 means Sunday, 1 means Monday, and so on. (7-day system, int range in Set collection is 0 to 6)
+  - If set value is null, can receive notifications at any time. If set size is 0, means cannot receive notifications at any time.
+- int startHour Allowed push start time (24-hour system: startHour range is 0 to 23)
+- int endHour Allowed push end time (24-hour system: endHour range is 0 to 23)
 
- #### 代码示例
+ #### Code Example
 
     Set<Integer> days = new HashSet<Integer>();
     days.add(1);
@@ -2796,37 +2799,37 @@ public static void setBadgeNumber(Context context, int num)
     days.add(5);
     JPushInterface.setPushTime(getApplicationContext(), days, 10, 23);
 
-此代码表示周一到周五、上午 10 点到晚上 23 点，都可以推送。
+This code means Monday to Friday, 10 AM to 11 PM, can push.
 
-## 设置通知静默时间 API
+## Set Notification Silent Time API
 
-### 支持的版本
+### Supported Versions
 
-开始支持的版本：JPush Android SDK v1.4.0
+Start supporting version: JPush Android SDK v1.4.0
 
-### 功能说明
+### Feature Description
 
-默认情况下用户在收到推送通知时，客户端可能会有震动，响铃等提示。但用户在睡觉、开会等时间点希望为“免打扰”模式，也是静音时段的概念。
+By default when users receive push notification, client may have vibration, ringtone and other prompts. But users want "Do Not Disturb" mode during sleeping, meetings and other times, which is the concept of silent period.
 
-开发者可以调用此 API 来设置静音时段。如果在该时间段内收到消息，则：不会有铃声和震动。
+Developers can call this API to set silent period. If receiving message during this time period, then: no ringtone and vibration.
 
-### 实现方法
+### Implementation Method
 
-#### 接口定义
+#### Interface Definition
 
     public static void setSilenceTime(Context context, int startHour, int startMinute, int endHour, int endMinute)
 
-#### 参数说明
+#### Parameter Description
 
-- Context context 应用的 ApplicationContext
-- int startHour 静音时段的开始时间 - 小时 （ 24 小时制，范围：0~23 ）
-- int startMinute 静音时段的开始时间 - 分钟（范围：0~59 ）
-- int endHour 静音时段的结束时间 - 小时 （ 24 小时制，范围：0~23 ）
-- int endMinute 静音时段的结束时间 - 分钟（范围：0~59 ）
+- Context context Application's ApplicationContext
+- int startHour Silent period start time - hour (24-hour system, range: 0~23)
+- int startMinute Silent period start time - minute (range: 0~59)
+- int endHour Silent period end time - hour (24-hour system, range: 0~23)
+- int endMinute Silent period end time - minute (range: 0~59)
 
-#### 代码示例
+#### Code Example
 
     JPushInterface.setSilenceTime(getApplicationContext(), 22, 30, 8, 30);
 
-此代码表示晚上 10：30 点到第二天早上 8：30 点为静音时段。
+This code means 10:30 PM to 8:30 AM next day is silent period.
 

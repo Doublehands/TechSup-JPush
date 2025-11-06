@@ -1,36 +1,36 @@
-# iOS 快速接入
+# iOS Quick Integration
 
-本文旨要引导用户快速集成推送服务，详细集成步骤参考 [SDK 集成指南](/jpush/client/iOS/ios_guide_new)。
+This document aims to guide users to quickly integrate push services. For detailed integration steps, please refer to [SDK Integration Guide](/jpush/client/iOS/ios_guide_new).
 
-## 添加工程配置
+## Add Project Configuration
 
-### 导入方式
+### Import Method
 
-1.推荐使用 Cocoapods 导入方式选择最新版本方式集成
-
-```
-pod 'JCore' // 可选项，也可由pod 'JPush'自动获取
-pod 'JPush' // 必选项
-
-注：如果无法导入最新版本，请执行 pod repo update master 这个命令来升级本机的 pod 库，然后重新 pod 'JPush'
-```
-
-2.如果需要安装指定版本则使用以下方式（以 JPush 4.8.0 版本为例）：
+1. It is recommended to use Cocoapods import method to select the latest version for integration
 
 ```
-pod 'JCore', '3.2.3'    // 可选项，也可由pod 'JPush'自动获取
-pod 'JPush', '4.8.0'    // 必选项
+pod 'JCore' // Optional, can also be automatically obtained by pod 'JPush'
+pod 'JPush' // Required
+
+Note: If you cannot import the latest version, please execute the command pod repo update master to upgrade the pod library on your local machine, then pod 'JPush' again
 ```
 
-### 注意事项
+2. If you need to install a specific version, use the following method (using JPush 4.8.0 version as an example):
 
-- App 在苹果应用市场审核注意事项，[查看解决方案](/jpush/client/iOS/ios_guide_new#导入-sdk)。
-- App 选择使用无 IDFA 版本，[查看解决方案](/jpush/client/iOS/ios_guide_new#导入-sdk)。
-- 若需手动集成，[查看集成教程](/jpush/client/iOS/ios_guide_new#导入-sdk/)。
+```
+pod 'JCore', '3.2.3'    // Optional, can also be automatically obtained by pod 'JPush'
+pod 'JPush', '4.8.0'    // Required
+```
 
-## 初始化推送服务
+### Notes
 
-### 全局配置
+- App review notes for Apple App Store, [view solutions](/jpush/client/iOS/ios_guide_new#导入-sdk).
+- App choose to use version without IDFA, [view solutions](/jpush/client/iOS/ios_guide_new#导入-sdk).
+- For manual integration, [view integration tutorial](/jpush/client/iOS/ios_guide_new#导入-sdk/).
+
+## Initialize Push Service
+
+### Global Configuration
 
 ```
 <key>NSAppTransportSecurity</key>
@@ -40,19 +40,19 @@ pod 'JPush', '4.8.0'    // 必选项
   </dict>
 ```
 
-### 添加头文件
+### Add Header Files
 
-请将以下代码添加到 AppDelegate.m 引用头文件的位置。
+Please add the following code to the header file reference location in AppDelegate.m.
 
 ```
-// 引入 JPush 功能所需头文件
+// Import header files required for JPush functionality
 #import "JPUSHService.h"
 #import <UserNotifications/UserNotifications.h>
 ```
 
-### 添加 Delegate
+### Add Delegate
 
-为 AppDelegate 添加 Delegate，参考代码：
+Add Delegate for AppDelegate, reference code:
 
 ```
 @interface AppDelegate ()<JPUSHRegisterDelegate>
@@ -60,42 +60,42 @@ pod 'JPush', '4.8.0'    // 必选项
 @end
 ```
 
-### 添加初始化代码
+### Add Initialization Code
 
-#### 添加初始化 APNs 代码
+#### Add APNs Initialization Code
 
 ```
-请将以下代码添加到
+Please add the following code to
 -(BOOL)application:(UIApplication *)application
 didFinishLaunchingWithOptions:(NSDictionary *)launchOptions{
 
-  //【注册通知】通知回调代理（可选）
+  //【Register Notification】Notification callback delegate (optional)
 	JPUSHRegisterEntity * entity = [[JPUSHRegisterEntity alloc] init];
   entity.types = JPAuthorizationOptionAlert|JPAuthorizationOptionBadge|JPAuthorizationOptionSound|JPAuthorizationOptionProvidesAppNotificationSettings;
   [JPUSHService registerForRemoteNotificationConfig:entity delegate:self];
 }
 
-请将以下代码添加到
+Please add the following code to
 - (void)application:(UIApplication)application
 didRegisterForRemoteNotificationsWithDeviceToken:(NSData)deviceToken {
 
-    //sdk注册DeviceToken
+    //sdk register DeviceToken
     [JPUSHService registerDeviceToken:deviceToken];
 
 }
 ```
 
-#### 添加初始化 JPush 代码
+#### Add JPush Initialization Code
 
 ```
-请将以下代码添加到
+Please add the following code to
 
 -(BOOL)application:(UIApplication *)application
 
 didFinishLaunchingWithOptions:(NSDictionary *)launchOptions{
 
-  //【初始化sdk】
-  // notice: 2.1.5 版本的 SDK 新增的注册方法，改成可上报 IDFA，如果没有使用 IDFA 直接传 nil
+  //【Initialize sdk】
+  // notice: New registration method added in version 2.1.5, changed to report IDFA. If not using IDFA, pass nil directly
   [JPUSHService setupWithOption:launchOptions appKey:appKey
                         channel:channel
                apsForProduction:isProduction
@@ -104,22 +104,22 @@ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions{
 }
 ```
 
-##### 部分参数说明：
+##### Parameter Description:
 
 - appKey
-  - 选择极光控制台的应用 ，点击“设置”获取其 appkey 值。请确保应用内配置的 appkey 与极光控制台上创建应用后生成的 appkey 一致。
+  - Select the application in the JiGuang Console, click "Settings" to get its appkey value. Please ensure that the appkey configured in the application is consistent with the appkey generated after creating the application on the JiGuang Console.
 - channel
-  - 指明应用程序包的下载渠道，为方便分渠道统计，具体值由你自行定义，如：App Store。
+  - Specifies the download channel of the application package. For convenience of channel statistics, the specific value is defined by yourself, such as: App Store.
 - apsForProduction
-  - 1.3.1 版本新增，用于标识当前应用所使用的 APNs 证书环境。
-  - 0（默认值）表示采用的是开发证书，1 表示采用生产证书发布应用。
-  - 注：此字段的值要与 Build Settings 的 Code Signing 配置的证书环境一致。
+  - New in version 1.3.1, used to identify the APNs certificate environment used by the current application.
+  - 0 (default value) means development certificate is used, 1 means production certificate is used to publish the application.
+  - Note: The value of this field should be consistent with the certificate environment configured in Build Settings' Code Signing.
 - advertisingIdentifier
-  - 详见 [关于 IDFA](/jpush/client/iOS/ios_guide_new#添加初始化-jpush-代码)。
+  - See [About IDFA](/jpush/client/iOS/ios_guide_new#添加初始化-jpush-代码) for details.
 
-## 验证推送结果
+## Verify Push Results
 
-- 集成完成后，真机调试该项目，如果控制台输出以下日志则代表您已经集成成功。
+- After integration is complete, debug the project on a real device. If the following log is output in the console, it means you have successfully integrated.
 
 ```
 2022-01-10 12:05:38.914868+0800 PushTest[329:9045]  | JIGUANG | I - [JIGUANGTcpEventController]
@@ -128,5 +128,5 @@ uid: 58446934317
 registrationID:1517bfd3f70cc645a1c
 ```
 
-- 获取日志中的 registrationID，并在极光控制台 [创建推送](/jpush/quickstart/creat_push) 体验通知推送服务。
-- 推送完成后，你可以在 [推送历史](/jpush/quickstart/push_record) 中查看推送状态、推送通道、送达率等详细数据。
+- Get the registrationID from the log and [create a push](/jpush/quickstart/creat_push) in the JiGuang Console to experience the notification push service.
+- After the push is completed, you can view detailed data such as push status, push channel, and delivery rate in [Push History](/jpush/quickstart/push_record).

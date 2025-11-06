@@ -1,27 +1,27 @@
-# 如何实现图标设置
-本文旨在指导用户如何设置通知栏小图标、右侧图标以及大图片。<br />
+# How to Implement Icon Settings
+This document aims to guide users on how to set notification bar small icon, right-side icon and large image.<br />
 <img src=assets/16450702979305.jpg width=50% />
 
 ##  iOS
-### 小图标
-进入 Images.xcassets-AppIcon，设置 iPhone Notification 的图标，大小分别为 40 x 40px、60 x 60px。
+### Small Icon
+Enter Images.xcassets-AppIcon, set iPhone Notification icon, sizes are 40 x 40px and 60 x 60px respectively.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16450702738204.jpg)
 
-> 另外，iOS 您还可以借助服务端动态下发相关参数，并配合客户端代码操作，实现动态改变小图标效果，参考：[iOS推送动态设置小图标](https://go48pg.yuque.com/go48pg/pa41sm/ql7sveloytztoegx?singleDoc#)。
+> Additionally, for iOS you can also use server side to dynamically deliver relevant parameters, and cooperate with client code operation to achieve dynamic change of small icon effect, refer to: [iOS Push Dynamic Setting Small Icon](https://go48pg.yuque.com/go48pg/pa41sm/ql7sveloytztoegx?singleDoc#).
 
-### 右侧图标 / 大图片
-> App 在前台时收到推送弹窗，下拉消息可以查看大图片，其他情况无大图片展示。
+### Right-side Icon / Large Image
+> When App is in foreground receives push pop-up, pull down message to view large image, no large image display in other situations.
 
-#### 支持版本
-从 JPush iOS SDK v2.1.9，iOS 10 开始支持。
-#### 客户端设置
+#### Supported Versions
+Starting from JPush iOS SDK v2.1.9, iOS 10 support.
+#### Client Settings
 
-- 创建一个 Service Extension 服务，详情参考 [iOS 10 Service Extension](/jpush/client/iOS/ios_new_fetures/#ios-10-service-extension)。
-- 将 jpush-extension-ios-xxx.xcframework 文件引入到您的 Service Extentsion 工程中。（注意：jpush extension SDK 2.0.0 及以下版本请将 jpush-extension-ios-xxx.a 和 JPushNotificationExtensionService.h 两个文件引入到您的 Service Extentsion 工程中）
-- 添加 Framework：libz.tbd 和 libresolv.tbd。
-- 调用 [jpushSetAppkey:] 方法设置您的 appkey，请注意这里的 appkey 应该和您极光应用的 appkey 相同。
-- 在 [didReceiveNotificationRequest:] 回调方法中获取图片链接，详情参考 SDK 的 demo ，示例如下：
+- Create a Service Extension service, details refer to [iOS 10 Service Extension](/jpush/client/iOS/ios_new_fetures/#ios-10-service-extension).
+- Import jpush-extension-ios-xxx.xcframework file into your Service Extension project. (Note: jpush extension SDK 2.0.0 and below versions please import both jpush-extension-ios-xxx.a and JPushNotificationExtensionService.h files into your Service Extension project)
+- Add Framework: libz.tbd and libresolv.tbd.
+- Call [jpushSetAppkey:] method to set your appkey, please note appkey here should be same as your JiGuang application's appkey.
+- Get image link in [didReceiveNotificationRequest:] callback method, details refer to SDK demo, example as follows:
 
 ```
 - (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
@@ -56,13 +56,13 @@
 }
 ```
 
-#### 服务端设置
-图片展示需要在 ios 下配置 mutable-content 和 extras 字段。
+#### Server Side Settings
+Image display needs to configure mutable-content and extras fields under ios.
 
-| 关键字 | 类型 | 选项 | 父项目 | 含义 | 说明 |
+| Keyword | Type | Option | Parent Item | Meaning | Description |
 | --- | --- | --- | --- | --- | --- |
-| mutable-content | boolean | 可选 | notification.ios | 通知扩展 | 推送的时候携带 ”mutable-content":true 说明是支持 iOS 10 的 UNNotificationServiceExtension，如果不携带此字段则是普通的 Remote Notification，详情参考：[UNNotificationServiceExtension](/jpush/client/iOS/ios_new_fetures/#ios-10-service-extension)。 |
-| extras | JSON Object | 可选 | notification.ios | 附加字段 | 这里自定义 key / value 信息，这个 key（my-attachment）值，需要与客户端的值对应，客户端工程拿到 key 值对应的 url 图标加载出来。 |
+| mutable-content | boolean | Optional | notification.ios | Notification extension | When pushing with "mutable-content":true indicates supports iOS 10 UNNotificationServiceExtension, if not carrying this field is normal Remote Notification, details refer to: [UNNotificationServiceExtension](/jpush/client/iOS/ios_new_fetures/#ios-10-service-extension). |
+| extras | JSON Object | Optional | notification.ios | Additional field | Customize key / value information here, this key (my-attachment) value needs to correspond with client value, client project gets url icon corresponding to key value to load. |
 
 ```
 "notification": {
@@ -73,44 +73,44 @@
         },
         "mutable-content": true,
         "extras": {
-            // 这个 key（my-attachment）值，需要与客户端的值对应，客户端工程拿到 key 值对应的 url 图标加载出来。
+            // This key (my-attachment) value needs to correspond with client value, client project gets url icon corresponding to key value to load.
             "my-attachment": "https://raw.githubusercontent.com/Tikon/imgRepo/master/ic_launcher.png"
         }
     }
 }  
 ```
 
-#### 控制台下发
+#### Console Delivery
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16451665414757.jpg)
 
 ## Android
-### 支持版本
-极光通道从 JPush Android SDK v3.1.7 开始支持，厂商通道图标从 JPush SDK 3.9.0 开始支持。
-### 通道支持情况
-| <div style="width: 60pt"> 通道 </div> | <div style="width: 80pt"> 动态设置小图标 </div> | 右侧图标 | <div style="width: 60pt"> 大图片 </div> |
+### Supported Versions
+JiGuang channel starting from JPush Android SDK v3.1.7 support, vendor channel icons starting from JPush SDK 3.9.0 support.
+### Channel Support Situation
+| <div style="width: 60pt"> Channel </div> | <div style="width: 80pt"> Dynamic Setting Small Icon </div> | Right-side Icon | <div style="width: 60pt"> Large Image </div> |
 | --- | --- | --- | --- |
-| 极光 | 支持（依赖手机系统本身支持情况） | 支持（依赖手机系统本身支持情况，魅族手机本身不支持）| 支持（依赖手机系统本身支持情况） |
-| 小米 | 不支持 | 不支持 | 不支持 |
-| 华为 | 支持（非鸿蒙4.x系统） | 支持（仅服务与资讯消息支持） | 不支持 |
-| 荣耀 | 不支持 | 支持（营销消息不支持） | 不支持 |
-| oppo | 不支持 | 支持 | 支持 |
-| FCM | 不支持 | 支持 | 支持 |
-| 魅族 | 不支持 | 不支持 | 不支持 |
-| vivo | 不支持 | 不支持 | 不支持 |
+| JiGuang | Support (depends on phone system itself support) | Support (depends on phone system itself support, Meizu phones themselves don't support)| Support (depends on phone system itself support) |
+| Xiaomi | Not support | Not support | Not support |
+| Huawei | Support (non-HarmonyOS 4.x system) | Support (only Service & Information messages support) | Not support |
+| Honor | Not support | Support (marketing messages don't support) | Not support |
+| oppo | Not support | Support | Support |
+| FCM | Not support | Support | Support |
+| Meizu | Not support | Not support | Not support |
+| vivo | Not support | Not support | Not support |
 
-> **说明：**
-> - 华为服务与资讯消息类申请参考 [消息分类（Channel ID）](/jpush/client/Android/android_channel_id#华为消息分类使用指南)
-> - 华为鸿蒙4.x系统，不支持自定义通知小图标。
-> - OPPO 单点推送不支持右侧图标和大图片，若 OPPO 推送目标小于 20 个，极光后台调用 OPPO 的单点推送接口下发消息，详情参考 [OPPO 说明文档](https://open.oppomobile.com/new/developmentDoc/info?id=11257)。
-> - OPPO 推送目标大于 20 个且 ColorOS 版本 >5.0 ，在连接 wifi 的状态下通知栏第一条消息展示大图，非第一条消息不显示大图。
-> - 小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+> **Description:**
+> - Huawei Service & Information message application refer to [Message Classification (Channel ID)](/jpush/client/Android/android_channel_id#huawei-message-classification-usage-guide)
+> - Huawei HarmonyOS 4.x system does not support custom notification small icon.
+> - OPPO single-point push does not support right-side icon and large image, if OPPO push target is less than 20, JiGuang backend calls OPPO's single-point push interface to deliver messages, details refer to [OPPO Documentation](https://open.oppomobile.com/new/developmentDoc/info?id=11257).
+> - OPPO push target greater than 20 and ColorOS version >5.0, when connected to wifi, notification bar first message displays large image, non-first message doesn't display large image.
+> - Starting from 2023.08, Xiaomi official no longer supports dynamic setting small icon, right-side icon, large image function when pushing on new devices/systems, also gradually covering historical devices and applications, equals no longer supporting dynamic setting small icon, right-side icon, large image function when pushing.
 
-### 小图标
-#### 客户端设置
+### Small Icon
+#### Client Settings
 
-- 如果项目中有 `res/drawable-xxxx/jpush_notification_icon` 资源，则默认使用 jpush_notification_icon 作为通知小图标。
-- 如无 jpush_notification_icon 资源，则默认使用应用图标。
-- FCM 通道设置默认小图标：
+- If project has `res/drawable-xxxx/jpush_notification_icon` resource, defaults to using jpush_notification_icon as notification small icon.
+- If no jpush_notification_icon resource, defaults to using application icon.
+- FCM channel set default small icon:
 
 ```
 <!-- Set custom default icon. This is used when no icon is set for incoming notification messages.
@@ -125,23 +125,23 @@
     android:resource="@color/colorAccent" />
 ```
 
-#### 服务端设置
-若需要动态设置通知栏小图标，可在 android 下配置 small_icon_uri 字段，厂商通道可在 options.third_party_channel 下配置对应厂商的 small_icon_uri 字段，优先使用厂商字段， 厂商字段没有填充，则使用 android 下的 small_icon_uri 字段。
-> **注意：**小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+#### Server Side Settings
+If need to dynamically set notification bar small icon, can configure small_icon_uri field under android, vendor channel can configure corresponding vendor's small_icon_uri field under options.third_party_channel, prioritize using vendor field, if vendor field not filled, use small_icon_uri field under android.
+> **Note:** Starting from 2023.08, Xiaomi official no longer supports dynamic setting small icon, right-side icon, large image function when pushing on new devices/systems, also gradually covering historical devices and applications, equals no longer supporting dynamic setting small icon, right-side icon, large image function when pushing.
 
-| 关键字 | 类型 | 选项 |<div style="width: 50pt"> 父项目</div> | 含义 | <div style="width: 150pt"> 说明 </div> |
+| Keyword | Type | Option |<div style="width: 50pt"> Parent Item</div> | Meaning | <div style="width: 150pt"> Description </div> |
 | --- | --- | --- | --- | --- | --- |
-| small_icon_uri | string | 可选 | <div style="width: 50pt"> notification.<br/>android </div>  | 通知栏小图标 | <li>图标大小不超过 30 k （注：从 JPush Android SDK v4.0.0 版本开始，图片大小限制提升至 300 k）。<li>可以是以 http 或 https 开头的网络图片。<li>可以是通过极光图片上传接口得到的 media_id 值，详情参考 [图片 API](/jpush/server/push/rest_api_v3_image)（推荐使用）。<li>此字段值，若是 media_id, 则对其它厂商通道生效，若非 media_id，则对走华硕通道和极光通道下发的消息生效，不影响请求走其它厂商通道。<br /> |
-| small_icon_uri | string | 可选 | options.<br/>third_party_channel. 厂商 | 厂商消息小图标样式 | <li>目前支持华为厂商。<li>优先使用厂商字段， 厂商字段没有填充，则使用 android 里面定义 small_icon_uri 字段。<li>华为支持极光的 media_id 及华为厂商本地路径。<br /> |
+| small_icon_uri | string | Optional | <div style="width: 50pt"> notification.<br/>android </div>  | Notification bar small icon | <li>Icon size no more than 30k (Note: Starting from JPush Android SDK v4.0.0 version, image size limit increased to 300k).<li>Can be network image starting with http or https.<li>Can be media_id value obtained through JiGuang image upload interface, details refer to [Image API](/jpush/server/push/rest_api_v3_image) (recommended).<li>If this field value is media_id, takes effect for other vendor channels, if not media_id, takes effect for messages delivered through Asus channel and JiGuang channel, doesn't affect request going through other vendor channels.<br /> |
+| small_icon_uri | string | Optional | options.<br/>third_party_channel. Vendor | Vendor message small icon style | <li>Currently supports Huawei vendor.<li>Prioritize using vendor field, if vendor field not filled, use small_icon_uri field defined in android.<li>Huawei supports JiGuang media_id and Huawei vendor local path.<br /> |
 
-示例如下：
+Example as follows:
 
 ```
 "notification": {
     "android": {
         "alert": "Hi, JPush!",
         "title": "Send to Android",
-        // 此字段值，若是极光 media_id, 则对其它厂商通道也会使用这个 media_id 下发，若非 media_id，则对走华硕通道下发和极光自有通道下发生效，不影响请求走其它厂商通道。
+        // If this field value is JiGuang media_id, other vendor channels will also use this media_id for delivery, if not media_id, takes effect for Asus channel delivery and JiGuang self-owned channel delivery, doesn't affect request going through other vendor channels.
         "small_icon_uri": "jgmedia-2-98dc326f-f2f4-48ab-bb6b-1b87a803d699"
     }
 },
@@ -150,27 +150,27 @@
     "third_party_channel": {
         "huawei": {
             "distribution": "ospush",
-            "small_icon_uri": "/raw/icon_hw" // 后台指定的路径，在客户端工程需要有这个图片, 放置目录为 res/raw/xxx.png               
+            "small_icon_uri": "/raw/icon_hw" // Path specified by backend, client project needs to have this image, placement directory is res/raw/xxx.png               
         }
     }
 }
 ```
 
-### 右侧图标 / 大图片
-通过服务端下发指定参数即可实现右侧图标和大图片展示。
-> **注意：**小米从 2023.08 开始，官方在新设备/系统已经不再支持推送时动态设置小图标、右侧图标、大图片功能，对于历史设备和应用也在逐步覆盖，等于不再支持推送时动态设置小图标、右侧图标、大图片功能。
+### Right-side Icon / Large Image
+Deliver specified parameters through server side to implement right-side icon and large image display.
+> **Note:** Starting from 2023.08, Xiaomi official no longer supports dynamic setting small icon, right-side icon, large image function when pushing on new devices/systems, also gradually covering historical devices and applications, equals no longer supporting dynamic setting small icon, right-side icon, large image function when pushing.
 
-#### 服务端设置
-| 关键字 | 类型 | 选项 | 父项目 | 含义 |  <div style="width: 150pt"> 说明 </div>  |
+#### Server Side Settings
+| Keyword | Type | Option | Parent Item | Meaning |  <div style="width: 150pt"> Description </div>  |
 | --- | --- | --- | --- | --- | --- |
-| style | int | 可选 | notification.<br />android | 通知栏样式类型 | <li>默认为 0，还有 1，2，3 可选，用来指定选择哪种通知栏样式，其他值无效。<li>有三种可选分别为 bigText=1，Inbox=2，bigPicture=3。<br /> |
-| big_pic_path | string | 可选 | notification.<br />android | 大图片通知栏样式 | <li>当 style = 3 时可用，目前支持 .jpg 和 .png 格式的图片。<li>支持网络图片 url、本地图片的 path、[极光 media_id](/jpush/server/push/rest_api_v3_image)。<li>如果是 http／https 的 url，会自动下载；如果要指定开发者准备的本地图片就填 sdcard 的相对路径。<br /> |
-| large_icon | string | 可选 | notification.<br />android | 通知栏大图标 | <li>图标大小不超过 30 k（注：从 JPush Android SDK v4.0.0 版本开始，图片大小限制提升至 300 k）。<li>可以是以 http 或 https 开头的网络图片。<li>可以是位于 drawable 资源文件夹的图标路径。<li>可以是通过极光图片上传接口得到的 [media_id 值](/jpush/server/push/rest_api_v3_image)。<li>此字段值，若是 media_id, 则对其它厂商通道生效，若非 media_id，则对走华硕通道和极光通道下发的消息生效，不影响请求走其它厂商通道。<br /> |
-| style | int | 可选 | options.<br />third_party_channel. <br />厂商 | 厂商消息大文本 /inbox/ 大图片样式 | <li>为了适配厂商的消息大文本 /inbox/ 大图片样式，不填充默认是 0。<li>对应关系 bigText=1，Inbox=2，bigPicture=3。<br /> |
-| big_pic_path | string | 可选 | options.<br />third_party_channel. <br />厂商 | 厂商大图片通知栏样式 | <li>支持 oppo 厂商。<li>优先使用厂商字段， 厂商字段没有填充，则使用 android 里面定义 big_pic_path 字段。<li>建议使用 [极光 media_id](/jpush/server/push/rest_api_v3_image)，需配合各自厂商的 style 使用。<br /> |
-| large_icon | string | 可选 | options.<br />third_party_channel. <br />厂商 | 厂商消息大图标样式 | <li>支持 华为、oppo 厂商。<li>优先使用厂商字段， 厂商字段没有填充，则使用 android 里面定义 large_icon 字段 android 内的 large_icon。<li>华为支持极光的 media_id 及网络 https 路径。<li>oppo 支持极光的 media_id 及 oppo 厂商的大图标 id。<br /> |
+| style | int | Optional | notification.<br />android | Notification bar style type | <li>Default is 0, also 1, 2, 3 available, used to specify which notification bar style to select, other values invalid.<li>Three options are bigText=1, Inbox=2, bigPicture=3.<br /> |
+| big_pic_path | string | Optional | notification.<br />android | Large image notification bar style | <li>Available when style = 3, currently supports .jpg and .png format images.<li>Supports network image url, local image path, [JiGuang media_id](/jpush/server/push/rest_api_v3_image).<li>If http/https url, will automatically download; if want to specify local image prepared by developer, fill sdcard relative path.<br /> |
+| large_icon | string | Optional | notification.<br />android | Notification bar large icon | <li>Icon size no more than 30k (Note: Starting from JPush Android SDK v4.0.0 version, image size limit increased to 300k).<li>Can be network image starting with http or https.<li>Can be icon path located in drawable resource folder.<li>Can be [media_id value](/jpush/server/push/rest_api_v3_image) obtained through JiGuang image upload interface.<li>If this field value is media_id, takes effect for other vendor channels, if not media_id, takes effect for messages delivered through Asus channel and JiGuang channel, doesn't affect request going through other vendor channels.<br /> |
+| style | int | Optional | options.<br />third_party_channel. <br />Vendor | Vendor message large text /inbox/ large image style | <li>To adapt vendor message large text /inbox/ large image style, default is 0 if not filled.<li>Correspondence bigText=1, Inbox=2, bigPicture=3.<br /> |
+| big_pic_path | string | Optional | options.<br />third_party_channel. <br />Vendor | Vendor large image notification bar style | <li>Supports oppo vendor.<li>Prioritize using vendor field, if vendor field not filled, use big_pic_path field defined in android.<li>Recommend using [JiGuang media_id](/jpush/server/push/rest_api_v3_image), need to use with respective vendor's style.<br /> |
+| large_icon | string | Optional | options.<br />third_party_channel. <br />Vendor | Vendor message large icon style | <li>Supports Huawei, oppo vendors.<li>Prioritize using vendor field, if vendor field not filled, use large_icon field large_icon in android defined in android.<li>Huawei supports JiGuang media_id and network https path.<li>oppo supports JiGuang media_id and oppo vendor large icon id.<br /> |
 
-示例如下：
+Example as follows:
 
 ```
 {
@@ -185,13 +185,13 @@
     },
     "options": {
         "third_party_channel": {
-            // 华为只支持右侧图标，不支持大图片
+            // Huawei only supports right-side icon, doesn't support large image
             "huawei": {
                 "distribution": "ospush",
                 "large_icon": "jgmedia-2-98dc326f-f2f4-48ab-bb6b-1b87a803d699",
                 "style": 1
             },
-            //oppo 单推不支持大图片和右侧图标，极光内部目前如果推送的 OPPO 目标小于 20 都会用 oppo 的单推接口下发推送，因此推送目标小于 20 个大图片和右侧图标是不生效的
+            //oppo single push doesn't support large image and right-side icon, JiGuang internally currently if pushed OPPO target is less than 20 will use oppo single push interface to deliver push, so push target less than 20 large image and right-side icon don't take effect
             "oppo": {
                 "distribution": "ospush",
                 "large_icon": "jgmedia-2-98dc326f-f2f4-48ab-bb6b-1b87a803d699",
@@ -205,24 +205,24 @@
 
 
 ## HarmonyOS
-### 支持版本
-厂商通道图标从 JPush SDK 1.0.0 开始支持。
-### 通道支持情况
-| <div style="width: 60pt"> 通道 </div> | <div style="width: 80pt"> 动态设置小图标 </div> | 右侧图标 | <div style="width: 60pt"> 大图片 </div> |
+### Supported Versions
+Vendor channel icons starting from JPush SDK 1.0.0 support.
+### Channel Support Situation
+| <div style="width: 60pt"> Channel </div> | <div style="width: 80pt"> Dynamic Setting Small Icon </div> | Right-side Icon | <div style="width: 60pt"> Large Image </div> |
 | --- | --- | --- | --- |
-| 鸿蒙 | 不支持 | 支持 | 不支持 |
+| HarmonyOS | Not support | Support | Not support |
 
 
-### 右侧图标
-通过服务端下发指定参数即可实现右侧图标展示。
+### Right-side Icon
+Deliver specified parameters through server side to implement right-side icon display.
 
-#### 服务端设置
-| 关键字 | 类型 | 选项 | 父项目 | 含义 |  <div style="width: 150pt"> 说明 </div>  |
+#### Server Side Settings
+| Keyword | Type | Option | Parent Item | Meaning |  <div style="width: 150pt"> Description </div>  |
 | --- | --- | --- | --- | --- | --- |
-| large_icon | string | 可选 | notification.<br />hmos | 通知栏大图标 | <li>图标大小不超过 30 k，图片长*宽<12800像素。<li>必须是 https 开头的网络图片。<br /> |
+| large_icon | string | Optional | notification.<br />hmos | Notification bar large icon | <li>Icon size no more than 30k, image length*width<12800 pixels.<li>Must be network image starting with https.<br /> |
 
 
-示例如下：
+Example as follows:
 
 ```
 {
@@ -250,29 +250,29 @@
 
 
 ## FAQ
-### 小图标
-#### 1. 小图标显示为灰色
+### Small Icon
+#### 1. Small icon displays as gray
 
-- 谷歌原生 Android 5.0 以上的 ROM 都会对 target sdk 大于等于 21 的 App 的小图标进行处理，增加一层颜色，导致图标变灰。我们可以定义 **没有阴影和渐变色、镂空背景** 的 icon **同名替换项目中** `res/drawable-xxxx/jpush_notification_icon` 这个文件，该方式显示的小图标即可为灰色（但是图标有形状）。请严格按照要求制作图片，并将 res 文件夹下的 **所有 icon 文件** 都替换成自己的图标文件。
-- 由于部分系统（一加手机、google 手机 android10 系统等）对图标有限制，目前无法处理。
-- 小米手机的 launcher 可能有缓存，按照上述要求配置好后， 需 **重启手机** 后再测试。
-- 小米手机无论走极光通道还是小米通道，都需要切换到原生样式才可以生效。<br/>
+- Original Google Android 5.0 and above ROMs will process small icons for Apps with target sdk greater than or equal to 21, adding a layer of color, causing icon to turn gray. We can define **icon with no shadow and gradient color, hollowed background** to **replace with same name** `res/drawable-xxxx/jpush_notification_icon` file in project, this method displays small icon can be gray (but icon has shape). Please strictly make image according to requirements, and replace **all icon files** under res folder with your own icon files.
+- Due to some systems (OnePlus phones, Google phones android10 system etc.) have restrictions on icons, currently cannot handle.
+- Xiaomi phone launcher may have cache, after configuring according to above requirements, need **restart phone** then test.
+- Xiaomi phones whether using JiGuang channel or Xiaomi channel, both need to switch to native style to take effect.<br/>
   <img src=assets/16451665653188.jpg width=30% />
 
-#### 2. 客户端更换 icon 图标不生效
-由于系统、厂商服务器会缓存图标，小米和魅族手机可能会出现此现象，建议卸载应用，重启手机后重新安装新包后测试。
-### 右侧图标 / 大图片
-#### 推送的时候做了以上处理，右侧图标 / 大图片还是无法展示？
+#### 2. Client changing icon doesn't take effect
+Because system, vendor servers cache icons, Xiaomi and Meizu phones may have this phenomenon, recommend uninstall application, restart phone then reinstall new package and test.
+### Right-side Icon / Large Image
+#### Did above processing when pushing, right-side icon / large image still cannot display?
 
-1.极光通道<br />
-如果走极光通道也不生效，请确认用户是否调用过 [设置默认通知栏样式构建类](/jpush/client/Android/android_api#设置默认通知栏样式构建类) 接口更改过极光默认样式。如果有调用，请删除此接口，卸载重装 App 后重试。<br />![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16451665754279.jpg)
+1.JiGuang Channel<br />
+If using JiGuang channel also doesn't take effect, please confirm if user called [Set Default Notification Bar Style Builder Class](/jpush/client/Android/android_api#set-default-notification-bar-style-builder-class) interface to change JiGuang default style. If called, please delete this interface, uninstall and reinstall App then retry.<br />![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16451665754279.jpg)
 
 
-2.APNs 通道<br />
-iOS 的右侧图标和大图片是一图两用的情况，App 在前台时收到推送弹窗，下拉消息可以查看大图片，其他情况仅展示为右侧图标。<br />
+2.APNs Channel<br />
+iOS right-side icon and large image are one image for two uses, when App in foreground receives push pop-up, pull down message to view large image, other situations only display as right-side icon.<br />
 <img src=assets/16451665969968.jpg width=40% /><img src=assets/16451665893362.jpg width=40% />
 <br />
 
-3.FCM 通道<br />
-Firebase 官网的右侧图标和大图片是一图两用的情况，指定右侧图标和大图片推送，未展开消息时显示为右侧图标，展开消息后展示为大图片，详情如下图。<br />
+3.FCM Channel<br />
+Firebase official website right-side icon and large image are one image for two uses, specify right-side icon and large image push, when message not expanded displays as right-side icon, when message expanded displays as large image, details as shown below.<br />
 <img src=assets/16451666055640.jpg width=80% />

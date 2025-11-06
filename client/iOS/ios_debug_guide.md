@@ -1,36 +1,36 @@
-# iOS SDK 调试指南
+# iOS SDK Debug Guide
 
-## iOS 调试思维导图
+## iOS Debug Mind Map
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/JPushiOS.png)
 
-## 确认证书
+## Confirm Certificate
 
-请到“应用设置-推送设置-iOS 页面”确认证书可用性：
+Please go to "Application Settings-Push Settings-iOS Page" to confirm certificate availability:
 
 ![jpush_ios_5](https://img.jiguang.cn/docs/2021/jpush/client/image/ios_tut_cert_ok1.png)
 
-+ 若证书状态显示已注销，则代表你们 revoke 了证书，请重新生成有效证书上传。
-+ 证书有效期为 1 年，请注意在过期前及时更新证书，更新官网证书后需等待 5 分钟方会生效。
++ If certificate status shows revoked, it means you revoked the certificate, please regenerate a valid certificate and upload.
++ Certificate validity period is 1 year, please update certificate in time before expiration. After updating certificate on official website, it will take effect after 5 minutes.
 
-## 开发环境测试
+## Development Environment Testing
 
-在对  JPush iOS 开发环境进行测试前，请确保 3 个统一：
+Before testing JPush iOS development environment, please ensure 3 consistencies:
 
-+ App 是开发环境打包（开发证书 Development ）
-+ 上传了开发证书并验证通过（现支持上传生产证书后勾选“将生产证书用于开发环境”，即可不用上传开发证书）
++ App is packaged in development environment (Development certificate)
++ Uploaded development certificate and passed verification (now supports uploading production certificate and checking "Use production certificate for development environment", so no need to upload development certificate)
 
-## 发布环境测试
+## Production Environment Testing
 
-在对  JPush iOS 生产环境进行测试前，请确保 3 个统一：
+Before testing JPush iOS production environment, please ensure 3 consistencies:
 
-+ App 是 ad-hoc 打包或者 App Store 版本（发布证书 Production），不可使用 Xcode 直接运行。
-+ 上传了发布证书并验证通过
++ App is ad-hoc packaged or App Store version (Production certificate), cannot use Xcode to run directly.
++ Uploaded production certificate and passed verification
 
-## 可能存在的其他问题
+## Other Possible Issues
 
-### 收到消息不够稳定
+### Message Reception Not Stable Enough
 
-JPush iOS 是对原生官方 APNs 推送的一个补充，是对其的封装，以帮助开发人员更轻松地使用 APNs。
+JPush iOS is a supplement to native official APNs push, an encapsulation of it, to help developers use APNs more easily.
 
-由于 APNs 本身不承诺保证消息到达，客户端网络与服务器端的连通性，对 APNs 是否及时接收到消息具有很大的影响。
+Since APNs itself does not promise guaranteed message delivery, client network connectivity with server has a great impact on whether APNs receives messages in time.

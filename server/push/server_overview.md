@@ -1,72 +1,72 @@
-# REST API 概述
+# REST API Overview
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; ">
-<p>特别提示：建议不要在客户端直接调用 Rest API。JPush 私密信息容易因此暴露给他人，得到 Appkey 和 MasterSecret 信息的人可能进行恶意的推送。</p>
+<p>Special reminder: It is recommended not to call Rest API directly in the client. JPush private information can easily be exposed to others, and people who obtain Appkey and MasterSecret information may conduct malicious pushes.</p>
 <br>
-<p>建议的使用方式是：调用 JPush Rest API 的代码放在开发者应用服务器上。开发者应用服务器对自己的客户端提供接口，开发者服务器收到来自客户端的请求后再调极光的 API 。</p>
+<p>The recommended usage is: place the code that calls JPush Rest API on the developer's application server. The developer's application server provides interfaces for its own client, and the developer's server calls JPush API after receiving requests from the client.</p>
 </div>
 
-JPush 提供遵从 REST 规范的 HTTP API，以供开发者远程调用 JPush 提供的服务。
+JPush provides HTTP API that complies with REST specifications for developers to remotely call services provided by JPush.
 
-与此同时，为方便开发者使用 JPush API，还提供 [多种常用编程语言的开发包（SDK）](/jpush/resources#服务器端-sdk-下载)。
+At the same time, to facilitate developers' use of JPush API, [development packages (SDK) for multiple commonly used programming languages](/jpush/resources#服务器端-sdk-下载) are also provided.
 
-## API 基本约束
+## API Basic Constraints
 
-- API 被设计为符合 HTTP，REST 规范。例如：查询请求使用 Get 方法，提交请求使用 Post 方法。如果一个请求不是相应的 HTTP 方法，将返回错误。
-- 如无特殊说明，调用参数值应转码为：UTF-8，[URL 编码](http://zh.wikipedia.org/wiki/%E7%99%BE%E5%88%86%E5%8F%B7%E7%BC%96%E7%A0%81)。
-- API 请求有 [频率限制](#api-频率控制)。
-- API 请求有 [黑名单机制](#blacklist-黑名单)。
+- APIs are designed to comply with HTTP and REST specifications. For example: query requests use the Get method, submit requests use the Post method. If a request is not the corresponding HTTP method, an error will be returned.
+- Unless otherwise specified, the calling parameter values should be encoded as: UTF-8, [URL encoded](http://zh.wikipedia.org/wiki/%E7%99%BE%E5%88%86%E5%8F%B7%E7%BC%96%E7%A0%81).
+- API requests have [frequency limits](#api-频率控制).
+- API requests have a [blacklist mechanism](#blacklist-黑名单).
 
-## API 资源列表
+## API Resource List
 
 <div class="table-d" align="center" >
         <table border="1" width = "100%">
                 <tr  bgcolor="#D3D3D3" >
-                        <th>名称</th>
-                        <th>资源</th>
+                        <th>Name</th>
+                        <th>Resource</th>
                         <th>Base URL</th>
-                        <th>描述</th>
+                        <th>Description</th>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_push">推送 API</a></td>
+                        <td><a href="./rest_api_v3_push">Push API</a></td>
                         <td>POST /v3/push</td>
                         <td>https://api.jpush.cn</td>
-                        <td>推送消息 API</td>
+                        <td>Push message API</td>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_report">统计 API</a></td>
+                        <td><a href="./rest_api_v3_report">Report API</a></td>
                         <td>GET /v3/received</td>
                         <td>https://report.jpush.cn</td>
-                        <td>获取统计数据</td>
+                        <td>Get statistics data</td>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_device">标签别名 API</a></td>
+                        <td><a href="./rest_api_v3_device">Tag and Alias API</a></td>
                         <td>/v3/devices</td>
                         <td>https://device.jpush.cn</td>
-                        <td>操作 tag, alias </td>
+                        <td>Operate tag, alias </td>
                 </tr>
         </table>
 </div>
 
-## 鉴权方式
+## Authentication Method
 
-极光 REST API 采用 [HTTP 基本认证](http://zh.wikipedia.org/wiki/HTTP%E5%9F%BA%E6%9C%AC%E8%AE%A4%E8%AF%81) 的验证方式。
+JPush REST API uses [HTTP Basic Authentication](http://zh.wikipedia.org/wiki/HTTP%E5%9F%BA%E6%9C%AC%E8%AE%A4%E8%AF%81) for verification.
 
-基本做法为，HTTP Header（头）里加 Authorization：
+The basic approach is to add Authorization to the HTTP Header:
 
     Authorization: Basic ${base64_auth_string}
-即上述 base64_auth_string 的生成算法为：`base64(appKey:masterSecret)`
+That is, the generation algorithm for the above base64_auth_string is: `base64(appKey:masterSecret)`
 
-- Header 名称是 "Authorization"，值是 base64 转换过的 "username:password" 对（中间有个冒号）。
-- 在 JPush API 的场景里，username 是 appKey，password 是 masterSecret。这二者可以在控制台 [应用设置](https://www.jiguang.cn/console/dev/#/dev/overview/appList) 中查看。
+- The Header name is "Authorization", and the value is base64 converted "username:password" pair (with a colon in the middle).
+- In the JPush API scenario, username is appKey, and password is masterSecret. These two can be viewed in the console [Application Settings](https://www.jiguang.cn/console/dev/#/dev/overview/appList).
 ![](https://img.jiguang.cn/docs/2023/jpush/server/push/assets/16838783432408.jpg)
 ![](https://img.jiguang.cn/docs/2023/jpush/server/push/assets/16838783753139.jpg)
 
 
 
-### 鉴权举例
+### Authentication Example
 
-你的 appKey 是 "7d431e42dfa6a6d693ac2d04", masterSecret 是 "5e987ac6d2e04d95a9d8f0d1"，则调用 Push API v3 时，使用 curl 命令调用如下：
+If your appKey is "7d431e42dfa6a6d693ac2d04" and masterSecret is "5e987ac6d2e04d95a9d8f0d1", when calling Push API v3, use the curl command as follows:
 
 ```
 curl --insecure -X POST -v https://api.jpush.cn/v3/push -H "Content-Type: application/json"
@@ -74,97 +74,97 @@ curl --insecure -X POST -v https://api.jpush.cn/v3/push -H "Content-Type: applic
 -d  '{"platform":"all","audience":"all","notification":{"alert":"Hi,JPush!"}}'
 ```
 
-HTTP 请求发出的请求是：
+The HTTP request sent is:
 
 ```
 > POST /v3/push HTTP/1.1
 > Authorization: Basic N2Q0MzFlNDJkZmE2YTZkNjkzYWMyZDA0OjVlOTg3YWM2ZDJlMDRkOTVhOWQ4ZjBkMQ==
 ```
 
-## API 频率控制
+## API Frequency Control
 
-JPush API 对访问次数，具有频率控制。即一定的时间窗口内，API 允许调用的次数是有限制的。
+JPush API has frequency control on the number of visits. That is, within a certain time window, the number of times the API can be called is limited.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px;  padding-bottom: 0;margin-bottom: 0;">
-<p>请注意:</p>
+<p>Please note:</p>
 	<br>
-	<p>API 频率有限制，不意味着对终端用户的推送数量与速度有控制。简单地说，一次 API 调用可以是广播，推送送达你应用的所有用户。</p>
+	<p>API frequency has limits, which does not mean there is control over the number and speed of pushes to end users. Simply put, one API call can be a broadcast, pushing to all users of your application.</p>
 </div>
 
-### 频率定义
+### Frequency Definition
 
-一个时间窗口内，当前定义为：1 分钟。每个 AppKey 的 API 调用数量。
+Within a time window, currently defined as: 1 minute. The number of API calls for each AppKey.
 
-免费版本各 API 频率如下表：
+Free version API frequencies are as follows:
 
 <div class="table-d" align="center" >
         <table border="1" width = "100%">
                 <tr  bgcolor="#D3D3D3" >
-                        <th>API 类型</th>
-                        <th>频率（次/分钟）</th>
+                        <th>API Type</th>
+                        <th>Frequency (times/minute)</th>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_push">推送 API</a></td>
-                        <td>共享通道</td>
+                        <td><a href="./rest_api_v3_push">Push API</a></td>
+                        <td>Shared channel</td>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_report">统计 API</a></td>
-                        <td>共享通道</td>
+                        <td><a href="./rest_api_v3_report">Report API</a></td>
+                        <td>Shared channel</td>
                 </tr>
                 <tr >
-                        <td><a href="./rest_api_v3_device">标签别名 API</a></td>
-                        <td>共享通道</td>
+                        <td><a href="./rest_api_v3_device">Tag and Alias API</a></td>
+                        <td>Shared channel</td>
                 </tr>
         </table>
 </div>
 
-基于业务优化的需求，极光于 2020/03/10 对 [「广播推送」](/jpush/server/push/rest_api_v3_push#all)的频率进行限制，调整为 10 次每天，超过调用限制时将返回报错码 2008，官网控制台将与 Push API 同步调整。
+Based on business optimization needs, JPush limited the frequency of [「Broadcast Push」](/jpush/server/push/rest_api_v3_push#all) to 10 times per day on 2020/03/10. Exceeding the call limit will return error code 2008. The official website console will be adjusted synchronously with Push API.
 
-注意：本次调整仅限制广播（即当 Audience 为 all 时有限制），对广播外的推送不影响。
+Note: This adjustment only limits broadcast (i.e. when Audience is all), and does not affect pushes other than broadcast.
 
-收费版本根据终端用户规模的不同，具有不同级别的频率。如有需要，请 [联系商务](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc)。
+Paid versions have different levels of frequency depending on the scale of end users. If needed, please [contact sales](https://www.jiguang.cn/accounts/business_contact?fromPage=push_doc).
 
-### 获取频率信息
+### Get Frequency Information
 
-所有的 HTTP API Response Header 里都加了三项频率控制信息：
+All HTTP API Response Headers have three frequency control information items:
 
-- X-Rate-Limit-Limit：当前 AppKey 一个时间窗口内可调用次数。
-- X-Rate-Limit-Remaining：当前时间窗口剩余的可用次数。
-- X-Rate-Limit-Reset：距离时间窗口重置剩余的秒数。
+- X-Rate-Limit-Limit: Number of times the current AppKey can be called within a time window.
+- X-Rate-Limit-Remaining: Remaining available times in the current time window.
+- X-Rate-Limit-Reset: Remaining seconds until time window reset.
 
-### 超出频率限制
+### Exceeding Frequency Limit
 
-当一个请求遇到频率限制时，JPush API 返回的 HTTP 返回码为 429，其含义是：太多的请求。
-此时返回内容里，是如下的信息：
-
-    {
-      "error": {
-           "code": 2002, 
-           "message": "Rate limit exceeded"
-       }
-    }
-
-### 频率优化建议
-
-- 均匀地分布请求到各时间窗口。
-- 根据 alias 大量请求时，避免无效的 alias。
-- 如果大量针对 alias，registrationId 的请求内容一致，可以每次调用可以填写多个接收者。具体请参考推送 API 说明。
-
-## 黑名单
-
-如果某应用被认为是恶意推送，或者其 API 调用非法，其 AppKey 会被加入黑名单。
-加入黑名单的 AppKey 的 API 调用，都会被直接拒绝，其返回码为 403（请求被拒绝）。返回内容格式为：
+When a request encounters a frequency limit, the HTTP return code returned by JPush API is 429, which means: too many requests.
+At this time, the returned content contains the following information:
 
     {
-      "error": {
-           "code": 2003,
-           "message": "The appKey is in black list."
-       }
+      "error": {
+           "code": 2002, 
+           "message": "Rate limit exceeded"
+       }
     }
 
-如果您的应用被加入黑名单，请发邮件到 [support@jiguang.cn](mailto:support@jiguang.cn) 以进一步沟通协调。
+### Frequency Optimization Suggestions
 
-## 参考
+- Evenly distribute requests across time windows.
+- When making a large number of requests based on alias, avoid invalid aliases.
+- If a large number of requests for alias, registrationId have the same content, multiple recipients can be filled in each call. Please refer to the Push API description for details.
 
-- [HTTP 错误码 429 - WikiPedia 定义](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_Error)
-- [Twitter API 频率控制定义](https://developer.twitter.com/en/docs/basics/rate-limiting)
+## Blacklist
+
+If an application is considered to be maliciously pushing, or its API calls are illegal, its AppKey will be added to the blacklist.
+API calls for AppKeys in the blacklist will be directly rejected, and the return code is 403 (request rejected). The return content format is:
+
+    {
+      "error": {
+           "code": 2003,
+           "message": "The appKey is in black list."
+       }
+    }
+
+If your application is added to the blacklist, please send an email to [support@jiguang.cn](mailto:support@jiguang.cn) for further communication and coordination.
+
+## Reference
+
+- [HTTP Error Code 429 - WikiPedia Definition](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_Error)
+- [Twitter API Frequency Control Definition](https://developer.twitter.com/en/docs/basics/rate-limiting)

@@ -1,22 +1,23 @@
-# 创建应用内消息
-应用内消息是一种在应用中显示的消息，用于传达信息、促销活动或者提醒用户进行某些操作。本文档介绍了我们支持的应用内消息类型，以及对应的创建步骤。
->- 应用内消息仅走极光通道下发，仅支持 Android、iOS 平台。
->- 应用内消息仅支持通过 webPortal 发送，暂不提供 API 发送接口。
+# Create In-App Message
+In-app messages are messages displayed within application, used to convey information, promotional activities or remind users to perform certain operations. This document introduces in-app message types we support and corresponding creation steps.
+>- In-app messages are only delivered through JiGuang channel, only support Android, iOS platforms.
+>- In-app messages only support sending through webPortal, currently do not provide API sending interface.
 
-## 支持的消息类型
-我们的应用内消息系统支持插屏、横幅、全屏三种类型，可以通过按钮进行切换。
+## Supported Message Types
+Our in-app message system supports three types: interstitial, banner, and full screen, can be switched through buttons.
 
-### 插屏
-插屏是一种半屏幕或全屏幕的应用内消息，通常在应用的关键点显示，以吸引用户关注。我们支持以下插屏格式：
+### Interstitial
+Interstitial is a half-screen or full-screen in-app message, usually displayed at key points in application to attract user attention. We support following interstitial formats:
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800003284367.jpg)
 
-### 横幅
+### Banner
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800000821129.jpg)
-### 全屏
+### Full Screen
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800002179378.jpg)
 
 
-## 创建应用内消息
-这里以「插屏」-「图片 + 标题 + 内容 + 操作按钮」为例，填写标题、上传图片、编辑链接即可点击“下一步”。点击“去创建”，进入消息创建页面。
+## Create In-App Message
+Here taking「Interstitial」-「Image + Title + Content + Action Button」as example, fill in title, upload image, edit link to click "Next Step". Click "Go Create", enter message creation page.
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_manage/assets/16800008434742.jpg)
+

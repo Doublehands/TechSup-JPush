@@ -1,363 +1,363 @@
-# Android SDK 进阶教程
+# Android SDK Advanced Tutorial
 
-## 自定义通知栏样式教程
+## Custom Notification Bar Style Tutorial
 
-### 关于自定义通知栏样式
+### About Custom Notification Bar Style
 
-JPush 通知推送到客户端时，默认使用手机的默认设置来显示通知栏，包括铃声、震动等效果。
+When JPush pushes notifications to the client, it uses the phone's default settings to display the notification bar by default, including sound, vibration, and other effects.
 
-如果开发者想要达到如下的效果，则需要使用“自定义通知栏样式”功能：
+If developers want to achieve the following effects, they need to use the "Custom Notification Bar Style" function:
 
-- 通知栏样式使用与默认不一样的设置，比如想要控制：
-  - 铃声、震动
-  - 显示图标
-  - 替换默认的通知栏样式。
+- Use notification bar style with different settings from default, for example, to control:
+  - Sound, vibration
+  - Display icon
+  - Replace default notification bar style.
 
-### 推送消息指定通知栏样式编号
+### Push Message Specifies Notification Bar Style Number
 
-通知栏样式在服务器端向下推送时，只体现为一个编号（数字）。
+The notification bar style is only represented as a number when pushed down from the server.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>推送通知的样式编号，应该是在客户端做了自定义通知栏样式设置的。</p>
+<p>The style number for push notifications should be set with custom notification bar style on the client.</p>
 <br>
-<p>如果通知上的样式编号，在客户端检查不存在，则使用默认的通知栏样式。</p>
+<p>If the style number on the notification does not exist on the client, the default notification bar style is used.</p>
 </div>
 
 <br>
-不使用自定义通知栏样式时，此编号默认为 0。如需使用自定义的通知栏样式，编号应大于 0 小于 1000。先在客户端调 API 设置通知栏样式，推送设置 Builder ID 值即可在收到消息时得到对应的样式效果。
+When not using a custom notification bar style, this number defaults to 0. If you want to use a custom notification bar style, the number should be greater than 0 and less than 1000. First call the API on the client to set the notification bar style, then set the Builder ID value in the push to get the corresponding style effect when receiving the message.
 
-调 API 进行推送时，在 Notification - Android 属性下设置 [builder_id 值](/jpush/server/push/rest_api_v3_push#android)
+When calling the API for pushing, set the [builder_id value](/jpush/server/push/rest_api_v3_push#android) under Notification - Android properties
 
-在 Portal 上发送通知时，首先选择推送平台为 Android，然后展开“可选设置”，开发者可指定当前要推送的通知的样式编号。如下图所示：
+When sending notifications on the Portal, first select Android as the push platform, then expand "Optional Settings", where developers can specify the style number of the notification to be pushed. As shown below:
 
 ![](https://img.jiguang.cn/docs/2021/jpush/client/image/20190523-101530.png)
 
-### 客户端设置通知栏样式
+### Client Setting Notification Bar Style
 
-自定义的通知栏样式，是在客户端进行设置的。请参考 [通知栏样式定制 API](/jpush/client/Android/android_api#通知栏样式定制-api) 来看所支持的功能。
+Custom notification bar styles are set on the client. Please refer to [Notification Bar Style Customization API](/jpush/client/Android/android_api#通知栏样式定制-api) to see the supported features.
 
-#### 自定义通知栏样式设计
+#### Custom Notification Bar Style Design
 
-- 有个 PushNotificationBuilder 概念，开发者使用 setPushNotificationBuilder 方法为某种类型的 PushNotificationBuilder 指定编号。
-- setPushNotificationBuilder 可以在 JPushInterface.init() 之后任何地方调用，可以是开发者应用的逻辑来触发调用，或者初始化时调用。
-- 只需要设置一次，JPush SDK 会记住这个设置。在下次收到推送通知时，就根据通知里指定的编号来找到 PushNotificationBuilder 来展现、执行。
+- There is a PushNotificationBuilder concept. Developers use the setPushNotificationBuilder method to specify a number for a certain type of PushNotificationBuilder.
+- setPushNotificationBuilder can be called anywhere after JPushInterface.init(). It can be triggered by the developer's application logic or called during initialization.
+- It only needs to be set once. JPush SDK will remember this setting. The next time a push notification is received, it will find the PushNotificationBuilder based on the number specified in the notification to display and execute.
 
-#### API - setDefaultPushNotificationBuilder 设置默认
+#### API - setDefaultPushNotificationBuilder Set Default
 
-此 API 改变默认的编号为 0 的通知栏样式。
+This API changes the default notification bar style with number 0.
 
-#### API - setPushNotificationBuilder 指定编号
+#### API - setPushNotificationBuilder Specify Number
 
-此 API 为开发者指定的编号，设置一个自定义的 PushNotificationBuilder（通知样式构建器）。
+This API sets a custom PushNotificationBuilder (notification style builder) for the number specified by the developer.
 
-#### Example - 基础的 PushNotificationBuilder
+#### Example - Basic PushNotificationBuilder
 
-定制声音、震动、闪灯等 Notification 样式。
+Customize sound, vibration, blinking lights and other Notification styles.
 
     BasicPushNotificationBuilder builder = new BasicPushNotificationBuilder(MainActivity.this);
     builder.statusBarDrawable = R.drawable.jpush_notification_icon;
     builder.notificationFlags = Notification.FLAG_AUTO_CANCEL
-    		| Notification.FLAG_SHOW_LIGHTS;  //设置为自动消失和呼吸灯闪烁
+    		| Notification.FLAG_SHOW_LIGHTS;  //Set to auto-dismiss and breathing light flash
     builder.notificationDefaults = Notification.DEFAULT_SOUND
     		| Notification.DEFAULT_VIBRATE
-    		| Notification.DEFAULT_LIGHTS;  // 设置为铃声、震动、呼吸灯闪烁都要
+    		| Notification.DEFAULT_LIGHTS;  // Set to require sound, vibration, and breathing light flash
     JPushInterface.setPushNotificationBuilder(1, builder);
 
-定制带按钮的 Notification 样式（3.0.0 及以上版本 sdk 才支持该样式，且该样式在某些与 Android 原生系统有差异的机型上无法正常显示）。
+Customize Notification style with buttons (only supported by SDK version 3.0.0 and above, and this style cannot be displayed normally on some models that differ from the native Android system).
 
     MultiActionsNotificationBuilder builder = new MultiActionsNotificationBuilder(PushSetActivity.this);
-    //添加按钮，参数（按钮图片、按钮文字、扩展数据）
+    //Add button, parameters (button image, button text, extended data)
     builder.addJPushAction(R.drawable.jpush_ic_richpush_actionbar_back, "first", "my_extra1");
     builder.addJPushAction(R.drawable.jpush_ic_richpush_actionbar_back, "second", "my_extra2");
     builder.addJPushAction(R.drawable.jpush_ic_richpush_actionbar_back, "third", "my_extra3");
     JPushInterface.setPushNotificationBuilder(2, builder);
 
-#### Example - 高级自定义的 PushNotificationBuilder
+#### Example - Advanced Custom PushNotificationBuilder
 
-基于基础的 PushNotificationBuilder，可进一步地定制 Notification 的 Layout。
+Based on the basic PushNotificationBuilder, the Notification Layout can be further customized.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>这里作为 example 的 customer_notitfication_layout 在我们的 example 项目的 /res/layout/ 下可以找到。你完全可以用自己的 layout。</p>
+<p>The customer_notitfication_layout used here as an example can be found in the /res/layout/ of our example project. You can fully use your own layout.</p>
 </div>
 <br>
 
 ```
 	CustomPushNotificationBuilder builder = new
 	CustomPushNotificationBuilder(MainActivity.this,
-	                          R.layout.customer_notitfication_layout,
-	                          R.id.icon,
-	                          R.id.title,
-	                          R.id.text,
-	                          R.id.time); 
-	                         // 指定定制的 Notification Layout
-	builder.statusBarDrawable = R.drawable.your_notification_icon;     
-	// 指定最顶层状态栏小图标
-	builder.layoutIconDrawable = R.drawable.your_2_notification_icon;  
-	// 指定下拉状态栏时显示的通知图标
+	                          R.layout.customer_notitfication_layout,
+	                          R.id.icon,
+	                          R.id.title,
+	                          R.id.text,
+	                          R.id.time); 
+	                         // Specify custom Notification Layout
+	builder.statusBarDrawable = R.drawable.your_notification_icon;     
+	// Specify top-level status bar small icon
+	builder.layoutIconDrawable = R.drawable.your_2_notification_icon;  
+	// Specify notification icon displayed when pulling down the status bar
 	JPushInterface.setPushNotificationBuilder(2, builder);
 ```
 
-#### 通知栏样式定义不符合要求？
+#### Notification Bar Style Definition Does Not Meet Requirements?
 
-以上提供的自定义通知栏样式的功能是有限的。比如：Android SDK 4.0 以后的 [Notification](http://developer.android.com/reference/android/app/Notification.html) 支持指定 Style ，而这种复杂的通知样式定义 JPush SDK 还未有支持。
+The custom notification bar style function provided above is limited. For example: Android SDK 4.0 and later [Notification](http://developer.android.com/reference/android/app/Notification.html) supports specifying Style, and this complex notification style definition is not yet supported by JPush SDK.
 
-或者你想要自定义的复杂的通知样式，但不愿意使用上述高级的自定义通知栏定制功能。
+Or you want to customize complex notification styles, but don't want to use the above advanced custom notification bar customization function.
 
-建议不要使用 JPush 提供的通知功能，而使用自定义消息功能。
+It is recommended not to use the notification function provided by JPush, but to use the custom message function instead.
 
-即：推送自定义消息到客户端后，App 取到自定义消息全部内容，然后 App 自己来写代码做通知的展示。请参考文档：通知 vs. 自定义消息。
+That is: after pushing a custom message to the client, the App retrieves the full content of the custom message, and then the App writes its own code to display the notification. Please refer to the documentation: Notification vs. Custom Message.
 
 <a name="vs"></a>
 
-## 通知 vs 自定义消息
+## Notification vs Custom Message
 
-极光推送包含有通知与自定义消息两种类型的推送。本文描述他们的区别，以及建议的应用场景。
+JiGuang Push includes two types of push: Notification and Custom Message. This article describes their differences and recommended usage scenarios.
 
-### 两者的区别 - 功能角度
+### Difference Between The Two - From Functional Perspective
 
-#### 通知
+#### Notification
 
-通知（Notification），指在手机的通知栏（状态栏）上会显示的一条通知信息。这是 Android / iOS 的基本功能。
+Notification refers to a notification message that will be displayed on the phone's notification bar (status bar). This is a basic feature of Android / iOS.
 
-通知主要用于提示用户。一条通知，简单的填写纯文本的通知内容即可。
+Notifications are mainly used to alert users. A notification can simply be filled with plain text content.
 
-应用加上通知功能，有利于提高应用的活跃度。
+Adding notification function to an application helps improve application engagement.
 
-#### 自定义消息
+#### Custom Message
 
-自定义消息不是通知，默认不会被 SDK 展示到通知栏上，极光推送仅负责透传给 SDK。其内容和展示形式完全由开发者自己定义。
+Custom messages are not notifications and will not be displayed on the notification bar by the SDK by default. JiGuang Push is only responsible for passing them through to the SDK. The content and display form are completely defined by the developer.
 
-自定义消息主要用于应用的内部业务逻辑和特殊展示需求。
+Custom messages are mainly used for internal business logic and special display requirements of the application.
 
-### 两者的区别 - 开发者使用角度
+### Difference Between The Two - From Developer's Perspective
 
-#### 通知
+#### Notification
 
-简单场景下的通知，用户可以不写一行代码，而完全由 SDK 来负责默认的效果展示，以及默认用户点击时打开应用的主界面。
+For simple notification scenarios, users can write zero lines of code, and the SDK is completely responsible for the default effect display and the default behavior of opening the application's main interface when users click.
 
-JPush Android SDK 提供了 API 让开发者来定制通知栏的效果，请参考：自定义通知栏样式教程；也提供了接收推送消息 Receiver 让你来定制在收到通知时与用户点击通知时的不同行为。
+JPush Android SDK provides APIs for developers to customize the notification bar effect, please refer to: Custom Notification Bar Style Tutorial; it also provides a Receiver for receiving push messages that allows you to customize different behaviors when receiving notifications and when users click on notifications.
 
-#### 自定义消息
+#### Custom Message
 
-SDK 不会把自定义消息展示到通知栏。所以调试时，需要到日志里才可以看到服务器端推送的自定义消息。
+The SDK will not display custom messages in the notification bar. Therefore, during debugging, you need to check the log to see the custom messages pushed from the server.
 
-自定义消息一定要由开发者写 [接收推送消息 Receiver](/jpush/client/Android/android_api#接收推送消息-receiver) 来处理收到的消息。
+Custom messages must be handled by developers writing a [Receiver for Receiving Push Messages](/jpush/client/Android/android_api#接收推送消息-receiver) to handle received messages.
 
 <div style="font-size:13px;background: #E0EFFE;border: 1px solid #ACBFD7;border-radius: 3px;padding: 8px 16px; padding-bottom: 0;margin-bottom: 0;">
-<p>注意：<p>
-	<p>当自定义消息内容 msg_content 为空时，SDK 不会对消息进行广播，使得 App 无法接收到推送的消息，因此建议在使用自定义消息推送时添加内容。</p>
+<p>Note:<p>
+	<p>When the custom message content msg_content is empty, the SDK will not broadcast the message, making it impossible for the App to receive the pushed message. Therefore, it is recommended to add content when using custom message push.</p>
 </div>
 
-### 使用通知   
+### Using Notification   
 
-请参考以下示例代码。
+Please refer to the following sample code.
 
 ```
 public class MyReceiver extends BroadcastReceiver {
-    private static final String TAG = "MyReceiver";
-     
-    private NotificationManager nm;
-     
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        if (null == nm) {
-            nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        }
-         
-        Bundle bundle = intent.getExtras();
-        Logger.d(TAG, "onReceive - " + intent.getAction() + ", extras: " + AndroidUtil.printBundle(bundle));
-         
-        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {
-            Logger.d(TAG, "JPush 用户注册成功");
-             
-        } else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {
-            Logger.d(TAG, "接受到推送下来的自定义消息");
-                     
-        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {
-            Logger.d(TAG, "接受到推送下来的通知");
-     
-            receivingNotification(context,bundle);
- 
-        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {
-            Logger.d(TAG, "用户点击打开了通知");
-        
-           openNotification(context,bundle);
- 
-        } else {
-            Logger.d(TAG, "Unhandled intent - " + intent.getAction());
-        }
-    }
- 
-   private void receivingNotification(Context context, Bundle bundle){
-        String title = bundle.getString(JPushInterface.EXTRA_NOTIFICATION_TITLE);
-        Logger.d(TAG, " title : " + title);
-        String message = bundle.getString(JPushInterface.EXTRA_ALERT);
-        Logger.d(TAG, "message : " + message);
-        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
-        Logger.d(TAG, "extras : " + extras);
-    }
- 
-   private void openNotification(Context context, Bundle bundle){
-        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
-        String myValue = "";
-        try {
-            JSONObject extrasJson = new JSONObject(extras);
-            myValue = extrasJson.optString("myKey");
-        } catch (Exception e) {
-            Logger.w(TAG, "Unexpected: extras is not a valid json", e);
-            return;
-        }
-        if (TYPE_THIS.equals(myValue)) {
-            Intent mIntent = new Intent(context, ThisActivity.class);
-            mIntent.putExtras(bundle);
-            mIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(mIntent);
-        } else if (TYPE_ANOTHER.equals(myValue)){
-            Intent mIntent = new Intent(context, AnotherActivity.class);
-            mIntent.putExtras(bundle);
-            mIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(mIntent);
-        }
-    }
+    private static final String TAG = "MyReceiver";
+     
+    private NotificationManager nm;
+     
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (null == nm) {
+            nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        }
+         
+        Bundle bundle = intent.getExtras();
+        Logger.d(TAG, "onReceive - " + intent.getAction() + ", extras: " + AndroidUtil.printBundle(bundle));
+         
+        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {
+            Logger.d(TAG, "JPush user registration successful");
+             
+        } else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {
+            Logger.d(TAG, "Received custom message pushed down");
+                     
+        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {
+            Logger.d(TAG, "Received notification pushed down");
+     
+            receivingNotification(context,bundle);
+
+        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {
+            Logger.d(TAG, "User clicked to open notification");
+        
+           openNotification(context,bundle);
+
+        } else {
+            Logger.d(TAG, "Unhandled intent - " + intent.getAction());
+        }
+    }
+
+   private void receivingNotification(Context context, Bundle bundle){
+        String title = bundle.getString(JPushInterface.EXTRA_NOTIFICATION_TITLE);
+        Logger.d(TAG, " title : " + title);
+        String message = bundle.getString(JPushInterface.EXTRA_ALERT);
+        Logger.d(TAG, "message : " + message);
+        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
+        Logger.d(TAG, "extras : " + extras);
+    }
+
+   private void openNotification(Context context, Bundle bundle){
+        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
+        String myValue = "";
+        try {
+            JSONObject extrasJson = new JSONObject(extras);
+            myValue = extrasJson.optString("myKey");
+        } catch (Exception e) {
+            Logger.w(TAG, "Unexpected: extras is not a valid json", e);
+            return;
+        }
+        if (TYPE_THIS.equals(myValue)) {
+            Intent mIntent = new Intent(context, ThisActivity.class);
+            mIntent.putExtras(bundle);
+            mIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(mIntent);
+        } else if (TYPE_ANOTHER.equals(myValue)){
+            Intent mIntent = new Intent(context, AnotherActivity.class);
+            mIntent.putExtras(bundle);
+            mIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(mIntent);
+        }
+    }
 }
 ```
 
-### 使用自定义消息
+### Using Custom Message
 
-使用自定义消息，在客户端 App 里一定要写代码，去接受 JPush SDK 的广播，从而取得推送下来的消息内容。具体请参考文档：[接收推送消息 Receiver](/jpush/client/Android/android_api#接收推送消息-receiver)。
+When using custom messages, the client App must write code to receive the broadcast from JPush SDK, thereby obtaining the content of the pushed message. For details, please refer to the documentation: [Receiver for Receiving Push Messages](/jpush/client/Android/android_api#接收推送消息-receiver).
 
-以下代码来自于推聊。
+The following code is from TalkPush.
 
 ```
 public class TalkReceiver extends BroadcastReceiver {
-    private static final String TAG = "TalkReceiver";
-     
-    private NotificationManager nm;
-     
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        if (null == nm) {
-            nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        }
-         
-        Bundle bundle = intent.getExtras();
-        Logger.d(TAG, "onReceive - " + intent.getAction() + ", extras: " + AndroidUtil.printBundle(bundle));
-         
-        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {
-            Logger.d(TAG, "JPush 用户注册成功");
-             
-        } else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {
-            Logger.d(TAG, "接受到推送下来的自定义消息");
-             
-            // Push Talk messages are push down by custom message format
-            processCustomMessage(context, bundle);
-         
-        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {
-            Logger.d(TAG, "接受到推送下来的通知");
-     
-            receivingNotification(context,bundle);
- 
-        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {
-            Logger.d(TAG, "用户点击打开了通知");
-        
-           openNotification(context,bundle);
- 
-        } else {
-            Logger.d(TAG, "Unhandled intent - " + intent.getAction());
-        }
-    }
-     
-    private void processCustomMessage(Context context, Bundle bundle) {
-        String title = bundle.getString(JPushInterface.EXTRA_TITLE);
-        String message = bundle.getString(JPushInterface.EXTRA_MESSAGE);
-        if (StringUtils.isEmpty(title)) {
-            Logger.w(TAG, "Unexpected: empty title (friend). Give up");
-            return;
-        }
-         
-        boolean needIncreaseUnread = true;
-         
-        if (title.equalsIgnoreCase(Config.myName)) {
-            Logger.d(TAG, "Message from myself. Give up");
-            needIncreaseUnread = false;
-            if (!Config.IS_TEST_MODE) {
-                return;
-            }
-        }
-         
-        String channel = null;
-        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
-        try {
-            JSONObject extrasJson = new JSONObject(extras);
-            channel = extrasJson.optString(Constants.KEY_CHANNEL);
-        } catch (Exception e) {
-            Logger.w(TAG, "Unexpected: extras is not a valid json", e);
-        }
-         
-        // Send message to UI (Webview) only when UI is up
-        if (!Config.isBackground) {
-            Intent msgIntent = new Intent(MainActivity.MESSAGE_RECEIVED_ACTION);
-            msgIntent.putExtra(Constants.KEY_MESSAGE, message);
-            msgIntent.putExtra(Constants.KEY_TITLE, title);
-            if (null != channel) {
-                msgIntent.putExtra(Constants.KEY_CHANNEL, channel);
-            }
-             
-            JSONObject all = new JSONObject();
-            try {
-                all.put(Constants.KEY_TITLE, title);
-                all.put(Constants.KEY_MESSAGE, message);
-                all.put(Constants.KEY_EXTRAS, new JSONObject(extras));
-            } catch (JSONException e) {
-            }
-            msgIntent.putExtra("all", all.toString());
-             
-            context.sendBroadcast(msgIntent);
-        }
-         
-        String chatting = title;
-        if (!StringUtils.isEmpty(channel)) {
-            chatting = channel;
-        }
-         
-        String currentChatting = MyPreferenceManager.getString(Constants.PREF_CURRENT_CHATTING, null);
-        if (chatting.equalsIgnoreCase(currentChatting)) {
-            Logger.d(TAG, "Is now chatting with - " + chatting + ". Dont show notificaiton.");
-            needIncreaseUnread = false;
-            if (!Config.IS_TEST_MODE) {
-                return;
-            }
-        }
-         
-        if (needIncreaseUnread) {
-            unreadMessage(title, channel);
-        }
-         
-        NotificationHelper.showMessageNotification(context, nm, title, message, channel);
-    }
-     
-    // When received message, increase unread number for Recent Chat
-    private void unreadMessage(final String friend, final String channel) {
-        new Thread() {
-            public void run() {
-                String chattingFriend = null;
-                if (StringUtils.isEmpty(channel)) {
-                    chattingFriend = friend;
-                }
-                 
-                Map<String, String> params = new HashMap<String, String>();
-                params.put("udid", Config.udid);
-                params.put("friend", chattingFriend);
-                params.put("channel_name", channel);
-                 
-                try {
-                    HttpHelper.post(Constants.PATH_UNREAD, params);
-                } catch (Exception e) {
-                    Logger.e(TAG, "Call pushtalk api to report unread error", e);
-                }
-            }
-        }.start();
-    }
+    private static final String TAG = "TalkReceiver";
+     
+    private NotificationManager nm;
+     
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (null == nm) {
+            nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        }
+         
+        Bundle bundle = intent.getExtras();
+        Logger.d(TAG, "onReceive - " + intent.getAction() + ", extras: " + AndroidUtil.printBundle(bundle));
+         
+        if (JPushInterface.ACTION_REGISTRATION_ID.equals(intent.getAction())) {
+            Logger.d(TAG, "JPush user registration successful");
+             
+        } else if (JPushInterface.ACTION_MESSAGE_RECEIVED.equals(intent.getAction())) {
+            Logger.d(TAG, "Received custom message pushed down");
+             
+            // Push Talk messages are push down by custom message format
+            processCustomMessage(context, bundle);
+         
+        } else if (JPushInterface.ACTION_NOTIFICATION_RECEIVED.equals(intent.getAction())) {
+            Logger.d(TAG, "Received notification pushed down");
+     
+            receivingNotification(context,bundle);
+
+        } else if (JPushInterface.ACTION_NOTIFICATION_OPENED.equals(intent.getAction())) {
+            Logger.d(TAG, "User clicked to open notification");
+        
+           openNotification(context,bundle);
+
+        } else {
+            Logger.d(TAG, "Unhandled intent - " + intent.getAction());
+        }
+    }
+     
+    private void processCustomMessage(Context context, Bundle bundle) {
+        String title = bundle.getString(JPushInterface.EXTRA_TITLE);
+        String message = bundle.getString(JPushInterface.EXTRA_MESSAGE);
+        if (StringUtils.isEmpty(title)) {
+            Logger.w(TAG, "Unexpected: empty title (friend). Give up");
+            return;
+        }
+         
+        boolean needIncreaseUnread = true;
+         
+        if (title.equalsIgnoreCase(Config.myName)) {
+            Logger.d(TAG, "Message from myself. Give up");
+            needIncreaseUnread = false;
+            if (!Config.IS_TEST_MODE) {
+                return;
+            }
+        }
+         
+        String channel = null;
+        String extras = bundle.getString(JPushInterface.EXTRA_EXTRA);
+        try {
+            JSONObject extrasJson = new JSONObject(extras);
+            channel = extrasJson.optString(Constants.KEY_CHANNEL);
+        } catch (Exception e) {
+            Logger.w(TAG, "Unexpected: extras is not a valid json", e);
+        }
+         
+        // Send message to UI (Webview) only when UI is up
+        if (!Config.isBackground) {
+            Intent msgIntent = new Intent(MainActivity.MESSAGE_RECEIVED_ACTION);
+            msgIntent.putExtra(Constants.KEY_MESSAGE, message);
+            msgIntent.putExtra(Constants.KEY_TITLE, title);
+            if (null != channel) {
+                msgIntent.putExtra(Constants.KEY_CHANNEL, channel);
+            }
+             
+            JSONObject all = new JSONObject();
+            try {
+                all.put(Constants.KEY_TITLE, title);
+                all.put(Constants.KEY_MESSAGE, message);
+                all.put(Constants.KEY_EXTRAS, new JSONObject(extras));
+            } catch (JSONException e) {
+            }
+            msgIntent.putExtra("all", all.toString());
+             
+            context.sendBroadcast(msgIntent);
+        }
+         
+        String chatting = title;
+        if (!StringUtils.isEmpty(channel)) {
+            chatting = channel;
+        }
+         
+        String currentChatting = MyPreferenceManager.getString(Constants.PREF_CURRENT_CHATTING, null);
+        if (chatting.equalsIgnoreCase(currentChatting)) {
+            Logger.d(TAG, "Is now chatting with - " + chatting + ". Dont show notificaiton.");
+            needIncreaseUnread = false;
+            if (!Config.IS_TEST_MODE) {
+                return;
+            }
+        }
+         
+        if (needIncreaseUnread) {
+            unreadMessage(title, channel);
+        }
+         
+        NotificationHelper.showMessageNotification(context, nm, title, message, channel);
+    }
+     
+    // When received message, increase unread number for Recent Chat
+    private void unreadMessage(final String friend, final String channel) {
+        new Thread() {
+            public void run() {
+                String chattingFriend = null;
+                if (StringUtils.isEmpty(channel)) {
+                    chattingFriend = friend;
+                }
+                 
+                Map<String, String> params = new HashMap<String, String>();
+                params.put("udid", Config.udid);
+                params.put("friend", chattingFriend);
+                params.put("channel_name", channel);
+                 
+                try {
+                    HttpHelper.post(Constants.PATH_UNREAD, params);
+                } catch (Exception e) {
+                    Logger.e(TAG, "Call pushtalk api to report unread error", e);
+                }
+            }
+        }.start();
+    }
 }
 ```
 

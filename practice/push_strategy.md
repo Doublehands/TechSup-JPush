@@ -1,30 +1,30 @@
-# 通知下发策略
-随着厂商服务器对 [厂商限额及 QPS 限制](/jpush/client/Android/android_3rd_qps) 的逐步收紧，推送的抵达率和下发速度也受到相应的影响。为了更好地提升抵达率和下发速度，极光推送提供通知下发策略功能，您可以在推送时自定义不同通道的通知下发策略，详情参考下文。
-## 通道说明
-> 通知下发策略仅对 Android 平台集成了厂商通道的设备有效，集成厂商通道参考 [厂商通道 SDK 集成指南](/jpush/client/Android/android_3rd_guide)。
+# Notification Delivery Strategy
+As vendor servers gradually tighten [vendor quotas and QPS limits](/jpush/client/Android/android_3rd_qps), push arrival rate and delivery speed are affected accordingly. To better improve arrival rate and delivery speed, JiGuang Push provides notification delivery strategy function. You can customize notification delivery strategies for different channels when pushing, refer to details below.
+## Channel Description
+> Notification delivery strategy is only valid for Android platform devices that have integrated vendor channels. For vendor channel integration refer to [Vendor Channel SDK Integration Guide](/jpush/client/Android/android_3rd_guide).
 
-| 通道 | 描述 | 支持手机类型 |
+| Channel | Description | Supported Phone Types |
 | --- | --- | --- |
-| 极光通道 | 极光通道是自建通道，需要依赖长连接才能收到推送，设备离线时消息不会下发。 | 所有可以成功注册极光通道的机型。 |
-| 厂商通道 | <li>厂商通道是系统通道，设备离线也可以收到推送。 <li>支持小米、华为、OPPO、vivo、魅族、FCM 通道。 | 小米、华为、OPPO、vivo、魅族、谷歌手机等。 |
+| JiGuang Channel | JiGuang channel is self-built channel, needs to rely on long connection to receive push, messages will not be delivered when device is offline. | All phone models that can successfully register JiGuang channel. |
+| Vendor Channel | <li>Vendor channel is system channel, can receive push even when device is offline. <li>Supports Xiaomi, Huawei, OPPO, vivo, Meizu, FCM channels. | Xiaomi, Huawei, OPPO, vivo, Meizu, Google phones etc. |
 
-## 使用说明
-### 服务端使用
-下发时在 options 字段下配置 third_party_channel 字段，并在对应的厂商 key 下配置策略参数即可按照策略进行推送。
+## Usage Instructions
+### Server Side Usage
+When delivering, configure third_party_channel field under options field, and configure strategy parameters under corresponding vendor key to push according to strategy.
 
-- options.third_party_channel 的 key 只支持 xiaomi、huawei、meizu、oppo、vivo、fcm 类型用户。 key 可以为上述 6 个类型中的其中一个或者多个同时存在，未传递的 key 其对应的厂商下发走默认下发逻辑。
-- 默认下发逻辑：
-   - 免费用户：distribution 默认值为 secondary_push，distribution_fcm 默认值为 secondary_fcm_push。
-   - VIP 用户：distribution 默认值为 first_ospush，distribution_fcm 默认值为 fcm。
-- 厂商类型的 key 对应的 3 个策略参数说明如下：
+- Key of options.third_party_channel only supports xiaomi, huawei, meizu, oppo, vivo, fcm type users. Key can be one or multiple of above 6 types simultaneously, keys not passed will have corresponding vendor delivery follow default delivery logic.
+- Default delivery logic:
+   - Free users: distribution default value is secondary_push, distribution_fcm default value is secondary_fcm_push.
+   - VIP users: distribution default value is first_ospush, distribution_fcm default value is fcm.
+- 3 strategy parameters corresponding to vendor type key are described as follows:
 
-| 关键字 | 类型 | 选项 | 含义 | 说明 |
+| Keyword | Type | Option | Meaning | Description |
 | --- | --- | --- | --- | --- |
-| distribution | string | 可选 | 通知栏消息下发逻辑 | 取值不能为空字符串。<li>first_ospush（VIP）：成功注册厂商通道的设备走厂商通道，仅注册极光通道的设备走极光通道送。<li>ospush（VIP）：表示推送强制走厂商通道下发。 需要特别注意，只要指定此值的厂商对应配额不够时，推送请求会失败，返回 1012 错误码。<br />举例：假设指定一个小米用户的 RegistrationID 推送，请求时针对小米、OPPO 等厂商通道都指定了“ospush”，且 OPPO 厂商通道都配额已经用完，则推送同样会返回 1012 错误，提示厂商配额不足。<li>jpush：表示推送强制走极光通道下发。<li>secondary_push：表示推送优先走极光，极光不在线再走厂商，厂商作为辅助（建议此种方式）。|
-| distribution_fcm | string | 可选 | 通知栏消息 fcm+ 国内厂商组合类型下发逻辑 | 取值不能为空字符串。<li>jpush：表示推送强制走极光通道下发。<li>fcm（VIP）：表示推送强制走 fcm 通道下发。<li>pns（VIP）：表示推送强制走小米 / 华为 / 魅族 /oppo/vivo 通道下发。<li>secondary_fcm_push：表示针对 fcm+ 国内厂商组合类型用户，推送优先走极光，极光不在线再走 fcm 通道，fcm 作为辅助。<li>secondary_pns_push：表示针对 fcm+ 国内厂商组合类型用户，推送优先走极光，极光不在线再走厂商通道，厂商作为辅助。|
-| distribution_customize | string | 可选 | 自定义消息国内厂商类型下发逻辑 | 定义国内厂商类型用户（当前仅对 xiaomi、huawei 生效）下发自定义消息的逻辑，取值不能为空字符串，此功能生效需 Android push SDK ≥ V3.9.0。<li>jpush：表示推送强制走极光通道下发。<li>first_ospush（VIP）：成功注册厂商通道的设备走厂商通道，仅注册极光通道的设备走极光通道。<li>secondary_push：表示推送优先走极光，极光不在线再走厂商，厂商作为辅助。|
+| distribution | string | Optional | Notification bar message delivery logic | Value cannot be empty string.<li>first_ospush (VIP): Devices successfully registered to vendor channel use vendor channel, devices only registered to JiGuang channel use JiGuang channel.<li>ospush (VIP): Indicates push is forced to use vendor channel delivery. Need special attention, as long as vendor corresponding to this value has insufficient quota, push request will fail, returning 1012 error code.<br />Example: Assume specifying a Xiaomi user's RegistrationID for push, when requesting specified "ospush" for Xiaomi, OPPO and other vendor channels, and OPPO vendor channel quota is already used up, push will also return 1012 error, indicating vendor quota insufficient.<li>jpush: Indicates push is forced to use JiGuang channel delivery.<li>secondary_push: Indicates push prioritizes JiGuang, uses vendor when JiGuang is offline, vendor as auxiliary (recommend this method).|
+| distribution_fcm | string | Optional | Notification bar message fcm+ domestic vendor combination type delivery logic | Value cannot be empty string.<li>jpush: Indicates push is forced to use JiGuang channel delivery.<li>fcm (VIP): Indicates push is forced to use fcm channel delivery.<li>pns (VIP): Indicates push is forced to use Xiaomi / Huawei / Meizu /oppo/vivo channel delivery.<li>secondary_fcm_push: Indicates for fcm+ domestic vendor combination type users, push prioritizes JiGuang, uses fcm channel when JiGuang is offline, fcm as auxiliary.<li>secondary_pns_push: Indicates for fcm+ domestic vendor combination type users, push prioritizes JiGuang, uses vendor channel when JiGuang is offline, vendor as auxiliary.|
+| distribution_customize | string | Optional | Custom message domestic vendor type delivery logic | Defines logic for delivering custom messages to domestic vendor type users (currently only effective for xiaomi, huawei), value cannot be empty string, this function requires Android push SDK ≥ V3.9.0.<li>jpush: Indicates push is forced to use JiGuang channel delivery.<li>first_ospush (VIP): Devices successfully registered to vendor channel use vendor channel, devices only registered to JiGuang channel use JiGuang channel.<li>secondary_push: Indicates push prioritizes JiGuang, uses vendor when JiGuang is offline, vendor as auxiliary.|
 
-#### API 示例
+#### API Example
 
 ```
 "third_party_channel":{
@@ -42,7 +42,7 @@
               "distribution":"jpush",
               "distribution_fcm":"pns" 
     },
-    "fcm":{   // 这个参数不支持 distribution_fcm 字段
+    "fcm":{   // This parameter does not support distribution_fcm field
               "distribution":"jpush"  
     },
     "oppo":{
@@ -56,16 +56,16 @@
 }
 ```
 
-### 控制台使用
-#### 通知消息
-进入【极光推送】-【创建推送】-【通知消息】页面，点击【Android 平台】-【高级设置】-【通知下发策略】，选择需要配置的通知下发策略。
-> 厂商通道状态显示了当前应用开通和配置厂商通道的情况，通知下发策略仅对集成了厂商通道的设备有效。
+### Console Usage
+#### Notification Message
+Enter [JiGuang Push]-[Create Push]-[Notification Message] page, click [Android Platform]-[Advanced Settings]-[Notification Delivery Strategy], select notification delivery strategy that needs to be configured.
+> Vendor channel status shows current application's vendor channel activation and configuration situation, notification delivery strategy is only valid for devices that have integrated vendor channels.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16535546994947.jpg)
 
 
-#### 自定义消息
-进入【极光推送】-【创建推送】-【自定义消息】页面，点击【Android 平台】-【高级设置】-【通知下发策略】，选择需要配置的通知下发策略。
-> 厂商通道状态显示了当前应用开通和配置厂商通道的情况，通知下发策略仅对集成了厂商通道的设备有效。
+#### Custom Message
+Enter [JiGuang Push]-[Create Push]-[Custom Message] page, click [Android Platform]-[Advanced Settings]-[Notification Delivery Strategy], select notification delivery strategy that needs to be configured.
+> Vendor channel status shows current application's vendor channel activation and configuration situation, notification delivery strategy is only valid for devices that have integrated vendor channels.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/practice/assets/16518967618544.jpg)

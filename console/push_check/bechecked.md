@@ -1,16 +1,16 @@
-# 被审记录
-## 前提条件
-在【推送设置】-【安全管理】页面，已经启用了推送审核功能。
-## 被审记录说明
-创建推送后，进入【消息推送】-【推送审核】-【被审记录】页面，可以查看所有状态的被审记录。
+# Audited Records
+## Prerequisites
+On【Push Settings】-【Security Management】page, push audit function has been enabled.
+## Audited Records Description
+After creating push, enter【Message Push】-【Push Audit】-【Audited Records】page, can view audited records of all statuses.
 
-- 待审核：需要审核人员审核的推送。
-- 审核通过：被审核人员判定为满足下发条件的推送。
-- 审核不通过：被审核人员判定为不满足下发条件的推送。
-- 已撤销：创建者已经撤销的推送。
-- 已过期：已经过了定时发送时间的推送。
+- Pending Audit: Pushes that need audit personnel to review.
+- Audit Passed: Pushes determined by audit personnel to meet delivery conditions.
+- Audit Failed: Pushes determined by audit personnel to not meet delivery conditions.
+- Revoked: Pushes already revoked by creator.
+- Expired: Pushes that have passed scheduled sending time.
 
 ![](https://img.jiguang.cn/docs/2023/jpush/console/push_check/assets/16432783082740.jpg)
 
-## 撤销待审核推送
-在待审核列表中选择需要撤销的推送，点击“撤销”，经过二次确认后即可撤销该被审记录，审核人员的待审核列表这条记录也会被删除。<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_check/assets/16432783179058.jpg)
+## Revoke Pending Audit Push
+In pending audit list, select push that needs to be revoked, click "Revoke", after secondary confirmation can revoke this audited record. This record will also be deleted from audit personnel's pending audit list.<br />![](https://img.jiguang.cn/docs/2023/jpush/console/push_check/assets/16432783179058.jpg)

@@ -1,123 +1,123 @@
-# iOS SDK 概述
+# iOS SDK Overview
 
-- [iOS 常见问题](ios_faq)
-- [iOS 客户端 SDK 下载](/jpush/resources)
+- [iOS FAQ](ios_faq)
+- [iOS Client SDK Download](/jpush/resources)
 
 ## JPush iOS
 
 ![jpush_ios](https://img.jiguang.cn/docs/2021/jpush/client/image/jpush_ios.png)
 
-从上图可以看出，JPush iOS Push 包括 2 个部分，APNs 推送（代理），与 JPush 应用内消息。
+As shown in the figure above, JPush iOS Push includes 2 parts: APNs push (proxy) and JPush in-app messaging.
 
-红色部分是 APNs 推送，JPush 代理开发者的应用（需要基于开发者提供的应用证书），向苹果 APNs 服务器推送。由 APNs Server 推送到 iOS 设备上。
+The red part is APNs push. JPush acts as a proxy for developer's application (requires application certificate provided by developer) to push to Apple APNs server, which then pushes to iOS devices.
 
-蓝色部分是 JPush 应用内推送部分，即 App 启动时，内嵌的 JPush SDK 会开启长连接到 JPush Server，从而 JPush Server 可以推送消息到 App 里。
+The blue part is JPush in-app push part. When App starts, the embedded JPush SDK will establish a long connection to JPush Server, so JPush Server can push messages to the App.
 
-### APNs 通知
+### APNs Notification
 
-APNs 通知：是指通过向 Apple APNs 服务器发送通知，到达 iOS 设备，由 iOS 系统提供展现的推送。用户可以通过 IOS 系统的 “设置” >> “通知” 进行设置，开启或者关闭某一个 App 的推送能力。
+APNs notification: Refers to push notifications sent through Apple APNs server to iOS devices, displayed by iOS system. Users can configure through iOS system "Settings" >> "Notifications" to enable or disable push capability for a certain App.
 
-JPush iOS SDK 不负责 APNs 通知的展现，只是向 JPush 服务器端上传 Device Token 信息，JPush 服务器端代理开发者向 Apple APNs 推送通知。
+JPush iOS SDK is not responsible for displaying APNs notifications, but only uploads Device Token information to JPush server. JPush server acts as proxy for developers to push notifications to Apple APNs.
 
-[获取 APNs 推送内容](ios_api#获取-apns（通知）-推送内容)
+[Get APNs Push Content](ios_api#get-apns-notification-push-content)
 
-### 应用内消息
+### In-App Message
 
-应用内消息：JPush iOS SDK 提供的应用内消息功能，在 App 在前台时能够收到推送下来的消息。App 可使用此功能来做消息下发动作。
+In-app message: In-app message function provided by JPush iOS SDK allows App to receive pushed messages when in foreground. App can use this function to perform message delivery actions.
 
-此消息不经过 APNs 服务器，完全由 JPush 提供功能支持。
+This message does not go through APNs server and is completely supported by JPush.
 
-[获取应用内消息推送内容](ios_api#获取自定义消息推送内容)
+[Get In-App Message Push Content](ios_api#get-custom-message-push-content)
 
-### APNs 通知与应用内消息对比
+### APNs Notification vs In-App Message Comparison
 
-如果只需要发送通知，则可以忽略应用内消息的处理。对于两种消息的代码处理可以参考 API 部分的描述。
+If you only need to send notifications, you can ignore in-app message handling. Code handling for both types of messages can refer to the API section description.
 
-JPush API v3 支持同时一次调用同时推送 APNs 通知与 JPush 应用内消息。这在某些应用场景里是有意义的。
+JPush API v3 supports pushing both APNs notifications and JPush in-app messages in one call simultaneously. This is meaningful in certain application scenarios.
 
 <div class="table-d" align="center" >
   <table border="1" width = "100%">
     <tr  bgcolor="#D3D3D3" >
       <th ></th>
       <th >APNS</th>
-      <th >应用内消息</th>
+      <th >In-App Message</th>
     </tr>
     <tr >
-      <td>推送原则</td>
-      <td>由 JPush 服务器发送至 APNS 服务器，再下发到手机。</td>
-      <td>由 JPush 直接下发，每次推送都会尝试发送，如果用户在线则立即收到。否则保存为离线。</td>
+      <td>Push Principle</td>
+      <td>Sent by JPush server to APNS server, then delivered to phone.</td>
+      <td>Delivered directly by JPush, each push attempts to send, if user is online then receive immediately. Otherwise save as offline.</td>
     </tr>
     <tr >
-      <td>离线消息</td>
-      <td>离线消息由 APNS 服务器缓存按照 Apple 的逻辑处理。</td>
-      <td>用户不在线 JPush server 会保存离线消息，时长默认保留一天。离线消息保留 5 条。</td>
+      <td>Offline Message</td>
+      <td>Offline messages are cached by APNS server and handled according to Apple's logic.</td>
+      <td>When user is offline, JPush server saves offline messages, default retention is one day. 5 offline messages are retained.</td>
     </tr>
     <tr >
-      <td>推送与证书环境</td>
-      <td>应用证书和推送指定的 iOS 环境匹配才可以收到。</td>
-      <td>自定义消息与 APNS 证书环境无关。</td>
+      <td>Push and Certificate Environment</td>
+      <td>Can only receive if application certificate matches iOS environment specified for push.</td>
+      <td>Custom message is independent of APNS certificate environment.</td>
     </tr>
     <tr >
-      <td>接收方式</td>
-      <td>应用退出，后台以及打开状态都能收到 APNS。</td>
-      <td>需要应用打开，与 JPush 建立连接才能收到。</td>
+      <td>Receiving Method</td>
+      <td>Can receive APNS when application is quit, in background or open state.</td>
+      <td>Requires application to be open and establish connection with JPush to receive.</td>
     </tr>
     <tr >
-      <td>展示效果</td>
-      <td>如果应用后台或退出，会有系统的 APNS 提醒。<p>如果应用处于打开状态，则不展示，iOS 10 开始可实现前台展示。</p></td>
-      <td>非 APNS，默认不展示。可通过获取接口自行编码处理。</td>
+      <td>Display Effect</td>
+      <td>If application is in background or quit, there will be system APNS alert.<p>If application is open, it will not display. Starting from iOS 10, foreground display can be implemented.</p></td>
+      <td>Not APNS, no default display. Can be coded and handled by obtaining interface.</td>
     </tr>
     <tr >
-      <td>处理函数</td>
-      <td>Apple 提供的接口：<a href="ios_api#获取-apns（通知）-推送内容">didReceiveRemoteNotification</a></td>
-      <td>JPush 提供的接口：<a href="ios_api#获取自定义消息推送内容">networkDidReceiveMessage</a></td>
+      <td>Handler Function</td>
+      <td>Interface provided by Apple: <a href="ios_api#get-apns-notification-push-content">didReceiveRemoteNotification</a></td>
+      <td>Interface provided by JPush: <a href="ios_api#get-custom-message-push-content">networkDidReceiveMessage</a></td>
     </tr>
   </table>
 </div>
 
-## iOS SDK 集成
+## iOS SDK Integration
 
-请参考以下文档与教程，来集成 IOS SDK。
+Please refer to the following documents and tutorials to integrate iOS SDK.
 
-- [IOS 集成指南](ios_guide_new)
+- [iOS Integration Guide](ios_guide_new)
 
-## iOS SDK 说明
+## iOS SDK Description
 
-### iOS 版本支持
+### iOS Version Support
 
-- 支持的 iOS 版本为 6.0 及以上版本。
-- 支持 iOS 版本为 10.0 以上的版本时需知。
-  - Notification Service Extension 证书配置时需要注意 BundleID 不能与 Main Target 一致，证书需要单独额外配置。
-  - 请将 Notification Service Extension 中的 Deployment Target 设置为 10.0。
-  - 在 XCode 7 或者更低的版本中删除 Notification Service Extension 所对应的 Target。
-  - 在 XCode 7 或者更低的版本中请将引入的 'UserNotifications.framework' 删除。
-  - 极光从 JPush iOS SDK v4.9.0、JCore iOS SDK v4.1.0 版本起不再支持 armv7 和 armv7s 架构。
-  - JPush SDK v4.9.0 、JCore SDK v4.1.0 支持的iOS系统版本为 iOS 11.0 及以上版本。
+- Supported iOS version is 6.0 and above.
+- When supporting iOS version 10.0 and above, please note:
+  - When configuring Notification Service Extension certificate, BundleID cannot be the same as Main Target, certificate needs to be configured separately.
+  - Please set Deployment Target in Notification Service Extension to 10.0.
+  - Delete the Target corresponding to Notification Service Extension in XCode 7 or lower versions.
+  - In XCode 7 or lower versions, please delete the imported 'UserNotifications.framework'.
+  - JiGuang no longer supports armv7 and armv7s architectures starting from JPush iOS SDK v4.9.0 and JCore iOS SDK v4.1.0.
+  - JPush SDK v4.9.0 and JCore SDK v4.1.0 support iOS system version 11.0 and above.
 
-### 组成
+### Composition
 
-- [请参考 iOS SDK 资源文件说明](https://docs.jiguang.cn/jpush/client/iOS/ios_guide_new#%E8%B5%84%E6%BA%90%E6%96%87%E4%BB%B6)
+- [Please refer to iOS SDK Resource File Description](https://docs.jiguang.cn/jpush/client/iOS/ios_guide_new#resource-files)
 
-### 注意事项
+### Precautions
 
-- [请参考 iOS 常见问题](ios_faq)
+- [Please refer to iOS FAQ](ios_faq)
 
-## JPush APNs 通知的意义
+## Significance of JPush APNs Notification
 
-iOS 平台上推送通知，只有 APNs 这个官方的通道，是可以随时送达的。一般开发者都是自己部署应用服务器向 APNs Server 推送。
+On iOS platform, only the official channel APNs can push notifications that can be delivered at any time. Generally developers deploy their own application servers to push to APNs Server.
 
-JPush iOS 推送相比直接向 APNs 推送有什么好处呢？
+What are the advantages of JPush iOS push compared to pushing directly to APNs?
 
-- 减少开发及维护成本：
-  - 应用开发者不需要去开发维护自己的推送服务器与 APNs 对接。
-  - 集成了 JPush iOS SDK 后不必自己维护更新 device token。
-  - 通过 JPush 的 Web Portal 直接推送，也可以调用 JPush 的 HTTP 协议 API 来完成，开发工作量大大减少。
-- 减少运营成本：
-  - 极光推送支持一次推送，同时向 Android, iOS两个平台推送。支持统一的 API 与推送界面。
-  - 极光推送提供标签、别名绑定机制，以及提供了非常细分的用户分群方式，运营起来非常简单、直观。
-- 提供应用内推送：
-  - 除了使得 APNs 推送更简单，也另外提供应用内消息推送。这在类似于聊天的场景里很有必要。
+- Reduce development and maintenance costs:
+  - Application developers do not need to develop and maintain their own push server to interface with APNs.
+  - After integrating JPush iOS SDK, no need to maintain and update device token yourself.
+  - Push directly through JPush Web Portal, or call JPush HTTP protocol API to complete, greatly reducing development workload.
+- Reduce operational costs:
+  - JiGuang Push supports one push to both Android and iOS platforms simultaneously. Supports unified API and push interface.
+  - JiGuang Push provides tag and alias binding mechanism, and provides very detailed user segmentation methods, making operation very simple and intuitive.
+- Provide in-app push:
+  - In addition to making APNs push simpler, also provides in-app message push. This is very necessary in scenarios like chat.
 
-## JPush APNs 实现
+## JPush APNs Implementation
 
-JPush APNs 的实现可以参考极光社区的一篇文章：[APNs 推送原理及问题](https://community.jiguang.cn/article/464570)
+JPush APNs implementation can refer to an article in JiGuang community: [APNs Push Principle and Issues](https://community.jiguang.cn/article/464570)

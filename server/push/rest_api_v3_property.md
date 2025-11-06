@@ -1,29 +1,29 @@
-# 用户属性 API
+# User Property API
 
-## 概述
+## Overview
 
-API 层面支持用户属性功能，此模块 API 主要功能是对应用和设备的用户属性进行查询、新增、更新、删除等操作，具体请求方式参考下文。  
+API level support for user property functionality. This module API's main function is to query, add, update, delete and other operations on user properties of applications and devices. Refer to the following for specific request methods.  
 
-### 调用限制
-API 请求频率限制与 [推送 API](/jpush/server/push/rest_api_v3_push) 接口共享。
-### 调用地址
+### Call Restrictions
+API request frequency limit is shared with [Push API](/jpush/server/push/rest_api_v3_push) interface.
+### API Domain
 
 https://api.jpush.cn/v3/property
 
-### 调用验证
-详情参见 REST API 概述的 [鉴权方式](/jpush/server/push/server_overview#鉴权方式) 说明。
+### Authentication
+For details, see the [Authentication Method](/jpush/server/push/server_overview#鉴权方式) description in REST API Overview.
 
-## 新增用户属性
+## Add User Property
 
-在应用下新增用户属性。
+Add a user property under the application.
 
-### 调用地址
+### API Address
 
 POST https://api.jpush.cn/v3/property
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 POST /v3/property
@@ -31,7 +31,7 @@ POST /v3/property
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -41,37 +41,37 @@ POST /v3/property
 }
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ property_name  用户属性名称
-    + 长度限制 50 字节
-+ property_desc  用户属性描述
-    + 长度限制 50 字节
-+ property_type  用户属性字段类型
-    + 传值范围 (string、number、bool、datetime)
++ property_name: User property name
+    + Length limit 50 bytes
++ property_desc: User property description
+    + Length limit 50 bytes
++ property_type: User property field type
+    + Value range (string, number, bool, datetime)
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回参数**
+**Response Parameters**
 
 - N/A
 
-## 查询用户属性
+## Query User Properties
 
-查询用户属性列表，包括绑定设备数。
+Query user property list, including number of bound devices.
 
-### 调用地址
+### API Address
 
 GET https://api.jpush.cn/v3/property?page=1&page_size=10&keyword=&start_time=&end_time=
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/property?page=1&page_size=10&keyword=property_name&start_time=2022-08-03 09:00:00&end_time=2022-08-03 22:00:00
@@ -80,24 +80,24 @@ GET /v3/property?page=1&page_size=10&keyword=property_name&start_time=2022-08-03
 ```
 
 
-**请求参数**
+**Request Parameters**
 
-+ page  页数，默认第 1 页
-+ page_size  页码，默认 10 条
-+ keyword 搜索框，用户属性名称或者描述搜索
-+ start_time 搜索框，开始时间
-    + 格式 yyyy-MM-dd HH:mm:ss
-+ end_time 搜索框，结束时间
-    + 格式 yyyy-MM-dd HH:mm:ss
++ page: Page number, defaults to page 1
++ page_size: Page size, defaults to 10 items
++ keyword: Search box, search by user property name or description
++ start_time: Search box, start time
+    + Format yyyy-MM-dd HH:mm:ss
++ end_time: Search box, end time
+    + Format yyyy-MM-dd HH:mm:ss
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -114,28 +114,28 @@ HTTP/1.1 200
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
-+ total 属性名称总数
-+ data 属性名称数组数据
-    + property_name  用户属性名称
-    + property_desc  用户属性描述
-    + property_type  用户属性字段类型
-    + device_num  绑定设备数
-    + last_update_time  最后更新时间
-        + 格式 yyyy-MM-dd HH:mm:ss
++ total: Total number of property names
++ data: Property name array data
+    + property_name: User property name
+    + property_desc: User property description
+    + property_type: User property field type
+    + device_num: Number of bound devices
+    + last_update_time: Last update time
+        + Format yyyy-MM-dd HH:mm:ss
 
-## 更新用户属性
+## Update User Property
 
-更新应用的用户属性。
+Update user property of the application.
 
-### 调用地址
+### API Address
 
 PUT https://api.jpush.cn/v3/property/{property_name}
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 PUT /v3/property/property_name
@@ -143,7 +143,7 @@ PUT /v3/property/property_name
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -151,34 +151,34 @@ PUT /v3/property/property_name
 }
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ property_name  具体的用户属性名称
-+ property_desc  用户属性描述
-    + 长度限制 50 字节
++ property_name: Specific user property name
++ property_desc: User property description
+    + Length limit 50 bytes
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 ```
 HTTP/1.1 200
 ```
 
-**返回参数**
+**Response Parameters**
 
 - N/A
 
-## 删除用户属性
+## Delete User Property
 
-删除用户属性，同时解除和所有设备的绑定关系。
+Delete user property and unbind it from all devices.
 
-### 调用地址
+### API Address
 
 DELETE https://api.jpush.cn/v3/property/{property_name}
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 DELETE /v3/property/property_name
@@ -186,33 +186,33 @@ DELETE /v3/property/property_name
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ property_name  具体的用户属性名称
++ property_name: Specific user property name
 
-### 返回示例
+### Response Example
 
-**成功返回**
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回参数**
+**Response Parameters**
 
 - N/A
 
-## 查询用户属性的设备详情
+## Query User Property Device Details
 
-查询指定用户属性的绑定设备数和设备 regid 明细。
+Query number of bound devices and device regid details for specified user property.
 
-### 调用地址
+### API Address
 
 GET https://api.jpush.cn/v3/property/{property_name}?page=1&page_size=1000
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/property/property_name?page=1&page_size=1000
@@ -221,20 +221,20 @@ GET /v3/property/property_name?page=1&page_size=1000
 ```
 
 
-**请求参数**
+**Request Parameters**
 
-+ property_name  具体的用户属性名称
-+ page  页数，默认第 1 页
-+ page_size  页码，默认 1000 条
++ property_name: Specific user property name
++ page: Page number, defaults to page 1
++ page_size: Page size, defaults to 1000 items
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -246,22 +246,22 @@ HTTP/1.1 200
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
-+ device_num  绑定设备数
-+ registration_ids  设备 registration_id 数组
++ device_num: Number of bound devices
++ registration_ids: Device registration_id array
 
-## 查询用户属性已创建总数量
+## Query Total Number of User Properties Created
 
-查询用户属性已创建总数量。
+Query total number of user properties created.
 
-### 调用地址
+### API Address
 
 GET https://api.jpush.cn/v3/property/total_num
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/property/total_num
@@ -270,17 +270,17 @@ GET /v3/property/total_num
 ```
 
 
-**请求参数**
+**Request Parameters**
 - N/A
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -288,24 +288,24 @@ HTTP/1.1 200
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
-+ total 用户属性已创建数量
-
-
++ total: Number of user properties created
 
 
-## 查询设备的用户属性
 
-查询 registration_id 的用户属性。
 
-### 调用地址
+## Query Device User Properties
+
+Query user properties of a registration_id.
+
+### API Address
 
 GET https://api.jpush.cn/v3/property/bind/{registration_id}
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/property/bind/121c83f7602bda9ba31
@@ -314,18 +314,18 @@ GET /v3/property/bind/121c83f7602bda9ba31
 ```
 
 
-**请求参数**
+**Request Parameters**
 
-+ registration_id 设备的 registration_id。
++ registration_id: Device registration_id.
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 [
@@ -342,25 +342,25 @@ HTTP/1.1 200
 ]
 ```
 
-**返回参数**
+**Response Parameters**
 
-+ 返回数组
-+ property_name  用户属性名称
-+ property_value  用户属性值
-+ bind_time  绑定时间
-    + 格式 yyyy-MM-dd HH:mm:ss
++ Returns array
++ property_name: User property name
++ property_value: User property value
++ bind_time: Binding time
+    + Format yyyy-MM-dd HH:mm:ss
 
-## 新增/更新设备的用户属性
+## Add/Update Device User Properties
 
-给指定的 registration_ids 绑定用户属性。
-- 如果传递的用户属性与该设备未存在绑定关系，则是给该设备绑定用户属性。
-- 如果传递的用户属性与该设备已经存在绑定关系，则是更新该设备的用户属性值。
+Bind user properties to specified registration_ids.
+- If the passed user property does not have a binding relationship with the device, it binds the user property to the device.
+- If the passed user property already has a binding relationship with the device, it updates the user property value of the device.
 
-### 调用地址
+### API Address
 
 POST https://api.jpush.cn/v3/property/bind/registration_ids
 
-### 请求示例
+### Request Example
 
 ```
 POST /v3/property/bind/registration_ids
@@ -368,7 +368,7 @@ POST /v3/property/bind/registration_ids
   Accept: application/json
 ```
 
-**请求数据**
+**Request Data**
 
 ```
 {
@@ -383,20 +383,20 @@ POST /v3/property/bind/registration_ids
 ```
 
 
-**请求参数**
+**Request Parameters**
 
-+ registration_id*  具体 registration_id
-    + 数量限制，一次 1000 个 registration_id
-+ property_name*  具体的用户属性名称
-+ property_value*  具体绑定到用户属性名称下的用户属性值，推送的时候会用 value 进行替换
++ registration_id*: Specific registration_id
+    + Quantity limit, 1000 registration_ids at a time
++ property_name*: Specific user property name
++ property_value*: Specific user property value bound to user property name, will be used to replace value when pushing
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
-**返回数据**
+**Response Data**
 ```
 
 {
@@ -413,25 +413,25 @@ HTTP/1.1 200
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
 JSON Array
 
-+ success：成功的 registration_id 数组。
-+ error 部分失败信息。
-    + registration_id 下的错误信息
++ success: Array of successful registration_ids.
++ error: Partial failure information.
+    + Error information under registration_id
 
-## 删除设备的用户属性
+## Delete Device User Property
 
-解除指定 registration_id 和用户属性的绑定关系。
+Unbind the binding relationship between specified registration_id and user property.
 
-### 调用地址
+### API Address
 
 DELETE https://api.jpush.cn/v3/property/{property_name}/bind/{registration_id}
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 DELETE /v3/property/property_name/bind/121c83f7602bda9ba31
@@ -439,34 +439,34 @@ DELETE /v3/property/property_name/bind/121c83f7602bda9ba31
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ registration_id 设备的 registration_id
-+ property_name  具体的用户属性名称
++ registration_id: Device registration_id
++ property_name: Specific user property name
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回参数**
+**Response Parameters**
 
 - N/A
 
 
-## 查询设备和用户属性的绑定关系
+## Query Device and User Property Binding Relationship
 
-查询某个设备是否有绑定该用户属性。
+Query whether a device is bound to a user property.
 
-### 调用地址
+### API Address
 
 GET https://api.jpush.cn/v3/property/{property_name}/bind/{registration_id}
 
-### 请求示例
+### Request Example
 
-**请求报头**
+**Request Header**
 
 ```
 GET /v3/property/property_name/bind/121c83f7602bda9ba31
@@ -474,19 +474,19 @@ GET /v3/property/property_name/bind/121c83f7602bda9ba31
   Accept: application/json
 ```
 
-**请求参数**
+**Request Parameters**
 
-+ registration_id 设备的 registration_id
-+ property_name  具体的用户属性名称
++ registration_id: Device registration_id
++ property_name: Specific user property name
 
-### 返回示例
-**成功返回**
+### Response Example
+**Success Response**
 
 ```
 HTTP/1.1 200
 ```
 
-**返回数据**
+**Response Data**
 
 ```
 {
@@ -494,53 +494,53 @@ HTTP/1.1 200
 }
 ```
 
-**返回参数**
+**Response Parameters**
 
 + result 
-    + true: 绑定关系
-    - false: 非绑定关系
+    + true: Binding relationship exists
+    - false: No binding relationship
 
 
-## 调用返回
+## Call Return
 
 <div class="table-d" align="center" >
     <table border="1" width = "100%">
         <tr  bgcolor="#D3D3D3" >
             <th >Code</th>
-            <th > 描述 </th>
-            <th > 详细解释 </th>
+            <th > Description </th>
+            <th > Detailed Explanation </th>
             <th >HTTP Status Code</th>
         </tr>
         <tr >
             <td>9001</td>
-            <td> 权限错误 </td>
-            <td> 鉴权失败，必须改正。检查 Appkey 与 MasterSecret，详情请看：<a href="#调用验证"> 调用验证 </a>。</td>
+            <td> Permission error </td>
+            <td> Authentication failed, must be corrected. Check Appkey and MasterSecret, for details see: <a href="#调用验证"> Authentication </a>.</td>
             <td>401</td>
         </tr>
         <tr >
             <td>9002</td>
-            <td> 权限错误 </td>
-            <td> 无权调用此接口，请联系商务开通权限。</td>
+            <td> Permission error </td>
+            <td> No permission to call this interface, please contact sales to enable permission.</td>
             <td>401</td>
         </tr>
         <tr >
             <td>9003</td>
-            <td> 业务错误 </td>
-            <td> 请求参数不合法，可能情况：<br/>
-            <li> property_name 或 property_value 超过 50 字符长度。
-            <li>  page、page_size 非整数。
-            <li> registration_id 传参不合法。
-            <li> registration_id 不属于 appkey。
-            <li> 指定 property_name 不属于 appkey。
-            <li> property_value 和 property_type 不匹配。
-            <li>  property_type 类型仅支持 bool、number、string、datetime。
-            <li> registration_id 最多允许 1000 个。
+            <td> Business error </td>
+            <td> Invalid request parameters, possible situations:<br/>
+            <li> property_name or property_value exceeds 50 characters.
+            <li>  page, page_size are not integers.
+            <li> Invalid registration_id parameter.
+            <li> registration_id does not belong to appkey.
+            <li> Specified property_name does not belong to appkey.
+            <li> property_value and property_type do not match.
+            <li>  property_type only supports bool, number, string, datetime.
+            <li> Maximum 1000 registration_ids allowed.
             <td>400</td>
         </tr>
         <tr >
             <td>9004</td>
-            <td> 服务器错误 </td>
-            <td> 系统服务异常，请稍后重试。 </td>
+            <td> Server error </td>
+            <td> System service exception, please retry later. </td>
             <td>500</td>
         </tr>
     </table>
